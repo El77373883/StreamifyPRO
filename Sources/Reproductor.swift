@@ -1,4 +1,3 @@
-
 import Foundation
 import SwiftUI
 import AVFoundation
@@ -84,11 +83,14 @@ private final class DescargaAudio: NSObject, URLSessionDownloadDelegate {
 
             let ext = downloadTask.response?.suggestedFilename?
                 .split(separator: ".").last
-                .map(String.init) ?? "mp3"
+                .map { $0.lowercased() } ?? "mp3"
 
-            let destino = carpeta.appendingPathComponent(
-                UUID().uuidString + "." + ext
-            )
+            let nombreArchivo = UUID().uuidString + "." + ext
+            let destino = carpeta.appendingPathComponent(nombreArchivo)
+
+            if FileManager.default.fileExists(atPath: destino.path) {
+                try FileManager.default.removeItem(at: destino)
+            }
 
             try FileManager.default.moveItem(
                 at: location,
@@ -177,6 +179,41 @@ class Reproductor: ObservableObject {
         }
     }
 
+    // MARK: - RUTAS DE DESCARGA
+
+    private func carpetaDescargas() -> URL {
+        let documentos = FileManager.default.urls(
+            for: .documentDirectory,
+            in: .userDomainMask
+        )[0]
+
+        return documentos.appendingPathComponent(
+            "StreamifyMusic",
+            isDirectory: true
+        )
+    }
+
+    private func resolverURLReproduccion(para cancion: Cancion) -> URL? {
+        if cancion.urlAudio.hasPrefix("file://"),
+           let urlGuardada = URL(string: cancion.urlAudio) {
+            let nombre = urlGuardada.lastPathComponent
+            let reconstruida = carpetaDescargas().appendingPathComponent(nombre)
+            if FileManager.default.fileExists(atPath: reconstruida.path) {
+                return reconstruida
+            }
+            if FileManager.default.fileExists(atPath: urlGuardada.path) {
+                return urlGuardada
+            }
+        }
+
+        let reconstruida = carpetaDescargas().appendingPathComponent(cancion.urlAudio)
+        if FileManager.default.fileExists(atPath: reconstruida.path) {
+            return reconstruida
+        }
+
+        return URL(string: cancion.urlAudio)
+    }
+
     // MARK: - DATOS
 
     private func cargarDatos() {
@@ -193,8 +230,8 @@ class Reproductor: ObservableObject {
                 from: data
             )) ?? []
 
-            descargas = guardadas.filter {
-                guard let url = URL(string: $0.urlAudio),
+            descargas = guardadas.filter { cancion in
+                guard let url = resolverURLReproduccion(para: cancion),
                       url.isFileURL else { return false }
 
                 return FileManager.default.fileExists(atPath: url.path)
@@ -275,7 +312,7 @@ class Reproductor: ObservableObject {
                 switch resultado {
                 case .success(let archivo):
                     var local = cancion
-                    local.urlAudio = archivo.absoluteString
+                    local.urlAudio = archivo.lastPathComponent
 
                     self.descargas.removeAll { $0.clave == clave }
                     self.descargas.append(local)
@@ -306,8 +343,6 @@ class Reproductor: ObservableObject {
         cola = canciones
     }
 
-    // Usa esta función cuando quieras que siguiente y aleatorio
-    // recorran la lista completa de canciones.
     func reproducir(_ cancion: Cancion, de canciones: [Cancion]) {
         cola = canciones
 
@@ -331,7 +366,6 @@ class Reproductor: ObservableObject {
         }) {
             indiceActual = indice
         } else {
-            // La canción no está en la cola actual: empezar una nueva.
             cola = [cancion]
             indiceActual = 0
         }
@@ -345,7 +379,7 @@ class Reproductor: ObservableObject {
 
         let cancionParaReproducir = local ?? cancion
 
-        guard let url = URL(string: cancionParaReproducir.urlAudio) else {
+        guard let url = resolverURLReproduccion(para: cancionParaReproducir) else {
             return
         }
 
@@ -458,57 +492,92 @@ class Reproductor: ObservableObject {
         cargandoLetra = true
         letraNoEncontrada = false
 
-        var componentes = URLComponents(
-            string: "https://lrclib.net/api/get"
-        )
+        let tituloLimpio = cancion.titulo
+            .replacingOccurrences(of: #"[\(\[].*?[\)\]]"#, with: "", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
 
-        componentes?.queryItems = [
-            URLQueryItem(name: "track_name", value: cancion.titulo),
-            URLQueryItem(name: "artist_name", value: cancion.artista)
+        let artistaLimpio: String = {
+            if let rango = cancion.artista.range(of: #"\s+[xX]\s+"#, options: .regularExpression) {
+                return String(cancion.artista[..<rango.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+            return cancion.artista.trimmingCharacters(in: .whitespacesAndNewlines)
+        }()
+
+        let tituloFinal = tituloLimpio.isEmpty ? cancion.titulo : tituloLimpio
+        let artistaFinal = artistaLimpio.isEmpty ? cancion.artista : artistaLimpio
+
+        var comp = URLComponents(string: "https://lrclib.net/api/get")
+        comp?.queryItems = [
+            URLQueryItem(name: "track_name", value: tituloFinal),
+            URLQueryItem(name: "artist_name", value: artistaFinal)
         ]
 
-        guard let url = componentes?.url else {
+        guard let url = comp?.url else {
             cargandoLetra = false
             letraNoEncontrada = true
             return
         }
 
-        var solicitud = URLRequest(url: url)
-        solicitud.setValue(
-            "StreamifyPRO",
-            forHTTPHeaderField: "User-Agent"
-        )
+        var req = URLRequest(url: url)
+        req.setValue("StreamifyPRO", forHTTPHeaderField: "User-Agent")
 
-        URLSession.shared.dataTask(with: solicitud) { [weak self] data, response, error in
+        URLSession.shared.dataTask(with: req) { [weak self] data, resp, err in
             guard let self else { return }
 
-            guard error == nil,
-                  let data,
-                  let http = response as? HTTPURLResponse,
-                  http.statusCode == 200,
-                  let respuesta = try? JSONDecoder().decode(
-                    RespuestaLetra.self,
-                    from: data
-                  ) else {
+            if err == nil,
+               let data,
+               let http = resp as? HTTPURLResponse,
+               http.statusCode == 200,
+               let res = try? JSONDecoder().decode(RespuestaLetra.self, from: data),
+               let txt = (res.syncedLyrics ?? res.plainLyrics),
+               !txt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 DispatchQueue.main.async {
+                    guard self.cancionActual?.clave == cancion.clave else { return }
+                    self.letra = txt
+                    self.cargandoLetra = false
+                    self.letraNoEncontrada = false
+                }
+                return
+            }
+
+            var searchComp = URLComponents(string: "https://lrclib.net/api/search")
+            searchComp?.queryItems = [URLQueryItem(name: "q", value: "\(tituloFinal) \(artistaFinal)")]
+
+            guard let searchUrl = searchComp?.url else {
+                DispatchQueue.main.async {
+                    guard self.cancionActual?.clave == cancion.clave else { return }
                     self.cargandoLetra = false
                     self.letraNoEncontrada = true
                 }
                 return
             }
 
-            let texto = respuesta.syncedLyrics ?? respuesta.plainLyrics ?? ""
+            var searchReq = URLRequest(url: searchUrl)
+            searchReq.setValue("StreamifyPRO", forHTTPHeaderField: "User-Agent")
 
-            DispatchQueue.main.async {
-                // Evita colocar la letra de una canción anterior.
-                guard self.cancionActual?.clave == cancion.clave else {
-                    return
+            URLSession.shared.dataTask(with: searchReq) { [weak self] sData, sResp, sErr in
+                guard let self else { return }
+
+                let encontrada: String = {
+                    guard sErr == nil,
+                          let sData,
+                          let sHttp = sResp as? HTTPURLResponse,
+                          sHttp.statusCode == 200,
+                          let lista = try? JSONDecoder().decode([RespuestaLetra].self, from: sData) else {
+                        return ""
+                    }
+                    return lista
+                        .compactMap { $0.syncedLyrics ?? $0.plainLyrics }
+                        .first { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } ?? ""
+                }()
+
+                DispatchQueue.main.async {
+                    guard self.cancionActual?.clave == cancion.clave else { return }
+                    self.letra = encontrada
+                    self.cargandoLetra = false
+                    self.letraNoEncontrada = encontrada.isEmpty
                 }
-
-                self.letra = texto
-                self.cargandoLetra = false
-                self.letraNoEncontrada = texto.isEmpty
-            }
+            }.resume()
         }.resume()
     }
 
