@@ -67,7 +67,7 @@ struct ReproductorCompleto: View {
 
                 Spacer(minLength: 12)
 
-                // PORTADA CUADRADA
+                // PORTADA
                 PortadaCancion(url: cancion?.urlPortada ?? "")
                     .frame(width: 320, height: 320)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -125,6 +125,7 @@ struct ReproductorCompleto: View {
                 }
                 .padding(.horizontal, 24)
 
+                // MENSAJE DE DESCARGA
                 if !reproductor.mensajeDescarga.isEmpty {
                     Text(reproductor.mensajeDescarga)
                         .font(.caption)
@@ -134,6 +135,7 @@ struct ReproductorCompleto: View {
                         .padding(.top, 8)
                 }
 
+                // PROGRESO DE DESCARGA
                 if descargando {
                     VStack(spacing: 9) {
                         HStack {
@@ -187,8 +189,8 @@ struct ReproductorCompleto: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 20)
                 .onChange(of: reproductor.progreso) { nuevo in
-                    if !arrastrando {
-                        progresoLocal = nuevo
+                    if !arrastrando, reproductor.duracion > 0 {
+                        progresoLocal = nuevo / reproductor.duracion
                     }
                 }
 
@@ -252,13 +254,15 @@ struct ReproductorCompleto: View {
                 Spacer(minLength: 12)
 
                 // LETRAS GLOW
-LetrasGlowView(reproductor: reproductor)
-    .padding(.horizontal, 16)
-    .padding(.bottom, 10)
-}
+                LetrasGlowView(reproductor: reproductor)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 10)
+            }
         }
         .onAppear {
-            progresoLocal = reproductor.progreso
+            if reproductor.duracion > 0 {
+                progresoLocal = reproductor.progreso / reproductor.duracion
+            }
         }
         .onChange(of: reproductor.cancionActual?.clave) { _ in
             progresoLocal = 0
@@ -274,6 +278,243 @@ LetrasGlowView(reproductor: reproductor)
             format: "%d:%02d",
             Int(segundos) / 60,
             Int(segundos) % 60
+        )
+    }
+}
+
+// MARK: - LETRAS GLOW SINCRONIZADAS
+
+struct LetrasGlowView: View {
+
+    @ObservedObject var reproductor: Reproductor
+
+    private struct Linea: Identifiable {
+        let id: Int
+        let tiempo: Double?
+        let texto: String
+    }
+
+    private var lineas: [Linea] {
+
+        reproductor.letra
+            .components(separatedBy: .newlines)
+            .enumerated()
+            .compactMap { indice, linea in
+
+                let limpia = linea.trimmingCharacters(
+                    in: .whitespacesAndNewlines
+                )
+
+                guard !limpia.isEmpty else {
+                    return nil
+                }
+
+                guard limpia.hasPrefix("["),
+                      let cierre = limpia.firstIndex(of: "]") else {
+                    return Linea(
+                        id: indice,
+                        tiempo: nil,
+                        texto: limpia
+                    )
+                }
+
+                let marca = String(
+                    limpia[limpia.index(after: limpia.startIndex)..<cierre]
+                )
+
+                let contenido = String(
+                    limpia[limpia.index(after: cierre)...]
+                )
+
+                let partes = marca.split(separator: ":")
+
+                guard partes.count == 2,
+                      let minutos = Double(partes[0]),
+                      let segundos = Double(partes[1]) else {
+                    return Linea(
+                        id: indice,
+                        tiempo: nil,
+                        texto: limpia
+                    )
+                }
+
+                return Linea(
+                    id: indice,
+                    tiempo: minutos * 60 + segundos,
+                    texto: contenido
+                )
+            }
+    }
+
+    private var sincronizadas: [Linea] {
+        lineas.filter { $0.tiempo != nil }
+    }
+
+    private var indiceActivo: Int {
+        guard !sincronizadas.isEmpty else {
+            return 0
+        }
+
+        return sincronizadas.lastIndex {
+            ($0.tiempo ?? 0) <= reproductor.progreso
+        } ?? 0
+    }
+
+    var body: some View {
+
+        VStack(alignment: .leading, spacing: 18) {
+
+            // TÍTULO
+            HStack {
+                Image(systemName: "quote.bubble")
+                    .foregroundColor(.green)
+
+                Text("LETRA DE LA CANCIÓN")
+                    .font(.caption.bold())
+                    .tracking(2)
+                    .foregroundColor(.white)
+
+                Spacer()
+
+                if reproductor.cargandoLetra {
+                    ProgressView()
+                        .tint(.green)
+                }
+            }
+
+            Divider()
+                .overlay(Color.white.opacity(0.12))
+
+            if reproductor.cargandoLetra {
+
+                ProgressView("Buscando letra...")
+                    .tint(.green)
+                    .foregroundColor(.gray)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+
+            } else if lineas.isEmpty {
+
+                Text("No encontramos la letra de esta canción.")
+                    .foregroundColor(.gray)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+
+            } else if sincronizadas.isEmpty {
+
+                // LETRA SIN TIEMPOS
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        ForEach(lineas) { linea in
+                            Text(linea.texto)
+                                .font(.system(size: 19, weight: .semibold))
+                                .foregroundColor(.white.opacity(0.8))
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 12)
+                }
+                .frame(maxHeight: 220)
+
+            } else {
+
+                // KARAOKE SINCRONIZADO
+                ScrollViewReader { proxy in
+
+                    ScrollView(showsIndicators: false) {
+
+                        VStack(alignment: .leading, spacing: 24) {
+
+                            ForEach(
+                                Array(sincronizadas.enumerated()),
+                                id: \.element.id
+                            ) { indice, linea in
+
+                                let activa = indice == indiceActivo
+
+                                Text(linea.texto)
+                                    .font(
+                                        .system(
+                                            size: activa ? 25 : 19,
+                                            weight: activa ? .bold : .semibold
+                                        )
+                                    )
+                                    .foregroundColor(
+                                        activa
+                                        ? .green
+                                        : .white.opacity(0.35)
+                                    )
+                                    .shadow(
+                                        color: activa
+                                        ? .green.opacity(0.95)
+                                        : .clear,
+                                        radius: activa ? 12 : 0
+                                    )
+                                    .shadow(
+                                        color: activa
+                                        ? .green.opacity(0.65)
+                                        : .clear,
+                                        radius: activa ? 25 : 0
+                                    )
+                                    .scaleEffect(
+                                        activa ? 1.04 : 1.0,
+                                        anchor: .leading
+                                    )
+                                    .animation(
+                                        .easeInOut(duration: 0.3),
+                                        value: activa
+                                    )
+                                    .id(linea.id)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 35)
+                    }
+                    .frame(maxHeight: 230)
+                    .onChange(of: indiceActivo) { nuevoIndice in
+
+                        guard sincronizadas.indices.contains(nuevoIndice) else {
+                            return
+                        }
+
+                        withAnimation(.easeInOut(duration: 0.4)) {
+                            proxy.scrollTo(
+                                sincronizadas[nuevoIndice].id,
+                                anchor: .center
+                            )
+                        }
+                    }
+                    .onAppear {
+
+                        guard sincronizadas.indices.contains(indiceActivo) else {
+                            return
+                        }
+
+                        proxy.scrollTo(
+                            sincronizadas[indiceActivo].id,
+                            anchor: .center
+                        )
+                    }
+                }
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            LinearGradient(
+                colors: [
+                    Color.green.opacity(0.16),
+                    Color.black.opacity(0.95),
+                    Color.black
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .overlay(
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(Color.green.opacity(0.18), lineWidth: 1)
         )
     }
 }
