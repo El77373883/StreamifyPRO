@@ -251,52 +251,11 @@ struct ReproductorCompleto: View {
 
                 Spacer(minLength: 12)
 
-                // LETRAS
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack {
-                        Image(systemName: "quote.bubble")
-                            .foregroundColor(.green)
-
-                        Text("Letra de la canción")
-                            .font(.headline)
-                            .foregroundColor(.white)
-
-                        Spacer()
-
-                        if reproductor.cargandoLetra {
-                            ProgressView().tint(.white)
-                        }
-                    }
-                    .padding()
-
-                    Divider().overlay(Color.white.opacity(0.1))
-
-                    ScrollView {
-                        Group {
-                            if reproductor.cargandoLetra {
-                                Text("Buscando letra...")
-                                    .foregroundColor(.white.opacity(0.7))
-                            } else if reproductor.letraNoEncontrada {
-                                Text("No encontramos la letra de esta canción.")
-                                    .foregroundColor(.white.opacity(0.7))
-                            } else {
-                                Text(reproductor.letra)
-                                    .foregroundColor(.white)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .textSelection(.enabled)
-                            }
-                        }
-                        .font(.body)
-                        .padding()
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .frame(maxHeight: 155)
-                }
-                .background(Color(red: 0.15, green: 0.25, blue: 0.15))
-                .clipShape(RoundedRectangle(cornerRadius: 15))
-                .padding(.horizontal, 16)
-                .padding(.bottom, 10)
-            }
+                // LETRAS GLOW
+LetrasGlowView(reproductor: reproductor)
+    .padding(.horizontal, 16)
+    .padding(.bottom, 10)
+}
         }
         .onAppear {
             progresoLocal = reproductor.progreso
