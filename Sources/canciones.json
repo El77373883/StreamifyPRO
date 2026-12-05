@@ -1,5 +1,3 @@
-
-
 {
   "canciones": [
     {
@@ -9,6 +7,126 @@
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
       "urlAudio": "https://archive.org/download/doncellas-10-10_202612/DONCELLAS%2010%2010.mp3"
+    },
+    {
+      "id": "chuyin-casaditas",
+      "titulo": "CASADITAS",
+      "artista": "Chuyin",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/pues-ya-ni-pedo/CASADITAS.mp3"
+    },
+    {
+      "id": "chuyin-pues-ya-ni-pedo",
+      "titulo": "PUES YA NI PEDO",
+      "artista": "Chuyin",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/pues-ya-ni-pedo/PUES%20YA%20NI%20PEDO.mp3"
+    },
+    {
+      "id": "jorsshh-chuyin-manoso",
+      "titulo": "Mañoso",
+      "artista": "Jorsshh X Chuyin",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/jorsshh-x-chuyin-manoso-official-video/Jorsshh%20X%20Chuyin%20-%20Man%CC%83oso%20%5BOfficial%20Video%5D.mp3"
+    },
+    {
+      "id": "chuyin-fuerza-regida-jorsshh-calle-24-coquette-y-cocaine",
+      "titulo": "COQUETTE Y COCAINE",
+      "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/COQUETTE%20Y%20COCAINE.mp3"
+    },
+    {
+      "id": "chuyin-fuerza-regida-jorsshh-calle-24-pika-pika",
+      "titulo": "PIKA PIKA",
+      "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/Chuyin%20x%20Fuerza%20Regida%20x%20Jorsshh%20x%20Calle%2024%20-%20PIKA%20PIKA%20%28VIDEO%20OFICIAL%29.mp3"
+    },
+    {
+      "id": "chuyin-fuerza-regida-jorsshh-calle-24-olvidate-de-mi",
+      "titulo": "OLVÍDATE DE MÍ",
+      "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/OLVI%CC%81DATE%20DE%20MI.mp3"
+    },
+    {
+      "id": "chuyin-fuerza-regida-jorsshh-calle-24-otro-pa-ti",
+      "titulo": "OTRO PA TI",
+      "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/OTRO%20PA%20TI.mp3"
+    },
+    {
+      "id": "chuyin-fuerza-regida-jorsshh-calle-24-paniki",
+      "titulo": "PANIKI",
+      "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/PANIKI.mp3"
+    },
+    {
+      "id": "chuyin-fuerza-regida-jorsshh-calle-24-rehabilitado",
+      "titulo": "REHABILITADO",
+      "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/REHABILITADO.mp3"
+    },
+    {
+      "id": "clave-especial-doble-c",
+      "titulo": "Doble C",
+      "artista": "Clave Especial",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20-%20Doble%20C%20%5BOfficial%20Video%5D.mp3"
+    },
+    {
+      "id": "clave-especial-kalashnikov",
+      "titulo": "Kalashnikov",
+      "artista": "Clave Especial",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20-%20Kalashnikov%20%5BOfficial%20Video%5D.mp3"
+    },
+    {
+      "id": "clave-especial-calle-24-la-neta",
+      "titulo": "La Neta",
+      "artista": "Clave Especial X Calle 24",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20x%20Calle%2024%20-%20La%20Neta%20%5BOfficial%20Video%5D.mp3"
+    },
+    {
+      "id": "clave-especial-fuerza-regida-como-capo",
+      "titulo": "Como Capo",
+      "artista": "Clave Especial X Fuerza Regida",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20x%20Fuerza%20Regida%20-%20Como%20Capo%20%5BOfficial%20Video%5D.mp3"
+    },
+    {
+      "id": "calle-24-no-pierdo-la-vida",
+      "titulo": "NO PIERDO LA VIDA",
+      "artista": "Calle 24",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/NO%20PIERDO%20LA%20VIDA%20%28OFFICIAL%20LYRIC%20VIDEO%29%20-%20CALLE%2024.mp3"
+    },
+    {
+      "id": "clave-especial-calle-24-no-es-mi-culpa",
+      "titulo": "No Es Mi Culpa",
+      "artista": "Clave Especial X Calle 24",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/No%20Es%20Mi%20Culpa.mp3"
     }
   ]
 }
