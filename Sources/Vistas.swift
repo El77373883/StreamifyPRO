@@ -185,8 +185,6 @@ struct InicioView: View {
     }
 }
 
-}
-
 // MARK: - BUSCAR
 
 struct BuscarView: View {
