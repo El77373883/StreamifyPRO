@@ -1,5 +1,3 @@
-
-
 import Foundation
 
 struct Cancion: Identifiable, Codable, Equatable {
@@ -9,6 +7,7 @@ struct Cancion: Identifiable, Codable, Equatable {
     var album: String
     var urlPortada: String
     var urlAudio: String
+    var urlVideo: String?
 
     init(
         id: UUID = UUID(),
@@ -16,7 +15,8 @@ struct Cancion: Identifiable, Codable, Equatable {
         artista: String,
         album: String = "Sencillo",
         urlPortada: String,
-        urlAudio: String
+        urlAudio: String,
+        urlVideo: String? = nil
     ) {
         self.id = id
         self.titulo = titulo
@@ -24,6 +24,7 @@ struct Cancion: Identifiable, Codable, Equatable {
         self.album = album
         self.urlPortada = urlPortada
         self.urlAudio = urlAudio
+        self.urlVideo = urlVideo
     }
 
     var clave: String {
