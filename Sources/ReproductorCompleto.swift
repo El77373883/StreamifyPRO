@@ -11,9 +11,16 @@ struct VideoFondoCanvas: UIViewRepresentable {
         let vista = UIView(frame: .zero)
         vista.backgroundColor = .black
 
-        let asset = AVURLAsset(url: url)
+        let opcionesAsset: [String: Any] = [
+            AVURLAssetPreferPreciseDurationAndTimingKey: false
+        ]
+        let asset = AVURLAsset(url: url, options: opcionesAsset)
         let item = AVPlayerItem(asset: asset)
+        item.preferredForwardBufferDuration = 2.0
+
         let queuePlayer = AVQueuePlayer()
+        queuePlayer.automaticallyWaitsToMinimizeStalling = false
+
         let looper = AVPlayerLooper(player: queuePlayer, templateItem: item)
 
         let playerLayer = AVPlayerLayer(player: queuePlayer)
@@ -22,7 +29,7 @@ struct VideoFondoCanvas: UIViewRepresentable {
         vista.layer.addSublayer(playerLayer)
 
         queuePlayer.isMuted = true
-        queuePlayer.play()
+        queuePlayer.playImmediately(atRate: 1.0)
 
         context.coordinator.queuePlayer = queuePlayer
         context.coordinator.looper = looper
