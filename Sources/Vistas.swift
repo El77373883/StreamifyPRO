@@ -126,12 +126,12 @@ struct InicioView: View {
             urlAudio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
         ),
         Cancion(
-            titulo: "Blinding Lights",
-            artista: "The Weeknd",
-            album: "After Hours",
-            urlPortada: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80",
-            urlAudio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
-        ),
+    titulo: "Doncellas 10/10",
+    artista: "Chuyin",
+    album: "Sencillo",
+    urlPortada: "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+    urlAudio: "https://archive.org/download/doncellas-10-10_202612/DONCELLAS%2010%2010.mp3"
+),
         Cancion(
             titulo: "Levitating",
             artista: "Dua Lipa",
