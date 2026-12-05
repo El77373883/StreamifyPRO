@@ -189,8 +189,8 @@ struct ReproductorCompleto: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 20)
                 .onChange(of: reproductor.progreso) { nuevo in
-                    if !arrastrando, reproductor.duracion > 0 {
-                        progresoLocal = nuevo / reproductor.duracion
+                    if !arrastrando {
+                        progresoLocal = nuevo
                     }
                 }
 
@@ -260,9 +260,7 @@ struct ReproductorCompleto: View {
             }
         }
         .onAppear {
-            if reproductor.duracion > 0 {
-                progresoLocal = reproductor.progreso / reproductor.duracion
-            }
+            progresoLocal = reproductor.progreso
         }
         .onChange(of: reproductor.cancionActual?.clave) { _ in
             progresoLocal = 0
@@ -350,13 +348,18 @@ struct LetrasGlowView: View {
         lineas.filter { $0.tiempo != nil }
     }
 
+    // progreso es una fracción (0...1); la letra usa segundos.
+    private var segundosActuales: Double {
+        reproductor.progreso * reproductor.duracion
+    }
+
     private var indiceActivo: Int {
         guard !sincronizadas.isEmpty else {
             return 0
         }
 
         return sincronizadas.lastIndex {
-            ($0.tiempo ?? 0) <= reproductor.progreso
+            ($0.tiempo ?? 0) <= segundosActuales
         } ?? 0
     }
 
