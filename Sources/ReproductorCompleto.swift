@@ -297,6 +297,18 @@ struct LetrasGlowView: View {
     var expandida: Bool = false
     var alExpandir: (() -> Void)? = nil
 
+    // Personalización guardada en el teléfono
+    @AppStorage("letrasColor") var colorLetra: String = "verde"
+    @AppStorage("letrasEfecto") var efectoLetra: String = "brillo"
+
+    private var colorBase: Color {
+        EstiloLetras.color(colorLetra)
+    }
+
+    private var sombras: (Double, Double, Double, Double) {
+        EstiloLetras.sombras(efectoLetra)
+    }
+
     private struct Linea: Identifiable {
         let id: Int
         let tiempo: Double?
@@ -382,7 +394,7 @@ struct LetrasGlowView: View {
             if !expandida {
             HStack {
                 Image(systemName: "quote.bubble")
-                    .foregroundColor(.green)
+                    .foregroundColor(colorBase)
 
                 Text("LETRA DE LA CANCIÓN")
                     .font(.caption.bold())
@@ -470,22 +482,27 @@ struct LetrasGlowView: View {
                                             weight: activa ? .bold : .semibold
                                         )
                                     )
-                                    .foregroundColor(
+                                    .foregroundStyle(
                                         activa
-                                        ? .green
-                                        : .white.opacity(0.35)
+                                        ? EstiloLetras.relleno(
+                                            color: colorBase,
+                                            efecto: efectoLetra
+                                          )
+                                        : AnyShapeStyle(
+                                            Color.white.opacity(0.35)
+                                          )
                                     )
                                     .shadow(
                                         color: activa
-                                        ? .green.opacity(0.95)
+                                        ? colorBase.opacity(sombras.1)
                                         : .clear,
-                                        radius: activa ? 12 : 0
+                                        radius: activa ? sombras.0 : 0
                                     )
                                     .shadow(
                                         color: activa
-                                        ? .green.opacity(0.65)
+                                        ? colorBase.opacity(sombras.3)
                                         : .clear,
-                                        radius: activa ? 25 : 0
+                                        radius: activa ? sombras.2 : 0
                                     )
                                     .scaleEffect(
                                         activa ? 1.04 : 1.0,
@@ -539,7 +556,7 @@ struct LetrasGlowView: View {
                 } else {
                     LinearGradient(
                         colors: [
-                            Color.green.opacity(0.16),
+                            colorBase.opacity(0.16),
                             Color.black.opacity(0.95),
                             Color.black
                         ],
@@ -553,7 +570,7 @@ struct LetrasGlowView: View {
         .overlay(
             RoundedRectangle(cornerRadius: expandida ? 0 : 20)
                 .stroke(
-                    Color.green.opacity(0.18),
+                    colorBase.opacity(0.18),
                     lineWidth: expandida ? 0 : 1
                 )
         )
@@ -567,11 +584,14 @@ struct LetrasPantallaCompleta: View {
     @ObservedObject var reproductor: Reproductor
     @Environment(\.dismiss) private var dismiss
 
+    @AppStorage("letrasColor") var colorLetra: String = "verde"
+    @State private var mostrarPersonalizar = false
+
     var body: some View {
         ZStack {
             LinearGradient(
                 colors: [
-                    Color.green.opacity(0.35),
+                    EstiloLetras.color(colorLetra).opacity(0.35),
                     Color.black
                 ],
                 startPoint: .top,
@@ -608,7 +628,25 @@ struct LetrasPantallaCompleta: View {
 
                     Spacer()
 
-                    Color.clear.frame(width: 44, height: 44)
+                    Button {
+                        mostrarPersonalizar = true
+                    } label: {
+                        Circle()
+                            .fill(
+                                AngularGradient(
+                                    colors: [
+                                        .red, .orange, .yellow, .green,
+                                        .cyan, .blue, .purple, .pink, .red
+                                    ],
+                                    center: .center
+                                )
+                            )
+                            .frame(width: 30, height: 30)
+                            .overlay(
+                                Circle().stroke(Color.white, lineWidth: 2)
+                            )
+                            .frame(width: 44, height: 44)
+                    }
                 }
                 .padding(.horizontal, 12)
                 .padding(.top, 8)
@@ -659,6 +697,11 @@ struct LetrasPantallaCompleta: View {
                 .padding(.vertical, 16)
             }
         }
+        .sheet(isPresented: $mostrarPersonalizar) {
+            PersonalizarLetrasView()
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
     }
 
     private func tiempo(_ segundos: Double) -> String {
@@ -671,5 +714,207 @@ struct LetrasPantallaCompleta: View {
             Int(segundos) / 60,
             Int(segundos) % 60
         )
+    }
+}
+
+// MARK: - ESTILOS DE LETRA
+
+struct OpcionColorLetra: Identifiable {
+    let clave: String
+    let nombre: String
+    let color: Color
+    var id: String { clave }
+}
+
+struct OpcionEfectoLetra: Identifiable {
+    let clave: String
+    let nombre: String
+    var id: String { clave }
+}
+
+enum EstiloLetras {
+
+    static let colores: [OpcionColorLetra] = [
+        OpcionColorLetra(clave: "verde", nombre: "Verde", color: .green),
+        OpcionColorLetra(clave: "cian", nombre: "Cian", color: .cyan),
+        OpcionColorLetra(
+            clave: "azul", nombre: "Azul",
+            color: Color(red: 0.25, green: 0.5, blue: 1.0)
+        ),
+        OpcionColorLetra(clave: "morado", nombre: "Morado", color: .purple),
+        OpcionColorLetra(clave: "rosa", nombre: "Rosa", color: .pink),
+        OpcionColorLetra(clave: "rojo", nombre: "Rojo", color: .red),
+        OpcionColorLetra(clave: "naranja", nombre: "Naranja", color: .orange),
+        OpcionColorLetra(clave: "amarillo", nombre: "Amarillo", color: .yellow),
+        OpcionColorLetra(clave: "blanco", nombre: "Blanco", color: .white)
+    ]
+
+    static let efectos: [OpcionEfectoLetra] = [
+        OpcionEfectoLetra(clave: "brillo", nombre: "Brillo"),
+        OpcionEfectoLetra(clave: "neon", nombre: "Neón"),
+        OpcionEfectoLetra(clave: "sutil", nombre: "Sutil"),
+        OpcionEfectoLetra(clave: "arcoiris", nombre: "Arcoíris"),
+        OpcionEfectoLetra(clave: "ninguno", nombre: "Sin efecto")
+    ]
+
+    static func color(_ clave: String) -> Color {
+        colores.first { $0.clave == clave }?.color ?? .green
+    }
+
+    // (radio1, opacidad1, radio2, opacidad2)
+    static func sombras(
+        _ efecto: String
+    ) -> (Double, Double, Double, Double) {
+        switch efecto {
+        case "neon":     return (8, 1.0, 32, 1.0)
+        case "sutil":    return (4, 0.5, 0, 0)
+        case "arcoiris": return (10, 0.5, 20, 0.35)
+        case "ninguno":  return (0, 0, 0, 0)
+        default:         return (12, 0.95, 25, 0.65)
+        }
+    }
+
+    static func relleno(color: Color, efecto: String) -> AnyShapeStyle {
+        if efecto == "arcoiris" {
+            return AnyShapeStyle(
+                LinearGradient(
+                    colors: [
+                        .red, .orange, .yellow, .green,
+                        .cyan, .blue, .purple, .pink
+                    ],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+            )
+        }
+
+        return AnyShapeStyle(color)
+    }
+}
+
+// MARK: - PERSONALIZAR LETRAS
+
+struct PersonalizarLetrasView: View {
+
+    @AppStorage("letrasColor") var colorLetra: String = "verde"
+    @AppStorage("letrasEfecto") var efectoLetra: String = "brillo"
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        let color = EstiloLetras.color(colorLetra)
+        let sombra = EstiloLetras.sombras(efectoLetra)
+
+        ZStack {
+            Color(red: 0.08, green: 0.08, blue: 0.08)
+                .ignoresSafeArea()
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+
+                    Text("Personalizar letras")
+                        .font(.title3.bold())
+                        .foregroundColor(.white)
+
+                    // VISTA PREVIA
+                    Text("Hoy traigo las ganas")
+                        .font(.system(size: 28, weight: .bold))
+                        .foregroundStyle(
+                            EstiloLetras.relleno(
+                                color: color,
+                                efecto: efectoLetra
+                            )
+                        )
+                        .shadow(
+                            color: color.opacity(sombra.1),
+                            radius: sombra.0
+                        )
+                        .shadow(
+                            color: color.opacity(sombra.3),
+                            radius: sombra.2
+                        )
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 26)
+                        .background(Color.black)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+
+                    // COLORES
+                    Text("COLOR")
+                        .font(.caption.bold())
+                        .tracking(2)
+                        .foregroundColor(.gray)
+
+                    LazyVGrid(
+                        columns: Array(
+                            repeating: GridItem(.flexible()),
+                            count: 5
+                        ),
+                        spacing: 16
+                    ) {
+                        ForEach(EstiloLetras.colores) { item in
+                            Button {
+                                colorLetra = item.clave
+                            } label: {
+                                Circle()
+                                    .fill(item.color)
+                                    .frame(width: 46, height: 46)
+                                    .overlay(
+                                        Circle().stroke(
+                                            Color.white,
+                                            lineWidth:
+                                                colorLetra == item.clave
+                                                ? 3 : 0
+                                        )
+                                        .padding(-4)
+                                    )
+                            }
+                        }
+                    }
+                    .padding(.vertical, 4)
+
+                    // EFECTOS
+                    Text("EFECTO")
+                        .font(.caption.bold())
+                        .tracking(2)
+                        .foregroundColor(.gray)
+
+                    VStack(spacing: 10) {
+                        ForEach(EstiloLetras.efectos) { item in
+                            Button {
+                                efectoLetra = item.clave
+                            } label: {
+                                HStack {
+                                    Text(item.nombre)
+                                        .foregroundColor(.white)
+
+                                    Spacer()
+
+                                    if efectoLetra == item.clave {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .foregroundColor(color)
+                                    }
+                                }
+                                .padding(14)
+                                .background(Color.white.opacity(0.08))
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                        }
+                    }
+
+                    Button {
+                        dismiss()
+                    } label: {
+                        Text("Listo")
+                            .font(.headline)
+                            .foregroundColor(.black)
+                            .frame(maxWidth: .infinity)
+                            .padding(14)
+                            .background(Color.white)
+                            .clipShape(Capsule())
+                    }
+                    .padding(.top, 6)
+                }
+                .padding(20)
+            }
+        }
     }
 }
