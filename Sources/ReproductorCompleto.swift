@@ -1,11 +1,69 @@
-
 import SwiftUI
 import UIKit
+import AVFoundation
+
+// MARK: - VIDEO DE FONDO (CANVAS)
+
+struct VideoFondoCanvas: UIViewRepresentable {
+    let url: URL
+
+    func makeUIView(context: Context) -> UIView {
+        let vista = UIView(frame: .zero)
+        vista.backgroundColor = .black
+
+        let asset = AVURLAsset(url: url)
+        let item = AVPlayerItem(asset: asset)
+        let queuePlayer = AVQueuePlayer()
+        let looper = AVPlayerLooper(player: queuePlayer, templateItem: item)
+
+        let playerLayer = AVPlayerLayer(player: queuePlayer)
+        playerLayer.videoGravity = .resizeAspectFill
+        playerLayer.frame = vista.bounds
+        vista.layer.addSublayer(playerLayer)
+
+        queuePlayer.isMuted = true
+        queuePlayer.play()
+
+        context.coordinator.queuePlayer = queuePlayer
+        context.coordinator.looper = looper
+        context.coordinator.playerLayer = playerLayer
+
+        return vista
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {
+        DispatchQueue.main.async {
+            context.coordinator.playerLayer?.frame = uiView.bounds
+        }
+    }
+
+    static func dismantleUIView(_ uiView: UIView, coordinator: Coordinator) {
+        coordinator.queuePlayer?.pause()
+        coordinator.looper?.disableLooping()
+        coordinator.queuePlayer = nil
+        coordinator.looper = nil
+    }
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+
+    final class Coordinator {
+        var queuePlayer: AVQueuePlayer?
+        var looper: AVPlayerLooper?
+        var playerLayer: AVPlayerLayer?
+    }
+}
+
+// MARK: - REPRODUCTOR COMPLETO
 
 struct ReproductorCompleto: View {
 
     @ObservedObject var reproductor: Reproductor
     @Environment(\.dismiss) private var dismiss
+
+    @AppStorage("streamify_modo_visual")
+    private var modoVisual = "video"
 
     @State private var progresoLocal: Double = 0
     @State private var arrastrando = false
@@ -35,10 +93,43 @@ struct ReproductorCompleto: View {
         return reproductor.progresoDescarga[cancion.clave] ?? 0
     }
 
+    private var tieneVideoDisponible: Bool {
+        guard let v = cancion?.urlVideo?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !v.isEmpty,
+              URL(string: v) != nil else {
+            return false
+        }
+        return true
+    }
+
+    private var mostrandoVideoDeFondo: Bool {
+        modoVisual == "video" && tieneVideoDisponible
+    }
+
     var body: some View {
         ZStack {
             Color(red: 0.07, green: 0.07, blue: 0.07)
                 .ignoresSafeArea()
+
+            if mostrandoVideoDeFondo,
+               let videoStr = cancion?.urlVideo,
+               let videoURL = URL(string: videoStr) {
+                VideoFondoCanvas(url: videoURL)
+                    .id(videoURL.absoluteString)
+                    .ignoresSafeArea()
+                    .overlay(
+                        LinearGradient(
+                            colors: [
+                                Color.black.opacity(0.35),
+                                Color.black.opacity(0.55),
+                                Color.black.opacity(0.85)
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .ignoresSafeArea()
+                    )
+            }
 
             VStack(spacing: 0) {
 
@@ -60,27 +151,57 @@ struct ReproductorCompleto: View {
 
                     Spacer()
 
-                    Image(systemName: "ellipsis")
-                        .font(.title2)
-                        .foregroundColor(.white)
+                    HStack(spacing: 14) {
+                        if tieneVideoDisponible {
+                            Button {
+                                withAnimation(.easeInOut(duration: 0.25)) {
+                                    modoVisual = (modoVisual == "video") ? "foto" : "video"
+                                }
+                            } label: {
+                                HStack(spacing: 5) {
+                                    Image(systemName: mostrandoVideoDeFondo ? "photo.fill" : "film.fill")
+                                        .font(.caption.bold())
+                                    Text(mostrandoVideoDeFondo ? "Foto" : "Video")
+                                        .font(.caption.bold())
+                                }
+                                .foregroundColor(.black)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(Color.green)
+                                .clipShape(Capsule())
+                            }
+                        }
+
+                        Image(systemName: "ellipsis")
+                            .font(.title2)
+                            .foregroundColor(.white)
+                    }
                 }
                 .padding()
 
                 Spacer(minLength: 12)
 
-                // PORTADA
-                PortadaCancion(url: cancion?.urlPortada ?? "")
-                    .frame(width: 320, height: 320)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.white.opacity(0.12), lineWidth: 1)
-                    )
-                    .shadow(color: .black.opacity(0.5), radius: 20, y: 10)
-                    .padding(.bottom, 30)
+                // PORTADA (SE MUESTRA EN MODO FOTO O SI NO HAY VIDEO)
+                if !mostrandoVideoDeFondo {
+                    PortadaCancion(url: cancion?.urlPortada ?? "")
+                        .frame(width: 320, height: 320)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                        )
+                        .shadow(color: .black.opacity(0.5), radius: 20, y: 10)
+                        .padding(.bottom, 30)
+                }
 
                 // INFORMACIÓN
-                HStack {
+                HStack(spacing: 12) {
+                    if mostrandoVideoDeFondo {
+                        PortadaCancion(url: cancion?.urlPortada ?? "")
+                            .frame(width: 52, height: 52)
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                    }
+
                     VStack(alignment: .leading, spacing: 6) {
                         Text(cancion?.titulo ?? "Sin canción")
                             .font(.title2.bold())
@@ -89,7 +210,7 @@ struct ReproductorCompleto: View {
 
                         Text(cancion?.artista ?? "")
                             .font(.headline)
-                            .foregroundColor(.gray)
+                            .foregroundColor(mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray)
                             .lineLimit(1)
                     }
 
@@ -185,7 +306,7 @@ struct ReproductorCompleto: View {
                         ))
                     }
                     .font(.caption2)
-                    .foregroundColor(.gray)
+                    .foregroundColor(mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray)
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, 20)
@@ -259,8 +380,8 @@ struct ReproductorCompleto: View {
                     reproductor: reproductor,
                     alExpandir: { mostrarLetras = true }
                 )
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 10)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 10)
             }
         }
         .onAppear {
@@ -392,38 +513,38 @@ struct LetrasGlowView: View {
 
             // TÍTULO
             if !expandida {
-            HStack {
-                Image(systemName: "quote.bubble")
-                    .foregroundColor(colorBase)
+                HStack {
+                    Image(systemName: "quote.bubble")
+                        .foregroundColor(colorBase)
 
-                Text("LETRA DE LA CANCIÓN")
-                    .font(.caption.bold())
-                    .tracking(2)
-                    .foregroundColor(.white)
+                    Text("LETRA DE LA CANCIÓN")
+                        .font(.caption.bold())
+                        .tracking(2)
+                        .foregroundColor(.white)
 
-                Spacer()
+                    Spacer()
 
-                if reproductor.cargandoLetra {
-                    ProgressView()
-                        .tint(.green)
-                }
+                    if reproductor.cargandoLetra {
+                        ProgressView()
+                            .tint(.green)
+                    }
 
-                if let alExpandir {
-                    Button {
-                        alExpandir()
-                    } label: {
-                        Image(systemName: "arrow.up.left.and.arrow.down.right")
-                            .font(.system(size: 15, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(width: 38, height: 38)
-                            .background(Color.white.opacity(0.14))
-                            .clipShape(Circle())
+                    if let alExpandir {
+                        Button {
+                            alExpandir()
+                        } label: {
+                            Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                .font(.system(size: 15, weight: .bold))
+                                .foregroundColor(.white)
+                                .frame(width: 38, height: 38)
+                                .background(Color.white.opacity(0.14))
+                                .clipShape(Circle())
+                        }
                     }
                 }
-            }
 
-            Divider()
-                .overlay(Color.white.opacity(0.12))
+                Divider()
+                    .overlay(Color.white.opacity(0.12))
             }
 
             if reproductor.cargandoLetra {
