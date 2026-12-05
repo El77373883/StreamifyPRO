@@ -1,4 +1,3 @@
-
 import SwiftUI
 
 // MARK: - PORTADAS
@@ -55,15 +54,15 @@ struct MainView: View {
     var body: some View {
         TabView {
             InicioView(
-    reproductor: reproductor,
-    buscador: buscador
-)
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    miniPlayer
-                }
-                .tabItem {
-                    Label("Inicio", systemImage: "house.fill")
-                }
+                reproductor: reproductor,
+                buscador: buscador
+            )
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                miniPlayer
+            }
+            .tabItem {
+                Label("Inicio", systemImage: "house.fill")
+            }
 
             BuscarView(
                 buscador: buscador,
@@ -105,9 +104,16 @@ struct MainView: View {
         .fullScreenCover(isPresented: $mostrarCompleto) {
             ReproductorCompleto(reproductor: reproductor)
         }
+        .alert(
+            reproductor.tituloAnuncio,
+            isPresented: $reproductor.mostrarAnuncio
+        ) {
+            Button("Continuar", role: .cancel) { }
+        } message: {
+            Text(reproductor.detalleAnuncio)
+        }
     }
 }
-
 
 // MARK: - INICIO
 
@@ -664,7 +670,6 @@ struct BibliotecaView: View {
     }
 }
 
-
 // MARK: - BOTÓN DE DESCARGA
 
 struct BotonDescarga: View {
@@ -726,8 +731,6 @@ struct BotonDescarga: View {
         .disabled(descargada || descargando)
     }
 }
-
-
 
 // MARK: - FILA DE CANCIÓN
 
@@ -835,8 +838,8 @@ struct CuentaView: View {
                                     .font(.title3.bold())
 
                                 Text(plan == "Gratis"
-                                     ? "Estás usando el plan gratuito"
-                                     : "Plan seleccionado")
+                                     ? "30 descargas • 16 next hoy • Con anuncios"
+                                     : "Descargas ilimitadas • Mejor calidad • Sin anuncios")
                                     .font(.caption)
                                     .foregroundColor(.gray)
                             }
@@ -1091,6 +1094,9 @@ struct PerfilStreamify: View {
 // MARK: - CONFIGURACIÓN
 
 struct ConfiguracionStreamify: View {
+    @AppStorage("streamify_plan")
+    private var plan = "Gratis"
+
     @AppStorage("streamify_calidad_alta")
     private var calidadAlta = false
 
@@ -1100,19 +1106,39 @@ struct ConfiguracionStreamify: View {
     @AppStorage("streamify_notificaciones")
     private var notificaciones = true
 
+    private var esDePago: Bool {
+        plan == "Premium" || plan == "Familiar"
+    }
+
     var body: some View {
         Form {
-            Section("Reproducción") {
-                Toggle("Reproducción automática", isOn: $reproduccion)
-                Toggle("Calidad de audio alta", isOn: $calidadAlta)
+            Section("Calidad de audio") {
+                Toggle("Calidad de audio alta (320 kbps)", isOn: Binding(
+                    get: { esDePago ? calidadAlta : false },
+                    set: { nuevoValor in
+                        if esDePago {
+                            calidadAlta = nuevoValor
+                        }
+                    }
+                ))
+                .disabled(!esDePago)
+
+                if !esDePago {
+                    Text("Disponible en Streamify Premium y Familiar.")
+                        .font(.caption)
+                        .foregroundColor(.green)
+                }
             }
 
-            Section("Notificaciones") {
+            Section("Reproducción y opciones") {
+                Toggle("Reproducción automática", isOn: $reproduccion)
                 Toggle("Notificaciones", isOn: $notificaciones)
             }
 
             Section {
-                Text("Estas preferencias se guardan en este dispositivo. Algunas opciones todavía no están conectadas al reproductor.")
+                Text(esDePago
+                     ? "Tienes desbloqueada la calidad alta y todas las opciones de tu plan \(plan)."
+                     : "En el plan Gratis la calidad es estándar. Actualiza a Premium o Familiar para activar mejor calidad y más opciones.")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -1157,6 +1183,9 @@ struct PrivacidadStreamify: View {
 struct PlanesStreamify: View {
     @Binding var plan: String
 
+    @AppStorage("streamify_calidad_alta")
+    private var calidadAlta = false
+
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
@@ -1171,29 +1200,47 @@ struct PlanesStreamify: View {
                 Text("Tu plan actual: \(plan)")
                     .foregroundColor(.gray)
 
-                tarjeta(
+                tarjetaPlan(
                     nombre: "Gratis",
-                    descripcion: "Tu música en Streamify",
-                    icono: "music.note"
+                    precio: "$0 / mes",
+                    subtitulo: "Plan básico con límites diarios y anuncios",
+                    icono: "music.note",
+                    beneficios: [
+                        "Hasta 30 canciones descargables",
+                        "16 next por día (se reinician hasta mañana)",
+                        "Calidad de audio estándar",
+                        "Incluye anuncios"
+                    ]
                 )
 
-                tarjeta(
+                tarjetaPlan(
                     nombre: "Premium",
-                    descripcion: "Plan individual",
-                    icono: "crown.fill"
+                    precio: "$99 MXN / mes",
+                    subtitulo: "Plan individual de pago sin límites ni anuncios",
+                    icono: "crown.fill",
+                    beneficios: [
+                        "Descargas ilimitadas",
+                        "Next ilimitados todo el día",
+                        "Mejor calidad de audio (Alta definición)",
+                        "Sin anuncios",
+                        "Más opciones: letras sincronizadas, colores y efectos neón",
+                        "Modo sin conexión completo"
+                    ]
                 )
 
-                tarjeta(
+                tarjetaPlan(
                     nombre: "Familiar",
-                    descripcion: "Una opción para compartir en familia",
-                    icono: "person.2.fill"
+                    precio: "$149 MXN / mes",
+                    subtitulo: "Plan de pago para compartir en familia",
+                    icono: "person.2.fill",
+                    beneficios: [
+                        "Todo lo incluido en Streamify Premium",
+                        "Hasta 6 cuentas o perfiles en familia",
+                        "Descargas y next ilimitados",
+                        "Mejor calidad de audio (Alta definición)",
+                        "Sin anuncios y con todas las opciones desbloqueadas"
+                    ]
                 )
-
-                Text("Los planes Premium y Familiar son opciones visuales por ahora. No hay pagos ni suscripciones activas conectadas.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding()
             }
             .padding()
         }
@@ -1201,33 +1248,64 @@ struct PlanesStreamify: View {
         .navigationTitle("Planes")
     }
 
-    private func tarjeta(
+    private func tarjetaPlan(
         nombre: String,
-        descripcion: String,
-        icono: String
+        precio: String,
+        subtitulo: String,
+        icono: String,
+        beneficios: [String]
     ) -> some View {
-        VStack(spacing: 12) {
-            Image(systemName: icono)
-                .font(.largeTitle)
-                .foregroundColor(.green)
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(spacing: 6) {
+                Image(systemName: icono)
+                    .font(.largeTitle)
+                    .foregroundColor(.green)
 
-            Text("Streamify \(nombre)")
-                .font(.title2.bold())
+                Text("Streamify \(nombre)")
+                    .font(.title2.bold())
+                    .foregroundColor(.white)
 
-            Text(descripcion)
-                .foregroundColor(.gray)
+                Text(precio)
+                    .font(.headline)
+                    .foregroundColor(.green)
+
+                Text(subtitulo)
+                    .font(.subheadline)
+                    .foregroundColor(.gray)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(beneficios, id: \.self) { beneficio in
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: nombre == "Gratis" ? "checkmark.circle" : "checkmark.circle.fill")
+                            .foregroundColor(.green)
+
+                        Text(beneficio)
+                            .font(.subheadline)
+                            .foregroundColor(.white)
+                    }
+                }
+            }
+            .padding(.vertical, 4)
 
             if plan == nombre {
                 Text("PLAN ACTUAL")
                     .font(.caption.bold())
                     .foregroundColor(.green)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 4)
             } else {
                 Button {
-                    if nombre == "Gratis" {
-                        plan = "Gratis"
+                    plan = nombre
+                    if nombre == "Premium" || nombre == "Familiar" {
+                        calidadAlta = true
+                    } else {
+                        calidadAlta = false
                     }
                 } label: {
-                    Text(nombre == "Gratis" ? "Seleccionar" : "Próximamente")
+                    Text(nombre == "Gratis" ? "Cambiar a Gratis" : "Suscribirme a \(nombre)")
                         .font(.headline)
                         .foregroundColor(.black)
                         .frame(maxWidth: .infinity)
@@ -1235,13 +1313,19 @@ struct PlanesStreamify: View {
                         .background(Color.green)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
-                .disabled(nombre != "Gratis")
             }
         }
         .padding()
         .frame(maxWidth: .infinity)
         .background(Color(white: 0.13))
         .clipShape(RoundedRectangle(cornerRadius: 18))
+        .overlay {
+            RoundedRectangle(cornerRadius: 18)
+                .stroke(
+                    plan == nombre ? Color.green : Color.white.opacity(0.08),
+                    lineWidth: plan == nombre ? 2 : 1
+                )
+        }
     }
 }
 
@@ -1274,25 +1358,115 @@ struct InformacionStreamify: View {
 // MARK: - PREMIUM
 
 struct PremiumView: View {
+    @AppStorage("streamify_plan")
+    private var plan = "Gratis"
+
+    @State private var mostrarPlanes = false
+
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                Image(systemName: "crown.fill")
-                    .font(.system(size: 75))
-                    .foregroundColor(.green)
+            ScrollView {
+                VStack(spacing: 20) {
+                    Image(systemName: "crown.fill")
+                        .font(.system(size: 70))
+                        .foregroundColor(.green)
+                        .padding(.top, 20)
 
-                Text("Streamify Premium")
-                    .font(.largeTitle.bold())
+                    Text("Streamify \(plan)")
+                        .font(.largeTitle.bold())
 
-                Text("Tu experiencia musical.")
-                    .foregroundColor(.gray)
+                    Text(descripcionPlanActual)
+                        .foregroundColor(.gray)
+                        .multilineTextAlignment(.center)
 
-                Text("Próximamente más funciones.")
-                    .foregroundColor(.secondary)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Beneficios de tu plan actual")
+                            .font(.headline)
+                            .foregroundColor(.green)
+
+                        ForEach(beneficiosActuales, id: \.self) { item in
+                            HStack(spacing: 10) {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundColor(.green)
+                                Text(item)
+                                    .foregroundColor(.white)
+                            }
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(Color(white: 0.13))
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+
+                    Button {
+                        mostrarPlanes = true
+                    } label: {
+                        Text(plan == "Gratis" ? "Mejorar a Premium o Familiar" : "Ver o cambiar mi plan")
+                            .font(.headline)
+                            .foregroundColor(.black)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color.green)
+                            .clipShape(Capsule())
+                    }
+                }
+                .padding()
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.black)
             .navigationTitle("Premium")
+            .sheet(isPresented: $mostrarPlanes) {
+                NavigationStack {
+                    PlanesStreamify(plan: $plan)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button("Listo") {
+                                    mostrarPlanes = false
+                                }
+                                .foregroundColor(.green)
+                            }
+                        }
+                }
+                .preferredColorScheme(.dark)
+            }
+        }
+    }
+
+    private var descripcionPlanActual: String {
+        switch plan {
+        case "Premium":
+            return "Plan de pago activo: descargas ilimitadas, mejor calidad y todas las opciones desbloqueadas."
+        case "Familiar":
+            return "Plan Familiar de pago activo: comparte música en alta calidad, sin anuncios ni límites."
+        default:
+            return "Plan Gratis: hasta 30 descargas, 16 next hasta mañana, calidad estándar y con anuncios."
+        }
+    }
+
+    private var beneficiosActuales: [String] {
+        switch plan {
+        case "Premium":
+            return [
+                "Descargas ilimitadas",
+                "Next ilimitados",
+                "Mejor calidad de audio",
+                "Sin anuncios",
+                "Personalización completa de letras y opciones"
+            ]
+        case "Familiar":
+            return [
+                "Todo lo incluido en Streamify Premium",
+                "Hasta 6 miembros en familia",
+                "Descargas y next ilimitados",
+                "Mejor calidad de audio",
+                "Sin anuncios y opciones completas"
+            ]
+        default:
+            return [
+                "Hasta 30 canciones descargables",
+                "16 next (se reinician hasta mañana)",
+                "Calidad de audio estándar",
+                "Incluye anuncios"
+            ]
         }
     }
 }
