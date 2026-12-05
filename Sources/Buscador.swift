@@ -1,5 +1,4 @@
 
-
 import Foundation
 import SwiftUI
 
@@ -19,6 +18,12 @@ class Buscador: ObservableObject {
 
     private var tareaBusqueda: DispatchWorkItem?
 
+    // Catálogo remoto de Streamify
+    private var cancionesCatalogo: [Cancion] = []
+
+    private let urlCatalogo =
+    "https://raw.githubusercontent.com/El77373883/StreamifyPRO/main/Sources/canciones.json"
+
     private let artistasIniciales = [
         "Chuyin",
         "Calle 24",
@@ -28,9 +33,24 @@ class Buscador: ObservableObject {
         "Natanael Cano"
     ]
 
+    // MARK: - MODELO DEL CATÁLOGO
+
+    private struct RespuestaCatalogo: Decodable {
+        let canciones: [Cancion]
+    }
+
     // MARK: - CARGA INICIAL
 
     func cargarInicio() {
+        cargarCancionesRemotas { [weak self] canciones in
+            guard let self = self else { return }
+
+            self.recomendaciones = self.combinar(
+                canciones,
+                self.recomendaciones
+            )
+        }
+
         cargarArtistasPopulares()
 
         if recomendaciones.isEmpty {
@@ -38,8 +58,90 @@ class Buscador: ObservableObject {
         }
     }
 
+    // MARK: - CARGAR CANCIONES DE GITHUB
+
+    func cargarCancionesRemotas(
+        completion: (([Cancion]) -> Void)? = nil
+    ) {
+        guard let url = URL(string: urlCatalogo) else {
+            completion?([])
+            return
+        }
+
+        var request = URLRequest(url: url)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.timeoutInterval = 20
+
+        URLSession.shared.dataTask(with: request) {
+            [weak self] data, response, error in
+
+            guard let self = self else { return }
+
+            guard error == nil,
+                  let data = data,
+                  let http = response as? HTTPURLResponse,
+                  http.statusCode == 200 else {
+
+                DispatchQueue.main.async {
+                    completion?(self.cancionesCatalogo)
+                }
+                return
+            }
+
+            do {
+                let respuesta = try JSONDecoder().decode(
+                    RespuestaCatalogo.self,
+                    from: data
+                )
+
+                DispatchQueue.main.async {
+                    self.cancionesCatalogo = respuesta.canciones
+
+                    self.recomendaciones = self.combinar(
+                        respuesta.canciones,
+                        self.recomendaciones
+                    )
+
+                    completion?(respuesta.canciones)
+                }
+
+            } catch {
+                print("Error leyendo canciones.json:", error)
+
+                DispatchQueue.main.async {
+                    completion?(self.cancionesCatalogo)
+                }
+            }
+        }.resume()
+    }
+
+    // MARK: - EVITAR DUPLICADOS
+
+    private func combinar(
+        _ primera: [Cancion],
+        _ segunda: [Cancion]
+    ) -> [Cancion] {
+
+        var resultado: [Cancion] = []
+        var claves = Set<String>()
+
+        for cancion in primera + segunda {
+            let clave = cancion.clave
+
+            if claves.insert(clave).inserted {
+                resultado.append(cancion)
+            }
+        }
+
+        return resultado
+    }
+
+    // MARK: - ARTISTAS POPULARES
+
     private func cargarArtistasPopulares() {
         let grupo = DispatchGroup()
+        let lock = NSLock()
+
         var encontrados: [Artista] = []
 
         for nombre in artistasIniciales {
@@ -47,8 +149,11 @@ class Buscador: ObservableObject {
 
             consultarArtistas(nombre) { artistas in
                 if let artista = artistas.first {
+                    lock.lock()
                     encontrados.append(artista)
+                    lock.unlock()
                 }
+
                 grupo.leave()
             }
         }
@@ -58,6 +163,8 @@ class Buscador: ObservableObject {
         }
     }
 
+    // MARK: - CANCIONES INICIALES
+
     private func buscarCancionesIniciales() {
         let consultas = [
             "Chuyin",
@@ -66,22 +173,26 @@ class Buscador: ObservableObject {
         ]
 
         let grupo = DispatchGroup()
+        let lock = NSLock()
+
         var canciones: [Cancion] = []
 
         for consulta in consultas {
             grupo.enter()
 
             consultarCanciones(consulta) { resultado in
+                lock.lock()
                 canciones.append(contentsOf: resultado)
+                lock.unlock()
+
                 grupo.leave()
             }
         }
 
         grupo.notify(queue: .main) {
-            self.recomendaciones = Array(
-                canciones.reduce(into: [String: Cancion]()) {
-                    $0[$1.clave] = $1
-                }.values
+            self.recomendaciones = self.combinar(
+                self.cancionesCatalogo,
+                canciones
             )
         }
     }
@@ -110,28 +221,59 @@ class Buscador: ObservableObject {
             guard let self = self else { return }
 
             let grupo = DispatchGroup()
+            let lock = NSLock()
 
             var cancionesEncontradas: [Cancion] = []
             var artistasEncontrados: [Artista] = []
+            var cancionesRemotas: [Cancion] = []
 
+            // Catálogo propio de Streamify
             grupo.enter()
-            self.consultarCanciones(texto) { canciones in
-                cancionesEncontradas = canciones
+
+            self.cargarCancionesRemotas { canciones in
+                lock.lock()
+                cancionesRemotas = canciones.filter { cancion in
+                    cancion.titulo.localizedCaseInsensitiveContains(texto) ||
+                    cancion.artista.localizedCaseInsensitiveContains(texto) ||
+                    cancion.album.localizedCaseInsensitiveContains(texto)
+                }
+                lock.unlock()
+
                 grupo.leave()
             }
 
+            // Búsqueda Deezer
             grupo.enter()
+
+            self.consultarCanciones(texto) { canciones in
+                lock.lock()
+                cancionesEncontradas = canciones
+                lock.unlock()
+
+                grupo.leave()
+            }
+
+            // Búsqueda de artistas
+            grupo.enter()
+
             self.consultarArtistas(texto) { artistas in
+                lock.lock()
                 artistasEncontrados = artistas
+                lock.unlock()
+
                 grupo.leave()
             }
 
             grupo.notify(queue: .main) {
-                self.resultados = cancionesEncontradas
+                self.resultados = self.combinar(
+                    cancionesRemotas,
+                    cancionesEncontradas
+                )
+
                 self.artistas = artistasEncontrados
                 self.buscando = false
 
-                if cancionesEncontradas.isEmpty &&
+                if self.resultados.isEmpty &&
                     artistasEncontrados.isEmpty {
                     self.errorBusqueda = "No encontramos resultados."
                 }
@@ -146,7 +288,7 @@ class Buscador: ObservableObject {
         )
     }
 
-    // MARK: - CONSULTAR CANCIONES
+    // MARK: - CONSULTAR CANCIONES DE DEEZER
 
     private func consultarCanciones(
         _ termino: String,
@@ -166,7 +308,9 @@ class Buscador: ObservableObject {
             return
         }
 
-        URLSession.shared.dataTask(with: url) { data, _, error in
+        URLSession.shared.dataTask(with: url) {
+            data, _, error in
+
             guard error == nil,
                   let data = data,
                   let respuesta = try? JSONDecoder().decode(
@@ -211,7 +355,9 @@ class Buscador: ObservableObject {
             return
         }
 
-        URLSession.shared.dataTask(with: url) { data, _, error in
+        URLSession.shared.dataTask(with: url) {
+            data, _, error in
+
             guard error == nil,
                   let data = data,
                   let respuesta = try? JSONDecoder().decode(
@@ -277,7 +423,9 @@ class Buscador: ObservableObject {
             return
         }
 
-        URLSession.shared.dataTask(with: url) { data, _, error in
+        URLSession.shared.dataTask(with: url) {
+            data, _, error in
+
             guard error == nil,
                   let data = data,
                   let respuesta = try? JSONDecoder().decode(
@@ -316,7 +464,9 @@ class Buscador: ObservableObject {
             return
         }
 
-        URLSession.shared.dataTask(with: url) { data, _, error in
+        URLSession.shared.dataTask(with: url) {
+            data, _, error in
+
             guard error == nil,
                   let data = data,
                   let respuesta = try? JSONDecoder().decode(
