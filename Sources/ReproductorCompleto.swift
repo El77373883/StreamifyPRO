@@ -9,6 +9,7 @@ struct ReproductorCompleto: View {
 
     @State private var progresoLocal: Double = 0
     @State private var arrastrando = false
+    @State private var mostrarLetras = false
 
     private var cancion: Cancion? {
         reproductor.cancionActual
@@ -254,7 +255,10 @@ struct ReproductorCompleto: View {
                 Spacer(minLength: 12)
 
                 // LETRAS GLOW
-                LetrasGlowView(reproductor: reproductor)
+                LetrasGlowView(
+                    reproductor: reproductor,
+                    alExpandir: { mostrarLetras = true }
+                )
                     .padding(.horizontal, 16)
                     .padding(.bottom, 10)
             }
@@ -264,6 +268,9 @@ struct ReproductorCompleto: View {
         }
         .onChange(of: reproductor.cancionActual?.clave) { _ in
             progresoLocal = 0
+        }
+        .fullScreenCover(isPresented: $mostrarLetras) {
+            LetrasPantallaCompleta(reproductor: reproductor)
         }
     }
 
@@ -285,6 +292,10 @@ struct ReproductorCompleto: View {
 struct LetrasGlowView: View {
 
     @ObservedObject var reproductor: Reproductor
+
+    // Modo pantalla completa (sin tarjeta) y acción del botón expandir
+    var expandida: Bool = false
+    var alExpandir: (() -> Void)? = nil
 
     private struct Linea: Identifiable {
         let id: Int
@@ -368,6 +379,7 @@ struct LetrasGlowView: View {
         VStack(alignment: .leading, spacing: 18) {
 
             // TÍTULO
+            if !expandida {
             HStack {
                 Image(systemName: "quote.bubble")
                     .foregroundColor(.green)
@@ -383,10 +395,24 @@ struct LetrasGlowView: View {
                     ProgressView()
                         .tint(.green)
                 }
+
+                if let alExpandir {
+                    Button {
+                        alExpandir()
+                    } label: {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundColor(.white)
+                            .frame(width: 38, height: 38)
+                            .background(Color.white.opacity(0.14))
+                            .clipShape(Circle())
+                    }
+                }
             }
 
             Divider()
                 .overlay(Color.white.opacity(0.12))
+            }
 
             if reproductor.cargandoLetra {
 
@@ -410,14 +436,14 @@ struct LetrasGlowView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         ForEach(lineas) { linea in
                             Text(linea.texto)
-                                .font(.system(size: 19, weight: .semibold))
+                                .font(.system(size: expandida ? 24 : 19, weight: .semibold))
                                 .foregroundColor(.white.opacity(0.8))
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, 12)
                 }
-                .frame(maxHeight: 220)
+                .frame(maxHeight: expandida ? CGFloat.infinity : 220)
 
             } else {
 
@@ -438,7 +464,9 @@ struct LetrasGlowView: View {
                                 Text(linea.texto)
                                     .font(
                                         .system(
-                                            size: activa ? 25 : 19,
+                                            size: activa
+                                                ? (expandida ? 32 : 25)
+                                                : (expandida ? 26 : 19),
                                             weight: activa ? .bold : .semibold
                                         )
                                     )
@@ -473,7 +501,7 @@ struct LetrasGlowView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 35)
                     }
-                    .frame(maxHeight: 230)
+                    .frame(maxHeight: expandida ? CGFloat.infinity : 230)
                     .onChange(of: indiceActivo) { nuevoIndice in
 
                         guard sincronizadas.indices.contains(nuevoIndice) else {
@@ -501,23 +529,147 @@ struct LetrasGlowView: View {
                 }
             }
         }
-        .padding(18)
+        .padding(expandida ? 0 : 18)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxHeight: expandida ? CGFloat.infinity : nil)
         .background(
+            Group {
+                if expandida {
+                    Color.clear
+                } else {
+                    LinearGradient(
+                        colors: [
+                            Color.green.opacity(0.16),
+                            Color.black.opacity(0.95),
+                            Color.black
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                }
+            }
+        )
+        .clipShape(RoundedRectangle(cornerRadius: expandida ? 0 : 20))
+        .overlay(
+            RoundedRectangle(cornerRadius: expandida ? 0 : 20)
+                .stroke(
+                    Color.green.opacity(0.18),
+                    lineWidth: expandida ? 0 : 1
+                )
+        )
+    }
+}
+
+// MARK: - LETRAS EN PANTALLA COMPLETA
+
+struct LetrasPantallaCompleta: View {
+
+    @ObservedObject var reproductor: Reproductor
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ZStack {
             LinearGradient(
                 colors: [
-                    Color.green.opacity(0.16),
-                    Color.black.opacity(0.95),
+                    Color.green.opacity(0.35),
                     Color.black
                 ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
+                startPoint: .top,
+                endPoint: .bottom
             )
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 20))
-        .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .stroke(Color.green.opacity(0.18), lineWidth: 1)
+            .ignoresSafeArea()
+
+            VStack(spacing: 0) {
+
+                // ENCABEZADO
+                HStack {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "chevron.down")
+                            .font(.title2)
+                            .foregroundColor(.white)
+                            .frame(width: 44, height: 44)
+                    }
+
+                    Spacer()
+
+                    VStack(spacing: 2) {
+                        Text(reproductor.cancionActual?.titulo ?? "")
+                            .font(.headline)
+                            .foregroundColor(.white)
+                            .lineLimit(1)
+
+                        Text(reproductor.cancionActual?.artista ?? "")
+                            .font(.subheadline)
+                            .foregroundColor(.white.opacity(0.7))
+                            .lineLimit(1)
+                    }
+
+                    Spacer()
+
+                    Color.clear.frame(width: 44, height: 44)
+                }
+                .padding(.horizontal, 12)
+                .padding(.top, 8)
+
+                // LETRA COMPLETA
+                LetrasGlowView(
+                    reproductor: reproductor,
+                    expandida: true
+                )
+                .padding(.horizontal, 24)
+                .padding(.top, 10)
+
+                // PROGRESO
+                VStack(spacing: 6) {
+                    ProgressView(value: reproductor.progreso)
+                        .tint(.white)
+
+                    HStack {
+                        Text(tiempo(
+                            reproductor.progreso * reproductor.duracion
+                        ))
+                        Spacer()
+                        Text("-" + tiempo(
+                            reproductor.duracion * (1 - reproductor.progreso)
+                        ))
+                    }
+                    .font(.caption2)
+                    .foregroundColor(.white.opacity(0.7))
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 8)
+
+                // PLAY / PAUSA
+                Button {
+                    reproductor.alternarPlayPausa()
+                } label: {
+                    ZStack {
+                        Circle()
+                            .fill(.white)
+                            .frame(width: 70, height: 70)
+
+                        Image(systemName: reproductor.reproduciendo
+                              ? "pause.fill" : "play.fill")
+                            .font(.system(size: 28))
+                            .foregroundColor(.black)
+                    }
+                }
+                .padding(.vertical, 16)
+            }
+        }
+    }
+
+    private func tiempo(_ segundos: Double) -> String {
+        guard segundos.isFinite, segundos >= 0 else {
+            return "0:00"
+        }
+
+        return String(
+            format: "%d:%02d",
+            Int(segundos) / 60,
+            Int(segundos) % 60
         )
     }
 }
