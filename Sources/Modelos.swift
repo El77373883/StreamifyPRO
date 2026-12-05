@@ -51,33 +51,6 @@ struct Artista: Identifiable, Codable, Equatable {
     }
 }
 
-struct RespuestaArtistas: Codable {
-    let data: [Artista]
-}
-
-// MARK: - RESPUESTA DE CANCIONES
-
-struct DeezerResponse: Codable {
-    let data: [DeezerItem]
-}
-
-struct DeezerItem: Codable, Identifiable {
-    let id: Int
-    let title: String
-    let artist: DeezerArtist
-    let album: DeezerAlbum
-    let preview: String
-
-    struct DeezerArtist: Codable {
-        let name: String
-    }
-
-    struct DeezerAlbum: Codable {
-        let title: String
-        let cover_medium: String
-    }
-}
-
 // MARK: - ÁLBUMES
 
 struct AlbumArtista: Codable, Identifiable {
@@ -89,8 +62,4 @@ struct AlbumArtista: Codable, Identifiable {
     var portada: String {
         cover_medium ?? ""
     }
-}
-
-struct RespuestaAlbumes: Codable {
-    let data: [AlbumArtista]
 }
