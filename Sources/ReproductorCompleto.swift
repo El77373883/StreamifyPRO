@@ -179,10 +179,12 @@ struct ReproductorCompleto: View {
                 }
                 .padding()
 
-                Spacer(minLength: 12)
+                if mostrandoVideoDeFondo {
+                    Spacer()
+                } else {
+                    Spacer(minLength: 12)
 
-                // PORTADA (SE MUESTRA EN MODO FOTO O SI NO HAY VIDEO)
-                if !mostrandoVideoDeFondo {
+                    // PORTADA (SE MUESTRA EN MODO FOTO O SI NO HAY VIDEO)
                     PortadaCancion(url: cancion?.urlPortada ?? "")
                         .frame(width: 320, height: 320)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -309,7 +311,7 @@ struct ReproductorCompleto: View {
                     .foregroundColor(mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray)
                 }
                 .padding(.horizontal, 24)
-                .padding(.top, 20)
+                .padding(.top, 16)
                 .onChange(of: reproductor.progreso) { nuevo in
                     if !arrastrando {
                         progresoLocal = nuevo
@@ -343,11 +345,11 @@ struct ReproductorCompleto: View {
                         ZStack {
                             Circle()
                                 .fill(.white)
-                                .frame(width: 76, height: 76)
+                                .frame(width: 72, height: 72)
 
                             Image(systemName: reproductor.reproduciendo
                                   ? "pause.fill" : "play.fill")
-                                .font(.system(size: 30))
+                                .font(.system(size: 28))
                                 .foregroundColor(.black)
                         }
                     }
@@ -371,16 +373,20 @@ struct ReproductorCompleto: View {
                             )
                     }
                 }
-                .padding(.top, 28)
+                .padding(.top, 20)
 
-                Spacer(minLength: 12)
+                if !mostrandoVideoDeFondo {
+                    Spacer(minLength: 12)
+                }
 
                 // LETRAS GLOW
                 LetrasGlowView(
                     reproductor: reproductor,
                     alExpandir: { mostrarLetras = true }
                 )
+                .frame(maxHeight: mostrandoVideoDeFondo ? 145 : nil)
                 .padding(.horizontal, 16)
+                .padding(.top, mostrandoVideoDeFondo ? 14 : 0)
                 .padding(.bottom, 10)
             }
         }
