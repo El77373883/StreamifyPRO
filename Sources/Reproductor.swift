@@ -551,7 +551,7 @@ class Reproductor: ObservableObject {
         timer?.cancel()
 
         timer = Timer.publish(
-            every: 0.5,
+            every: 0.25,
             on: .main,
             in: .common
         )
