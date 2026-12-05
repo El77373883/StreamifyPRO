@@ -29,15 +29,6 @@ class Buscador: ObservableObject {
     private let urlCatalogo =
     "https://raw.githubusercontent.com/El77373883/StreamifyPRO/main/Sources/canciones.json"
 
-    private let artistasIniciales = [
-        "Chuyin",
-        "Calle 24",
-        "Jorsshh",
-        "Peso Pluma",
-        "Junior H",
-        "Natanael Cano"
-    ]
-
     private struct RespuestaCatalogo: Decodable {
         let canciones: [CancionCatalogo]
     }
@@ -69,14 +60,9 @@ class Buscador: ObservableObject {
         cargarCancionesRemotas { [weak self] canciones in
             guard let self = self else { return }
 
-            self.recomendaciones = self.combinar(
-                canciones,
-                self.recomendaciones
-            )
+            self.recomendaciones = canciones
+            self.artistas = self.artistasDesde(canciones)
         }
-
-        cargarArtistasPopulares()
-        buscarCancionesIniciales()
     }
 
     // MARK: - CARGAR CATÁLOGO REMOTO
@@ -202,72 +188,43 @@ class Buscador: ObservableObject {
         return resultado
     }
 
-    // MARK: - ARTISTAS POPULARES
+    // MARK: - ARTISTAS DESDE EL CATÁLOGO
 
-    private func cargarArtistasPopulares() {
-
-        let grupo = DispatchGroup()
-        let lock = NSLock()
-
-        var encontrados: [Artista] = []
-
-        for nombre in artistasIniciales {
-
-            grupo.enter()
-
-            consultarArtistas(nombre) { artistas in
-
-                if let artista = artistas.first {
-                    lock.lock()
-                    encontrados.append(artista)
-                    lock.unlock()
-                }
-
-                grupo.leave()
-            }
-        }
-
-        grupo.notify(queue: .main) {
-            self.artistas = encontrados
+    private func idEstable(_ texto: String) -> Int {
+        texto.lowercased().unicodeScalars.reduce(7) {
+            ($0 &* 31 &+ Int($1.value)) & 0x7FFFFFFF
         }
     }
 
-    // MARK: - CANCIONES INICIALES
+    private func artistasDesde(_ canciones: [Cancion]) -> [Artista] {
 
-    private func buscarCancionesIniciales() {
+        var vistos = Set<String>()
+        var lista: [Artista] = []
 
-        let consultas = [
-            "Chuyin",
-            "Música mexicana popular",
-            "Peso Pluma"
-        ]
+        for cancion in canciones {
 
-        let grupo = DispatchGroup()
-        let lock = NSLock()
+            let clave = cancion.artista.lowercased()
+            guard vistos.insert(clave).inserted else { continue }
 
-        var canciones: [Cancion] = []
-
-        for consulta in consultas {
-
-            grupo.enter()
-
-            consultarCanciones(consulta) { resultado in
-
-                lock.lock()
-                canciones.append(contentsOf: resultado)
-                lock.unlock()
-
-                grupo.leave()
+            let deEste = canciones.filter {
+                $0.artista.lowercased() == clave
             }
-        }
 
-        grupo.notify(queue: .main) {
+            let albumes = Set(deEste.map { $0.album }).count
 
-            self.recomendaciones = self.combinar(
-                self.cancionesCatalogo,
-                canciones
+            lista.append(
+                Artista(
+                    id: idEstable(cancion.artista),
+                    name: cancion.artista,
+                    picture_medium: cancion.urlPortada,
+                    picture_big: cancion.urlPortada,
+                    nb_fan: nil,
+                    nb_album: albumes
+                )
             )
         }
+
+        return lista
     }
 
     // MARK: - BÚSQUEDA
@@ -301,78 +258,34 @@ class Buscador: ObservableObject {
 
             guard let self = self else { return }
 
-            let grupo = DispatchGroup()
-            let lock = NSLock()
-
-            var cancionesEncontradas: [Cancion] = []
-            var artistasEncontrados: [Artista] = []
-            var cancionesRemotas: [Cancion] = []
-
-            // Catálogo propio
-
-            grupo.enter()
-
             self.cargarCancionesRemotas { canciones in
 
-                let filtradas = canciones.filter { cancion in
+                DispatchQueue.main.async {
 
-                    cancion.titulo.localizedCaseInsensitiveContains(texto) ||
-                    cancion.artista.localizedCaseInsensitiveContains(texto) ||
-                    cancion.album.localizedCaseInsensitiveContains(texto)
-                }
+                    guard identificador == self.numeroBusqueda else {
+                        return
+                    }
 
-                lock.lock()
-                cancionesRemotas = filtradas
-                lock.unlock()
+                    let filtradas = canciones.filter { cancion in
+                        cancion.titulo.localizedCaseInsensitiveContains(texto) ||
+                        cancion.artista.localizedCaseInsensitiveContains(texto) ||
+                        cancion.album.localizedCaseInsensitiveContains(texto)
+                    }
 
-                grupo.leave()
-            }
+                    let artistasEncontrados = self
+                        .artistasDesde(canciones)
+                        .filter {
+                            $0.name.localizedCaseInsensitiveContains(texto)
+                        }
 
-            // Deezer
+                    self.resultados = filtradas
+                    self.artistas = artistasEncontrados
+                    self.buscando = false
 
-            grupo.enter()
-
-            self.consultarCanciones(texto) { canciones in
-
-                lock.lock()
-                cancionesEncontradas = canciones
-                lock.unlock()
-
-                grupo.leave()
-            }
-
-            // Artistas
-
-            grupo.enter()
-
-            self.consultarArtistas(texto) { artistas in
-
-                lock.lock()
-                artistasEncontrados = artistas
-                lock.unlock()
-
-                grupo.leave()
-            }
-
-            grupo.notify(queue: .main) {
-
-                guard identificador == self.numeroBusqueda else {
-                    return
-                }
-
-                self.resultados = self.combinar(
-                    cancionesRemotas,
-                    cancionesEncontradas
-                )
-
-                self.artistas = artistasEncontrados
-                self.buscando = false
-
-                if self.resultados.isEmpty &&
-                    artistasEncontrados.isEmpty {
-
-                    self.errorBusqueda =
-                    "No encontramos resultados."
+                    if filtradas.isEmpty && artistasEncontrados.isEmpty {
+                        self.errorBusqueda =
+                        "No encontramos resultados."
+                    }
                 }
             }
         }
@@ -383,97 +296,6 @@ class Buscador: ObservableObject {
             deadline: .now() + 0.4,
             execute: tarea
         )
-    }
-
-    // MARK: - DEEZER: CANCIONES
-
-    private func consultarCanciones(
-        _ termino: String,
-        completion: @escaping ([Cancion]) -> Void
-    ) {
-
-        var componentes = URLComponents(
-            string: "https://api.deezer.com/search"
-        )
-
-        componentes?.queryItems = [
-            URLQueryItem(name: "q", value: termino),
-            URLQueryItem(name: "limit", value: "30")
-        ]
-
-        guard let url = componentes?.url else {
-            completion([])
-            return
-        }
-
-        URLSession.shared.dataTask(with: url) {
-            data, _, error in
-
-            guard error == nil,
-                  let data = data,
-                  let respuesta = try? JSONDecoder().decode(
-                    DeezerResponse.self,
-                    from: data
-                  ) else {
-
-                completion([])
-                return
-            }
-
-            let canciones = respuesta.data.map { item in
-
-                Cancion(
-                    titulo: item.title,
-                    artista: item.artist.name,
-                    album: item.album.title,
-                    urlPortada: item.album.cover_medium,
-                    urlAudio: item.preview
-                )
-            }
-
-            completion(canciones)
-
-        }.resume()
-    }
-
-    // MARK: - DEEZER: ARTISTAS
-
-    private func consultarArtistas(
-        _ termino: String,
-        completion: @escaping ([Artista]) -> Void
-    ) {
-
-        var componentes = URLComponents(
-            string: "https://api.deezer.com/search/artist"
-        )
-
-        componentes?.queryItems = [
-            URLQueryItem(name: "q", value: termino),
-            URLQueryItem(name: "limit", value: "15")
-        ]
-
-        guard let url = componentes?.url else {
-            completion([])
-            return
-        }
-
-        URLSession.shared.dataTask(with: url) {
-            data, _, error in
-
-            guard error == nil,
-                  let data = data,
-                  let respuesta = try? JSONDecoder().decode(
-                    RespuestaArtistas.self,
-                    from: data
-                  ) else {
-
-                completion([])
-                return
-            }
-
-            completion(respuesta.data)
-
-        }.resume()
     }
 
     // MARK: - ABRIR PERFIL
@@ -490,118 +312,39 @@ class Buscador: ObservableObject {
         cancionesArtista = []
         albumesArtista = []
 
-        let grupo = DispatchGroup()
-
-        grupo.enter()
-
-        consultarCancionesArtista(artista.id) { canciones in
+        cargarCancionesRemotas { [weak self] canciones in
 
             DispatchQueue.main.async {
-                self.cancionesArtista = self.combinar(
-                    self.cancionesCatalogo.filter {
-                        $0.artista.localizedCaseInsensitiveCompare(
-                            artista.name
-                        ) == .orderedSame
-                    },
-                    canciones
-                )
-            }
 
-            grupo.leave()
-        }
+                guard let self = self else { return }
 
-        grupo.enter()
+                let deEste = canciones.filter {
+                    $0.artista.localizedCaseInsensitiveCompare(
+                        artista.name
+                    ) == .orderedSame
+                }
 
-        consultarAlbumesArtista(artista.id) { albumes in
+                self.cancionesArtista = deEste
 
-            DispatchQueue.main.async {
+                var vistos = Set<String>()
+                var albumes: [AlbumArtista] = []
+
+                for cancion in deEste {
+                    if vistos.insert(cancion.album.lowercased()).inserted {
+                        albumes.append(
+                            AlbumArtista(
+                                id: self.idEstable(cancion.album),
+                                title: cancion.album,
+                                cover_medium: cancion.urlPortada,
+                                release_date: nil
+                            )
+                        )
+                    }
+                }
+
                 self.albumesArtista = albumes
+                self.cargandoArtista = false
             }
-
-            grupo.leave()
         }
-
-        grupo.notify(queue: .main) {
-            self.cargandoArtista = false
-        }
-    }
-
-    // MARK: - TOP CANCIONES DEL ARTISTA
-
-    private func consultarCancionesArtista(
-        _ id: Int,
-        completion: @escaping ([Cancion]) -> Void
-    ) {
-
-        let urlString =
-        "https://api.deezer.com/artist/\(id)/top?limit=50"
-
-        guard let url = URL(string: urlString) else {
-            completion([])
-            return
-        }
-
-        URLSession.shared.dataTask(with: url) {
-            data, _, error in
-
-            guard error == nil,
-                  let data = data,
-                  let respuesta = try? JSONDecoder().decode(
-                    DeezerResponse.self,
-                    from: data
-                  ) else {
-
-                completion([])
-                return
-            }
-
-            let canciones = respuesta.data.map { item in
-
-                Cancion(
-                    titulo: item.title,
-                    artista: item.artist.name,
-                    album: item.album.title,
-                    urlPortada: item.album.cover_medium,
-                    urlAudio: item.preview
-                )
-            }
-
-            completion(canciones)
-
-        }.resume()
-    }
-
-    // MARK: - ÁLBUMES DEL ARTISTA
-
-    private func consultarAlbumesArtista(
-        _ id: Int,
-        completion: @escaping ([AlbumArtista]) -> Void
-    ) {
-
-        let urlString =
-        "https://api.deezer.com/artist/\(id)/albums?limit=50"
-
-        guard let url = URL(string: urlString) else {
-            completion([])
-            return
-        }
-
-        URLSession.shared.dataTask(with: url) {
-            data, _, error in
-
-            guard error == nil,
-                  let data = data,
-                  let respuesta = try? JSONDecoder().decode(
-                    RespuestaAlbumes.self,
-                    from: data
-                  ) else {
-
-                completion([])
-                return
-            }
-
-            completion(respuesta.data)
-
-        }.resume()
     }
 }
