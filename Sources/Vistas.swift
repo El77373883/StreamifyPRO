@@ -54,7 +54,10 @@ struct MainView: View {
 
     var body: some View {
         TabView {
-            InicioView(reproductor: reproductor)
+            InicioView(
+    reproductor: reproductor,
+    buscador: buscador
+)
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     miniPlayer
                 }
@@ -105,41 +108,12 @@ struct MainView: View {
     }
 }
 
+
 // MARK: - INICIO
 
 struct InicioView: View {
     @ObservedObject var reproductor: Reproductor
-
-    private let recomendados = [
-        Cancion(
-            titulo: "Amanecido y Regañado",
-            artista: "Chuyin, Calle 24, Jorsshh",
-            album: "Sencillo",
-            urlPortada: "https://i.scdn.co/image/ab67616d0000b2732fc2e4c97820adf4db122e86",
-            urlAudio: "https://archive.org/download/chuyin-x-calle-24-x-jorsshh-amanecido-y-reganado-official-video/Chuyin%20X%20Calle24%20X%20Jorsshh%20-%20Amanecido%20y%20Regan%CC%83ado%20%5BOfficial%20Video%5D.mp3"
-        ),
-        Cancion(
-            titulo: "Midnight City",
-            artista: "M83",
-            album: "Hurry Up",
-            urlPortada: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80",
-            urlAudio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-        ),
-        Cancion(
-    titulo: "Doncellas 10/10",
-    artista: "Chuyin",
-    album: "Sencillo",
-    urlPortada: "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-    urlAudio: "https://archive.org/download/doncellas-10-10_202612/DONCELLAS%2010%2010.mp3"
-),
-        Cancion(
-            titulo: "Levitating",
-            artista: "Dua Lipa",
-            album: "Future Nostalgia",
-            urlPortada: "https://images.unsplash.com/photo-1493225457124-a1a2a5956093?w=600&q=80",
-            urlAudio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
-        )
-    ]
+    @ObservedObject var buscador: Buscador
 
     private let columnas = [
         GridItem(.flexible()),
@@ -150,6 +124,7 @@ struct InicioView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
+
                     Text("Buenas tardes")
                         .font(.largeTitle.bold())
                         .padding(.horizontal)
@@ -158,40 +133,58 @@ struct InicioView: View {
                         .font(.title2.bold())
                         .padding(.horizontal)
 
-                    LazyVGrid(columns: columnas, spacing: 18) {
-                        ForEach(recomendados) { cancion in
-                            Button {
-                                reproductor.reproducir(cancion)
-                            } label: {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    PortadaCancion(url: cancion.urlPortada)
+                    if buscador.recomendaciones.isEmpty {
+                        ProgressView("Cargando tu música...")
+                            .tint(.green)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 35)
+                    } else {
+                        LazyVGrid(columns: columnas, spacing: 18) {
+                            ForEach(buscador.recomendaciones) { cancion in
+
+                                Button {
+                                    reproductor.reproducir(cancion)
+                                } label: {
+                                    VStack(alignment: .leading, spacing: 8) {
+
+                                        PortadaCancion(
+                                            url: cancion.urlPortada
+                                        )
                                         .frame(height: 155)
                                         .clipShape(
                                             RoundedRectangle(cornerRadius: 10)
                                         )
 
-                                    Text(cancion.titulo)
-                                        .font(.headline)
-                                        .foregroundColor(.white)
-                                        .lineLimit(1)
+                                        Text(cancion.titulo)
+                                            .font(.headline)
+                                            .foregroundColor(.white)
+                                            .lineLimit(1)
 
-                                    Text(cancion.artista)
-                                        .font(.caption)
-                                        .foregroundColor(.gray)
-                                        .lineLimit(1)
+                                        Text(cancion.artista)
+                                            .font(.caption)
+                                            .foregroundColor(.gray)
+                                            .lineLimit(1)
+                                    }
                                 }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
+                        .padding(.horizontal)
                     }
-                    .padding(.horizontal)
                 }
                 .padding(.vertical)
             }
             .background(Color.black)
             .navigationTitle("Inicio")
+            .onAppear {
+                if buscador.recomendaciones.isEmpty {
+                    buscador.cargarInicio()
+                }
+            }
         }
     }
+}
+
 }
 
 // MARK: - BUSCAR
