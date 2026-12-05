@@ -26,6 +26,15 @@
       "urlAudio": "https://archive.org/download/pues-ya-ni-pedo/PUES%20YA%20NI%20PEDO.mp3"
     },
     {
+      "id": "rosones",
+      "titulo": "ROSONES",
+      "artista": "Fuerza Regida Jorsshh",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2810_202612/IMG_2810.jpeg",
+      "urlAudio": "https://archive.org/download/fuerza-regida-x-jorsshh-rosones-video-oficial/Fuerza%20Regida%20x%20Jorsshh%20-%20ROSONES%20%28VIDEO%20OFICIAL%29.mp3"
+      "urlVideo": "https://archive.org/download/copy_E29E3AD4-F5FF-4EDB-95F6-DFEB7BD6CED5/copy_E29E3AD4-F5FF-4EDB-95F6-DFEB7BD6CED5.mp4"
+    },
+    {
       "id": "jorsshh-chuyin-manoso",
       "titulo": "Mañoso",
       "artista": "Jorsshh X Chuyin",
