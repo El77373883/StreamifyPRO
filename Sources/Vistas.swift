@@ -1,3 +1,4 @@
+
 import SwiftUI
 
 // MARK: - PORTADAS
@@ -100,9 +101,12 @@ struct MainView: View {
                 }
         }
         .environmentObject(reproductor)
+        .environmentObject(buscador)
         .tint(.green)
         .fullScreenCover(isPresented: $mostrarCompleto) {
             ReproductorCompleto(reproductor: reproductor)
+                .environmentObject(buscador)
+                .environmentObject(reproductor)
         }
         .alert(
             reproductor.tituloAnuncio,
@@ -130,7 +134,6 @@ struct InicioView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-
                     Text("Buenas tardes")
                         .font(.largeTitle.bold())
                         .padding(.horizontal)
@@ -147,19 +150,18 @@ struct InicioView: View {
                     } else {
                         LazyVGrid(columns: columnas, spacing: 18) {
                             ForEach(buscador.recomendaciones) { cancion in
-
                                 Button {
-                                    reproductor.reproducir(cancion, de: buscador.recomendaciones)
+                                    reproductor.reproducir(
+                                        cancion,
+                                        de: buscador.recomendaciones
+                                    )
                                 } label: {
                                     VStack(alignment: .leading, spacing: 8) {
-
-                                        PortadaCancion(
-                                            url: cancion.urlPortada
-                                        )
-                                        .frame(height: 155)
-                                        .clipShape(
-                                            RoundedRectangle(cornerRadius: 10)
-                                        )
+                                        PortadaCancion(url: cancion.urlPortada)
+                                            .frame(height: 155)
+                                            .clipShape(
+                                                RoundedRectangle(cornerRadius: 10)
+                                            )
 
                                         Text(cancion.titulo)
                                             .font(.headline)
@@ -207,8 +209,6 @@ struct BuscarView: View {
                     Text("Buscar")
                         .font(.largeTitle.bold())
                         .padding(.horizontal)
-
-                    // BARRA DE BÚSQUEDA
 
                     HStack(spacing: 10) {
                         Image(systemName: "magnifyingglass")
@@ -317,7 +317,10 @@ struct BuscarView: View {
 
                             ForEach(cancionesMostrar) { cancion in
                                 Button {
-                                    reproductor.reproducir(cancion, de: cancionesMostrar)
+                                    reproductor.reproducir(
+                                        cancion,
+                                        de: cancionesMostrar
+                                    )
                                 } label: {
                                     HStack(spacing: 12) {
                                         PortadaCancion(url: cancion.urlPortada)
@@ -405,9 +408,6 @@ struct PerfilArtistaView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-
-                    // FOTO Y DATOS DEL ARTISTA
-
                     ZStack(alignment: .bottomLeading) {
                         AsyncImage(
                             url: URL(string: artista.fotografia)
@@ -444,12 +444,13 @@ struct PerfilArtistaView: View {
                     }
                     .frame(height: 300)
 
-                    // CONTROLES
-
                     HStack(spacing: 15) {
                         Button {
                             if let primera = buscador.cancionesArtista.first {
-                                reproductor.reproducir(primera, de: buscador.cancionesArtista)
+                                reproductor.reproducir(
+                                    primera,
+                                    de: buscador.cancionesArtista
+                                )
                             }
                         } label: {
                             Label("Reproducir", systemImage: "play.fill")
@@ -476,8 +477,6 @@ struct PerfilArtistaView: View {
                         }
                     }
                     .padding(.horizontal)
-
-                    // PESTAÑAS
 
                     HStack(spacing: 0) {
                         pestañaBoton("Canciones", numero: 0)
@@ -550,7 +549,10 @@ struct PerfilArtistaView: View {
                     id: \.element.id
                 ) { indice, cancion in
                     Button {
-                        reproductor.reproducir(cancion, de: buscador.cancionesArtista)
+                        reproductor.reproducir(
+                            cancion,
+                            de: buscador.cancionesArtista
+                        )
                     } label: {
                         HStack(spacing: 12) {
                             Text("\(indice + 1)")
@@ -642,7 +644,10 @@ struct BibliotecaView: View {
                     } else {
                         ForEach(reproductor.descargas) { cancion in
                             Button {
-                                reproductor.reproducir(cancion, de: reproductor.descargas)
+                                reproductor.reproducir(
+                                    cancion,
+                                    de: reproductor.descargas
+                                )
                             } label: {
                                 FilaCancion(cancion: cancion)
                             }
@@ -878,7 +883,10 @@ struct CuentaView: View {
                         } else {
                             ForEach(reproductor.favoritos) { cancion in
                                 Button {
-                                    reproductor.reproducir(cancion, de: reproductor.favoritos)
+                                    reproductor.reproducir(
+                                        cancion,
+                                        de: reproductor.favoritos
+                                    )
                                 } label: {
                                     FilaCancion(cancion: cancion)
                                 }
@@ -900,7 +908,10 @@ struct CuentaView: View {
                         } else {
                             ForEach(reproductor.descargas) { cancion in
                                 Button {
-                                    reproductor.reproducir(cancion, de: reproductor.descargas)
+                                    reproductor.reproducir(
+                                        cancion,
+                                        de: reproductor.descargas
+                                    )
                                 } label: {
                                     FilaCancion(cancion: cancion)
                                 }
