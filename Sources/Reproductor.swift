@@ -330,6 +330,10 @@ class Reproductor: ObservableObject {
             $0.clave == cancion.clave
         }) {
             indiceActual = indice
+        } else {
+            // La canción no está en la cola actual: empezar una nueva.
+            cola = [cancion]
+            indiceActual = 0
         }
 
         cancionActual = cancion
