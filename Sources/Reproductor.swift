@@ -144,6 +144,13 @@ class Reproductor: ObservableObject {
     @Published var progresoDescarga: [String: Double] = [:]
     @Published var mensajeDescarga = ""
 
+    // Planes y límites diarios
+    @Published var nextRestantesHoy: Int = 16
+    @Published var mensajePlan = ""
+    @Published var mostrarAnuncio = false
+    @Published var tituloAnuncio = "Anuncio de Streamify"
+    @Published var detalleAnuncio = "Pásate a Streamify Premium o Familiar para escuchar sin anuncios y sin límites."
+
     // Cola y controles
     @Published var cola: [Cancion] = []
     @Published var aleatorio = false
@@ -158,6 +165,7 @@ class Reproductor: ObservableObject {
 
     private var indiceActual = 0
     private var descargasActivas: [String: DescargaAudio] = [:]
+    private var contadorSiguienteAnuncio = 0
 
     private var player: AVPlayer?
     private var timer: AnyCancellable?
@@ -165,9 +173,23 @@ class Reproductor: ObservableObject {
 
     private let favoritosKey = "StreamifyFavoritos"
     private let descargasKey = "StreamifyDescargas"
+    private let nextUsadosKey = "StreamifyNextUsadosHoy"
+    private let fechaNextKey = "StreamifyFechaNext"
+
+    private let limiteDescargasGratis = 30
+    private let limiteNextDiariosGratis = 16
+
+    private var planActual: String {
+        UserDefaults.standard.string(forKey: "streamify_plan") ?? "Gratis"
+    }
+
+    private var esPlanGratis: Bool {
+        planActual == "Gratis"
+    }
 
     init() {
         cargarDatos()
+        sincronizarContadorNextDiario()
         configurarControlesRemotos()
     }
 
@@ -176,6 +198,63 @@ class Reproductor: ObservableObject {
 
         if let observadorFinal {
             NotificationCenter.default.removeObserver(observadorFinal)
+        }
+    }
+
+    // MARK: - PLANES Y LÍMITES
+
+    private func claveDiaActual() -> String {
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter.string(from: Date())
+    }
+
+    func sincronizarContadorNextDiario() {
+        let hoy = claveDiaActual()
+        let fechaGuardada = UserDefaults.standard.string(forKey: fechaNextKey)
+
+        if fechaGuardada != hoy {
+            UserDefaults.standard.set(hoy, forKey: fechaNextKey)
+            UserDefaults.standard.set(0, forKey: nextUsadosKey)
+        }
+
+        let usados = UserDefaults.standard.integer(forKey: nextUsadosKey)
+        nextRestantesHoy = max(0, limiteNextDiariosGratis - usados)
+    }
+
+    private func consumirNextGratis() -> Bool {
+        sincronizarContadorNextDiario()
+
+        guard esPlanGratis else {
+            mensajePlan = ""
+            return true
+        }
+
+        let usados = UserDefaults.standard.integer(forKey: nextUsadosKey)
+        guard usados < limiteNextDiariosGratis else {
+            nextRestantesHoy = 0
+            mensajePlan = "Llegaste al límite de 16 next de hoy. Se reinician mañana."
+            return false
+        }
+
+        let nuevoUsados = usados + 1
+        UserDefaults.standard.set(nuevoUsados, forKey: nextUsadosKey)
+        nextRestantesHoy = max(0, limiteNextDiariosGratis - nuevoUsados)
+        mensajePlan = "Te quedan \(nextRestantesHoy) next hasta mañana."
+        return true
+    }
+
+    private func registrarAnuncioSiAplica() {
+        guard esPlanGratis else { return }
+
+        contadorSiguienteAnuncio += 1
+        if contadorSiguienteAnuncio >= 4 {
+            contadorSiguienteAnuncio = 0
+            tituloAnuncio = "Patrocinador de Streamify"
+            detalleAnuncio = "En el plan Gratis se muestran anuncios. Cambia a Premium o Familiar para quitarlos."
+            mostrarAnuncio = true
         }
     }
 
@@ -278,6 +357,12 @@ class Reproductor: ObservableObject {
     func descargar(_ cancion: Cancion) {
         if estaDescargada(cancion) {
             mensajeDescarga = "Esta canción ya está descargada."
+            return
+        }
+
+        if esPlanGratis && descargas.count >= limiteDescargasGratis {
+            mensajeDescarga = "Alcanzaste el límite de \(limiteDescargasGratis) canciones del plan Gratis."
+            mensajePlan = "Pásate a Premium o Familiar para descargar sin límite."
             return
         }
 
@@ -411,6 +496,7 @@ class Reproductor: ObservableObject {
 
     func siguiente() {
         guard !cola.isEmpty else { return }
+        guard consumirNextGratis() else { return }
 
         if aleatorio && cola.count > 1 {
             var nuevoIndice = indiceActual
@@ -429,6 +515,7 @@ class Reproductor: ObservableObject {
             return
         }
 
+        registrarAnuncioSiAplica()
         reproducir(cola[indiceActual])
     }
 
