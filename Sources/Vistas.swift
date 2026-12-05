@@ -664,6 +664,71 @@ struct BibliotecaView: View {
     }
 }
 
+
+// MARK: - BOTÓN DE DESCARGA
+
+struct BotonDescarga: View {
+    @ObservedObject var reproductor: Reproductor
+    let cancion: Cancion
+
+    private var descargada: Bool {
+        reproductor.estaDescargada(cancion)
+    }
+
+    private var descargando: Bool {
+        reproductor.descargandoKeys.contains(cancion.clave)
+    }
+
+    private var progreso: Double {
+        reproductor.progresoDescarga[cancion.clave] ?? 0
+    }
+
+    var body: some View {
+        Button {
+            reproductor.descargar(cancion)
+        } label: {
+            VStack(spacing: 4) {
+                if descargando {
+                    ZStack {
+                        Circle()
+                            .stroke(Color.gray.opacity(0.3), lineWidth: 3)
+
+                        Circle()
+                            .trim(from: 0, to: progreso)
+                            .stroke(
+                                Color.green,
+                                style: StrokeStyle(
+                                    lineWidth: 3,
+                                    lineCap: .round
+                                )
+                            )
+                            .rotationEffect(.degrees(-90))
+
+                        Text(progreso > 0
+                             ? "\(Int(progreso * 100))"
+                             : "…")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundColor(.green)
+                    }
+                    .frame(width: 30, height: 30)
+                } else {
+                    Image(systemName: descargada
+                          ? "checkmark.circle.fill"
+                          : "arrow.down.circle")
+                        .font(.system(size: 27))
+                        .foregroundColor(descargada ? .green : .white)
+                }
+            }
+            .frame(width: 38, height: 38)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(descargada || descargando)
+    }
+}
+
+
+
 // MARK: - FILA DE CANCIÓN
 
 struct FilaCancion: View {
