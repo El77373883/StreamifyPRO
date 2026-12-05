@@ -181,7 +181,6 @@ struct InicioView: View {
                     buscador.cargarInicio()
                 }
             }
-        }
     }
 }
 
