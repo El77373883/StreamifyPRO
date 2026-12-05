@@ -67,14 +67,19 @@ struct VideoFondoCanvas: UIViewRepresentable {
 struct ReproductorCompleto: View {
 
     @ObservedObject var reproductor: Reproductor
+    @EnvironmentObject private var buscador: Buscador
     @Environment(\.dismiss) private var dismiss
 
     @AppStorage("streamify_modo_visual")
     private var modoVisual = "video"
 
+    @AppStorage("streamify_artistas_seguidos")
+    private var artistasSeguidosRaw = ""
+
     @State private var progresoLocal: Double = 0
     @State private var arrastrando = false
     @State private var mostrarLetras = false
+    @State private var artistaDetalle: Artista?
 
     private var cancion: Cancion? {
         reproductor.cancionActual
@@ -113,6 +118,79 @@ struct ReproductorCompleto: View {
         modoVisual == "video" && tieneVideoDisponible
     }
 
+    private var nombresArtistasCancion: [String] {
+        guard let texto = cancion?.artista, !texto.isEmpty else {
+            return []
+        }
+
+        let normalizado = texto
+            .replacingOccurrences(of: " feat. ", with: "|", options: .caseInsensitive)
+            .replacingOccurrences(of: " ft. ", with: "|", options: .caseInsensitive)
+            .replacingOccurrences(of: " featuring ", with: "|", options: .caseInsensitive)
+            .replacingOccurrences(of: " x ", with: "|", options: .caseInsensitive)
+            .replacingOccurrences(of: " & ", with: "|")
+            .replacingOccurrences(of: ",", with: "|")
+
+        var vistos = Set<String>()
+        var salida: [String] = []
+
+        for parte in normalizado.split(separator: "|") {
+            let limpio = parte.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !limpio.isEmpty else { continue }
+            let clave = limpio.lowercased()
+            if vistos.insert(clave).inserted {
+                salida.append(limpio)
+            }
+        }
+
+        return salida.isEmpty ? [texto] : salida
+    }
+
+    private var artistasDeLaCancion: [Artista] {
+        nombresArtistasCancion.map { nombre in
+            if let existente = buscador.artistas.first(where: {
+                $0.name.localizedCaseInsensitiveCompare(nombre) == .orderedSame
+            }) {
+                return existente
+            }
+
+            let foto = buscador.recomendaciones.first(where: {
+                $0.artista.localizedCaseInsensitiveContains(nombre)
+            })?.urlPortada ?? cancion?.urlPortada ?? ""
+
+            let idEstable = nombre.lowercased().unicodeScalars.reduce(7) {
+                ($0 &* 31 &+ Int($1.value)) & 0x7FFFFFFF
+            }
+
+            return Artista(
+                id: idEstable,
+                name: nombre,
+                picture_medium: foto,
+                picture_big: foto,
+                nb_fan: nil,
+                nb_album: nil
+            )
+        }
+    }
+
+    private var cancionesSugeridas: [Cancion] {
+        guard let cancion else { return [] }
+        let nombresMinuscula = nombresArtistasCancion.map { $0.lowercased() }
+
+        let relacionadas = buscador.recomendaciones.filter { item in
+            guard item.clave != cancion.clave else { return false }
+            let artistaItem = item.artista.lowercased()
+            return nombresMinuscula.contains { artistaItem.contains($0) }
+        }
+
+        if !relacionadas.isEmpty {
+            return Array(relacionadas.prefix(6))
+        }
+
+        let otras = buscador.recomendaciones.filter { $0.clave != cancion.clave }
+        return Array(otras.prefix(6))
+    }
+
     var body: some View {
         ZStack {
             Color(red: 0.07, green: 0.07, blue: 0.07)
@@ -129,7 +207,7 @@ struct ReproductorCompleto: View {
                             colors: [
                                 Color.black.opacity(0.35),
                                 Color.black.opacity(0.55),
-                                Color.black.opacity(0.85)
+                                Color.black.opacity(0.88)
                             ],
                             startPoint: .top,
                             endPoint: .bottom
@@ -138,267 +216,350 @@ struct ReproductorCompleto: View {
                     )
             }
 
-            VStack(spacing: 0) {
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 0) {
 
-                // ENCABEZADO
-                HStack {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "chevron.down")
-                            .font(.title2)
+                    // ENCABEZADO
+                    HStack {
+                        Button {
+                            dismiss()
+                        } label: {
+                            Image(systemName: "chevron.down")
+                                .font(.title2)
+                                .foregroundColor(.white)
+                        }
+
+                        Spacer()
+
+                        Text("Reproduciendo")
+                            .font(.headline)
                             .foregroundColor(.white)
+
+                        Spacer()
+
+                        HStack(spacing: 14) {
+                            if tieneVideoDisponible {
+                                Button {
+                                    withAnimation(.easeInOut(duration: 0.25)) {
+                                        modoVisual = (modoVisual == "video") ? "foto" : "video"
+                                    }
+                                } label: {
+                                    HStack(spacing: 5) {
+                                        Image(systemName: mostrandoVideoDeFondo ? "photo.fill" : "film.fill")
+                                            .font(.caption.bold())
+                                        Text(mostrandoVideoDeFondo ? "Foto" : "Video")
+                                            .font(.caption.bold())
+                                    }
+                                    .foregroundColor(.black)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .background(Color.green)
+                                    .clipShape(Capsule())
+                                }
+                            }
+
+                            Image(systemName: "ellipsis")
+                                .font(.title2)
+                                .foregroundColor(.white)
+                        }
+                    }
+                    .padding()
+
+                    if mostrandoVideoDeFondo {
+                        Spacer(minLength: 170)
+                    } else {
+                        Spacer(minLength: 12)
+
+                        // PORTADA (SE MUESTRA EN MODO FOTO O SI NO HAY VIDEO)
+                        PortadaCancion(url: cancion?.urlPortada ?? "")
+                            .frame(width: 320, height: 320)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                            )
+                            .shadow(color: .black.opacity(0.5), radius: 20, y: 10)
+                            .padding(.bottom, 30)
                     }
 
-                    Spacer()
+                    // INFORMACIÓN
+                    HStack(spacing: 12) {
+                        if mostrandoVideoDeFondo {
+                            PortadaCancion(url: cancion?.urlPortada ?? "")
+                                .frame(width: 52, height: 52)
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                        }
 
-                    Text("Reproduciendo")
-                        .font(.headline)
-                        .foregroundColor(.white)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(cancion?.titulo ?? "Sin canción")
+                                .font(.title2.bold())
+                                .foregroundColor(.white)
+                                .lineLimit(1)
 
-                    Spacer()
+                            Text(cancion?.artista ?? "")
+                                .font(.headline)
+                                .foregroundColor(mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray)
+                                .lineLimit(1)
+                        }
 
-                    HStack(spacing: 14) {
-                        if tieneVideoDisponible {
-                            Button {
-                                withAnimation(.easeInOut(duration: 0.25)) {
-                                    modoVisual = (modoVisual == "video") ? "foto" : "video"
-                                }
-                            } label: {
-                                HStack(spacing: 5) {
-                                    Image(systemName: mostrandoVideoDeFondo ? "photo.fill" : "film.fill")
-                                        .font(.caption.bold())
-                                    Text(mostrandoVideoDeFondo ? "Foto" : "Video")
-                                        .font(.caption.bold())
-                                }
-                                .foregroundColor(.black)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(Color.green)
-                                .clipShape(Capsule())
+                        Spacer()
+
+                        Button {
+                            if let cancion {
+                                reproductor.descargar(cancion)
+                            }
+                        } label: {
+                            if descargando {
+                                ProgressView()
+                                    .tint(.green)
+                                    .frame(width: 34, height: 34)
+                            } else {
+                                Image(systemName: descargada
+                                      ? "checkmark.circle.fill"
+                                      : "arrow.down.circle")
+                                    .font(.system(size: 30))
+                                    .foregroundColor(descargada ? .green : .white)
                             }
                         }
+                        .disabled(descargada || descargando)
 
-                        Image(systemName: "ellipsis")
-                            .font(.title2)
-                            .foregroundColor(.white)
-                    }
-                }
-                .padding()
-
-                if mostrandoVideoDeFondo {
-                    Spacer()
-                } else {
-                    Spacer(minLength: 12)
-
-                    // PORTADA (SE MUESTRA EN MODO FOTO O SI NO HAY VIDEO)
-                    PortadaCancion(url: cancion?.urlPortada ?? "")
-                        .frame(width: 320, height: 320)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.white.opacity(0.12), lineWidth: 1)
-                        )
-                        .shadow(color: .black.opacity(0.5), radius: 20, y: 10)
-                        .padding(.bottom, 30)
-                }
-
-                // INFORMACIÓN
-                HStack(spacing: 12) {
-                    if mostrandoVideoDeFondo {
-                        PortadaCancion(url: cancion?.urlPortada ?? "")
-                            .frame(width: 52, height: 52)
-                            .clipShape(RoundedRectangle(cornerRadius: 8))
-                    }
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(cancion?.titulo ?? "Sin canción")
-                            .font(.title2.bold())
-                            .foregroundColor(.white)
-                            .lineLimit(1)
-
-                        Text(cancion?.artista ?? "")
-                            .font(.headline)
-                            .foregroundColor(mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray)
-                            .lineLimit(1)
-                    }
-
-                    Spacer()
-
-                    Button {
-                        if let cancion {
-                            reproductor.descargar(cancion)
-                        }
-                    } label: {
-                        if descargando {
-                            ProgressView()
-                                .tint(.green)
-                                .frame(width: 34, height: 34)
-                        } else {
-                            Image(systemName: descargada
-                                  ? "checkmark.circle.fill"
-                                  : "arrow.down.circle")
+                        Button {
+                            if let cancion {
+                                reproductor.alternarFavorito(cancion)
+                            }
+                        } label: {
+                            Image(systemName: favorita ? "heart.fill" : "plus.circle")
                                 .font(.system(size: 30))
-                                .foregroundColor(descargada ? .green : .white)
+                                .foregroundColor(favorita ? .green : .white)
                         }
-                    }
-                    .disabled(descargada || descargando)
-
-                    Button {
-                        if let cancion {
-                            reproductor.alternarFavorito(cancion)
-                        }
-                    } label: {
-                        Image(systemName: favorita ? "heart.fill" : "plus.circle")
-                            .font(.system(size: 30))
-                            .foregroundColor(favorita ? .green : .white)
-                    }
-                }
-                .padding(.horizontal, 24)
-
-                // MENSAJE DE DESCARGA
-                if !reproductor.mensajeDescarga.isEmpty {
-                    Text(reproductor.mensajeDescarga)
-                        .font(.caption)
-                        .foregroundColor(.green)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 24)
-                        .padding(.top, 8)
-                }
-
-                // PROGRESO DE DESCARGA
-                if descargando {
-                    VStack(spacing: 9) {
-                        HStack {
-                            ProgressView().tint(.green)
-
-                            Text("Descargando música...")
-                                .font(.caption)
-                                .foregroundColor(.white.opacity(0.85))
-
-                            Spacer()
-
-                            Text(avanceDescarga > 0
-                                 ? "\(Int(avanceDescarga * 100))%"
-                                 : "Preparando")
-                                .font(.caption.bold().monospacedDigit())
-                                .foregroundColor(.green)
-                        }
-
-                        ProgressView(value: avanceDescarga)
-                            .tint(.green)
                     }
                     .padding(.horizontal, 24)
-                    .padding(.top, 12)
-                }
 
-                // BARRA DE PROGRESO
-                VStack(spacing: 8) {
-                    Slider(
-                        value: $progresoLocal,
-                        in: 0...1,
-                        onEditingChanged: { editing in
-                            arrastrando = editing
+                    // MENSAJE DE DESCARGA
+                    if !reproductor.mensajeDescarga.isEmpty {
+                        Text(reproductor.mensajeDescarga)
+                            .font(.caption)
+                            .foregroundColor(.green)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 24)
+                            .padding(.top, 8)
+                    }
 
-                            if !editing {
-                                reproductor.cambiarProgreso(a: progresoLocal)
+                    // PROGRESO DE DESCARGA
+                    if descargando {
+                        VStack(spacing: 9) {
+                            HStack {
+                                ProgressView().tint(.green)
+
+                                Text("Descargando música...")
+                                    .font(.caption)
+                                    .foregroundColor(.white.opacity(0.85))
+
+                                Spacer()
+
+                                Text(avanceDescarga > 0
+                                     ? "\(Int(avanceDescarga * 100))%"
+                                     : "Preparando")
+                                    .font(.caption.bold().monospacedDigit())
+                                    .foregroundColor(.green)
+                            }
+
+                            ProgressView(value: avanceDescarga)
+                                .tint(.green)
+                        }
+                        .padding(.horizontal, 24)
+                        .padding(.top, 12)
+                    }
+
+                    // BARRA DE PROGRESO
+                    VStack(spacing: 8) {
+                        Slider(
+                            value: $progresoLocal,
+                            in: 0...1,
+                            onEditingChanged: { editing in
+                                arrastrando = editing
+
+                                if !editing {
+                                    reproductor.cambiarProgreso(a: progresoLocal)
+                                }
+                            }
+                        )
+                        .tint(.white)
+
+                        HStack {
+                            Text(tiempo(progresoLocal * reproductor.duracion))
+                            Spacer()
+                            Text("-" + tiempo(
+                                reproductor.duracion * (1 - progresoLocal)
+                            ))
+                        }
+                        .font(.caption2)
+                        .foregroundColor(mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray)
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.top, mostrandoVideoDeFondo ? 16 : 20)
+                    .onChange(of: reproductor.progreso) { nuevo in
+                        if !arrastrando {
+                            progresoLocal = nuevo
+                        }
+                    }
+
+                    // CONTROLES
+                    HStack(spacing: 25) {
+
+                        Button {
+                            reproductor.alternarAleatorio()
+                        } label: {
+                            Image(systemName: "shuffle")
+                                .font(.title2)
+                                .foregroundColor(
+                                    reproductor.aleatorio ? .green : .gray
+                                )
+                        }
+
+                        Button {
+                            reproductor.anterior()
+                        } label: {
+                            Image(systemName: "backward.end.fill")
+                                .font(.system(size: 30))
+                                .foregroundColor(.white)
+                        }
+
+                        Button {
+                            reproductor.alternarPlayPausa()
+                        } label: {
+                            ZStack {
+                                Circle()
+                                    .fill(.white)
+                                    .frame(width: mostrandoVideoDeFondo ? 72 : 76,
+                                           height: mostrandoVideoDeFondo ? 72 : 76)
+
+                                Image(systemName: reproductor.reproduciendo
+                                      ? "pause.fill" : "play.fill")
+                                    .font(.system(size: mostrandoVideoDeFondo ? 28 : 30))
+                                    .foregroundColor(.black)
                             }
                         }
-                    )
-                    .tint(.white)
 
-                    HStack {
-                        Text(tiempo(progresoLocal * reproductor.duracion))
-                        Spacer()
-                        Text("-" + tiempo(
-                            reproductor.duracion * (1 - progresoLocal)
-                        ))
-                    }
-                    .font(.caption2)
-                    .foregroundColor(mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray)
-                }
-                .padding(.horizontal, 24)
-                .padding(.top, 16)
-                .onChange(of: reproductor.progreso) { nuevo in
-                    if !arrastrando {
-                        progresoLocal = nuevo
-                    }
-                }
+                        Button {
+                            reproductor.siguiente()
+                        } label: {
+                            Image(systemName: "forward.end.fill")
+                                .font(.system(size: 30))
+                                .foregroundColor(.white)
+                        }
 
-                // CONTROLES
-                HStack(spacing: 25) {
-
-                    Button {
-                        reproductor.alternarAleatorio()
-                    } label: {
-                        Image(systemName: "shuffle")
-                            .font(.title2)
-                            .foregroundColor(
-                                reproductor.aleatorio ? .green : .gray
-                            )
-                    }
-
-                    Button {
-                        reproductor.anterior()
-                    } label: {
-                        Image(systemName: "backward.end.fill")
-                            .font(.system(size: 30))
-                            .foregroundColor(.white)
-                    }
-
-                    Button {
-                        reproductor.alternarPlayPausa()
-                    } label: {
-                        ZStack {
-                            Circle()
-                                .fill(.white)
-                                .frame(width: 72, height: 72)
-
-                            Image(systemName: reproductor.reproduciendo
-                                  ? "pause.fill" : "play.fill")
-                                .font(.system(size: 28))
-                                .foregroundColor(.black)
+                        Button {
+                            reproductor.cambiarRepeticion()
+                        } label: {
+                            Image(systemName: reproductor.repetirModo == 2
+                                  ? "repeat.1" : "repeat")
+                                .font(.title2)
+                                .foregroundColor(
+                                    reproductor.repetirModo == 0 ? .gray : .green
+                                )
                         }
                     }
+                    .padding(.top, mostrandoVideoDeFondo ? 20 : 28)
 
-                    Button {
-                        reproductor.siguiente()
-                    } label: {
-                        Image(systemName: "forward.end.fill")
-                            .font(.system(size: 30))
-                            .foregroundColor(.white)
+                    if !mostrandoVideoDeFondo {
+                        Spacer(minLength: 12)
                     }
 
-                    Button {
-                        reproductor.cambiarRepeticion()
-                    } label: {
-                        Image(systemName: reproductor.repetirModo == 2
-                              ? "repeat.1" : "repeat")
-                            .font(.title2)
-                            .foregroundColor(
-                                reproductor.repetirModo == 0 ? .gray : .green
+                    // LETRAS GLOW
+                    LetrasGlowView(
+                        reproductor: reproductor,
+                        alExpandir: { mostrarLetras = true }
+                    )
+                    .frame(maxHeight: mostrandoVideoDeFondo ? 145 : nil)
+                    .padding(.horizontal, 16)
+                    .padding(.top, mostrandoVideoDeFondo ? 14 : 0)
+
+                    // ARTISTAS Y COLABORACIONES (ESTILO SPOTIFY)
+                    if !artistasDeLaCancion.isEmpty {
+                        VStack(alignment: .leading, spacing: 14) {
+                            Text(
+                                artistasDeLaCancion.count > 1
+                                ? "Artistas y colaboraciones"
+                                : "Artista"
                             )
+                            .font(.headline.bold())
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 16)
+
+                            ForEach(
+                                Array(artistasDeLaCancion.enumerated()),
+                                id: \.element.id
+                            ) { indice, artista in
+                                tarjetaArtistaSpotify(
+                                    artista: artista,
+                                    esPrincipal: indice == 0
+                                )
+                                .padding(.horizontal, 16)
+                            }
+                        }
+                        .padding(.top, 20)
+                    }
+
+                    // SUGERENCIAS RELACIONADAS
+                    if !cancionesSugeridas.isEmpty {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Sugerencias para ti")
+                                .font(.headline.bold())
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 16)
+
+                            ForEach(cancionesSugeridas) { sugerida in
+                                Button {
+                                    reproductor.reproducir(
+                                        sugerida,
+                                        de: buscador.recomendaciones.isEmpty
+                                            ? cancionesSugeridas
+                                            : buscador.recomendaciones
+                                    )
+                                } label: {
+                                    HStack(spacing: 12) {
+                                        PortadaCancion(url: sugerida.urlPortada)
+                                            .frame(width: 52, height: 52)
+                                            .clipShape(RoundedRectangle(cornerRadius: 8))
+
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text(sugerida.titulo)
+                                                .font(.subheadline.bold())
+                                                .foregroundColor(.white)
+                                                .lineLimit(1)
+
+                                            Text(sugerida.artista)
+                                                .font(.caption)
+                                                .foregroundColor(.gray)
+                                                .lineLimit(1)
+                                        }
+
+                                        Spacer()
+
+                                        Image(systemName: "play.circle.fill")
+                                            .font(.title2)
+                                            .foregroundColor(.green)
+                                    }
+                                    .padding(10)
+                                    .background(Color.white.opacity(0.06))
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                                }
+                                .buttonStyle(.plain)
+                                .padding(.horizontal, 16)
+                            }
+                        }
+                        .padding(.top, 20)
                     }
                 }
-                .padding(.top, 20)
-
-                if !mostrandoVideoDeFondo {
-                    Spacer(minLength: 12)
-                }
-
-                // LETRAS GLOW
-                LetrasGlowView(
-                    reproductor: reproductor,
-                    alExpandir: { mostrarLetras = true }
-                )
-                .frame(maxHeight: mostrandoVideoDeFondo ? 145 : nil)
-                .padding(.horizontal, 16)
-                .padding(.top, mostrandoVideoDeFondo ? 14 : 0)
-                .padding(.bottom, 10)
+                .padding(.bottom, 28)
             }
         }
         .onAppear {
             progresoLocal = reproductor.progreso
+            if buscador.recomendaciones.isEmpty {
+                buscador.cargarInicio()
+            }
         }
         .onChange(of: reproductor.cancionActual?.clave) { _ in
             progresoLocal = 0
@@ -406,6 +567,154 @@ struct ReproductorCompleto: View {
         .fullScreenCover(isPresented: $mostrarLetras) {
             LetrasPantallaCompleta(reproductor: reproductor)
         }
+        .sheet(item: $artistaDetalle) { artista in
+            PerfilArtistaView(
+                artista: artista,
+                buscador: buscador,
+                reproductor: reproductor
+            )
+        }
+    }
+
+    private func estaSiguiendo(_ nombre: String) -> Bool {
+        let lista = artistasSeguidosRaw
+            .split(separator: "|")
+            .map { String($0).lowercased() }
+        return lista.contains(nombre.lowercased())
+    }
+
+    private func alternarSeguir(_ nombre: String) {
+        var lista = artistasSeguidosRaw
+            .split(separator: "|")
+            .map { String($0) }
+            .filter { !$0.isEmpty }
+
+        if let idx = lista.firstIndex(where: {
+            $0.caseInsensitiveCompare(nombre) == .orderedSame
+        }) {
+            lista.remove(at: idx)
+        } else {
+            lista.append(nombre)
+        }
+
+        artistasSeguidosRaw = lista.joined(separator: "|")
+    }
+
+    private func tarjetaArtistaSpotify(
+        artista: Artista,
+        esPrincipal: Bool
+    ) -> some View {
+        let siguiendo = estaSiguiendo(artista.name)
+
+        return VStack(alignment: .leading, spacing: 0) {
+            ZStack(alignment: .topLeading) {
+                AsyncImage(url: URL(string: artista.fotografia)) { phase in
+                    switch phase {
+                    case .success(let img):
+                        img.resizable().scaledToFill()
+                    default:
+                        Color(white: 0.16)
+                            .overlay(
+                                Image(systemName: "person.fill")
+                                    .font(.largeTitle)
+                                    .foregroundColor(.green)
+                            )
+                    }
+                }
+                .frame(height: 185)
+                .frame(maxWidth: .infinity)
+                .clipped()
+
+                LinearGradient(
+                    colors: [.black.opacity(0.55), .clear, .black.opacity(0.85)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+
+                Text("Acerca del artista")
+                    .font(.headline.bold())
+                    .foregroundColor(.white)
+                    .padding(14)
+            }
+            .frame(height: 185)
+
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .center, spacing: 12) {
+                    AsyncImage(url: URL(string: artista.fotografia)) { phase in
+                        switch phase {
+                        case .success(let img):
+                            img.resizable().scaledToFill()
+                        default:
+                            Circle()
+                                .fill(Color.white.opacity(0.12))
+                                .overlay(
+                                    Image(systemName: "mic.fill")
+                                        .foregroundColor(.green)
+                                )
+                        }
+                    }
+                    .frame(width: 48, height: 48)
+                    .clipShape(Circle())
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(artista.name)
+                            .font(.title3.bold())
+                            .foregroundColor(.white)
+                            .lineLimit(1)
+
+                        Text(esPrincipal ? "Artista principal" : "Colaboración")
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                    }
+
+                    Spacer()
+
+                    Button {
+                        alternarSeguir(artista.name)
+                    } label: {
+                        Text(siguiendo ? "Siguiendo" : "Seguir")
+                            .font(.caption.bold())
+                            .foregroundColor(siguiendo ? .black : .white)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 7)
+                            .background(siguiendo ? Color.green : Color.clear)
+                            .overlay(
+                                Capsule().stroke(
+                                    siguiendo ? Color.green : Color.white.opacity(0.5),
+                                    lineWidth: 1
+                                )
+                            )
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                Text(
+                    "Explora los lanzamientos y colaboraciones de \(artista.name) dentro de Streamify."
+                )
+                .font(.caption)
+                .foregroundColor(.white.opacity(0.75))
+                .lineLimit(3)
+
+                Button {
+                    buscador.abrirArtista(artista)
+                    artistaDetalle = artista
+                } label: {
+                    Text("Ver perfil del artista")
+                        .font(.caption.bold())
+                        .foregroundColor(.green)
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 2)
+            }
+            .padding(16)
+            .background(Color(white: 0.12))
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .overlay(
+            RoundedRectangle(cornerRadius: 18)
+                .stroke(Color.white.opacity(0.08), lineWidth: 1)
+        )
     }
 
     private func tiempo(_ segundos: Double) -> String {
