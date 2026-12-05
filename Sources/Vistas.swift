@@ -143,7 +143,7 @@ struct InicioView: View {
                             ForEach(buscador.recomendaciones) { cancion in
 
                                 Button {
-                                    reproductor.reproducir(cancion)
+                                    reproductor.reproducir(cancion, de: buscador.recomendaciones)
                                 } label: {
                                     VStack(alignment: .leading, spacing: 8) {
 
@@ -311,7 +311,7 @@ struct BuscarView: View {
 
                             ForEach(cancionesMostrar) { cancion in
                                 Button {
-                                    reproductor.reproducir(cancion)
+                                    reproductor.reproducir(cancion, de: cancionesMostrar)
                                 } label: {
                                     HStack(spacing: 12) {
                                         PortadaCancion(url: cancion.urlPortada)
@@ -443,7 +443,7 @@ struct PerfilArtistaView: View {
                     HStack(spacing: 15) {
                         Button {
                             if let primera = buscador.cancionesArtista.first {
-                                reproductor.reproducir(primera)
+                                reproductor.reproducir(primera, de: buscador.cancionesArtista)
                             }
                         } label: {
                             Label("Reproducir", systemImage: "play.fill")
@@ -544,7 +544,7 @@ struct PerfilArtistaView: View {
                     id: \.element.id
                 ) { indice, cancion in
                     Button {
-                        reproductor.reproducir(cancion)
+                        reproductor.reproducir(cancion, de: buscador.cancionesArtista)
                     } label: {
                         HStack(spacing: 12) {
                             Text("\(indice + 1)")
@@ -636,7 +636,7 @@ struct BibliotecaView: View {
                     } else {
                         ForEach(reproductor.descargas) { cancion in
                             Button {
-                                reproductor.reproducir(cancion)
+                                reproductor.reproducir(cancion, de: reproductor.descargas)
                             } label: {
                                 FilaCancion(cancion: cancion)
                             }
@@ -875,7 +875,7 @@ struct CuentaView: View {
                         } else {
                             ForEach(reproductor.favoritos) { cancion in
                                 Button {
-                                    reproductor.reproducir(cancion)
+                                    reproductor.reproducir(cancion, de: reproductor.favoritos)
                                 } label: {
                                     FilaCancion(cancion: cancion)
                                 }
@@ -897,7 +897,7 @@ struct CuentaView: View {
                         } else {
                             ForEach(reproductor.descargas) { cancion in
                                 Button {
-                                    reproductor.reproducir(cancion)
+                                    reproductor.reproducir(cancion, de: reproductor.descargas)
                                 } label: {
                                     FilaCancion(cancion: cancion)
                                 }
