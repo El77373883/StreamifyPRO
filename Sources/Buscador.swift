@@ -1,4 +1,3 @@
-
 import Foundation
 import SwiftUI
 
@@ -40,6 +39,7 @@ class Buscador: ObservableObject {
         let album: String
         let urlPortada: String
         let urlAudio: String
+        let urlVideo: String?
 
         var cancion: Cancion {
             Cancion(
@@ -48,7 +48,8 @@ class Buscador: ObservableObject {
                 artista: artista,
                 album: album,
                 urlPortada: urlPortada,
-                urlAudio: urlAudio
+                urlAudio: urlAudio,
+                urlVideo: urlVideo
             )
         }
     }
