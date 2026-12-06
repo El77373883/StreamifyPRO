@@ -1,1 +1,26 @@
 
+{
+  "artistas": [
+    {
+      "nombre": "Chuyin",
+      "imagen": "https://archive.org/download/img-2839_202612/IMG_2839.jpeg"
+    },
+    {
+      "nombre": "Fuerza Regida",
+      "imagen": "https://archive.org/download/img-2842_202612/IMG_2840.jpeg"
+    },
+    {
+      "nombre": "Jorsshh",
+      "imagen": "https://archive.org/download/img-2842_202612/IMG_2841.jpeg"
+    },
+    {
+      "nombre": "Calle 24",
+      "imagen": "https://archive.org/download/img-2842_202612/IMG_2842.webp"
+    },
+    {
+      "nombre": "Clave Especial",
+      "imagen": "https://archive.org/download/img-2843_202612/IMG_2843.jpeg"
+    }
+  ]
+}
+
