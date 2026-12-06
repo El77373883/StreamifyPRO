@@ -19,7 +19,7 @@ class Buscador: ObservableObject {
     private var tareaBusqueda: DispatchWorkItem?
     private var numeroBusqueda = 0
 
-    // MARK: - CATÁLOGO STREAMIFY
+    // MARK: - CATÁLOGO DE CANCIONES
 
     private var cancionesCatalogo: [Cancion] = []
     private var catalogoCargado = false
@@ -55,6 +55,124 @@ class Buscador: ObservableObject {
         }
     }
 
+    // MARK: - CATÁLOGO DE ARTISTAS
+
+    private let urlArtistas =
+    "https://raw.githubusercontent.com/El77373883/StreamifyPRO/main/Sources/artistas.json"
+
+    private struct RespuestaArtistas: Decodable {
+        let artistas: [ArtistaCatalogo]
+    }
+
+    private struct ArtistaCatalogo: Decodable {
+        let nombre: String
+        let imagen: String
+    }
+
+    private var imagenesArtistas: [String: String] = [:]
+    private var artistasCatalogoCargado = false
+    private var cargandoArtistasCatalogo = false
+    private var esperasArtistas: [() -> Void] = []
+
+    private func cargarImagenesArtistas(
+        completion: @escaping () -> Void
+    ) {
+
+        if artistasCatalogoCargado {
+            completion()
+            return
+        }
+
+        esperasArtistas.append(completion)
+
+        guard !cargandoArtistasCatalogo else {
+            return
+        }
+
+        guard let url = URL(string: urlArtistas) else {
+            finalizarCargaArtistas()
+            return
+        }
+
+        cargandoArtistasCatalogo = true
+
+        var request = URLRequest(url: url)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.timeoutInterval = 20
+
+        URLSession.shared.dataTask(with: request) {
+            [weak self] data, response, error in
+
+            guard let self = self else { return }
+
+            if error == nil,
+               let data = data,
+               let http = response as? HTTPURLResponse,
+               http.statusCode == 200 {
+
+                do {
+                    let respuesta = try JSONDecoder().decode(
+                        RespuestaArtistas.self,
+                        from: data
+                    )
+
+                    var nuevasImagenes: [String: String] = [:]
+
+                    for artista in respuesta.artistas {
+                        let nombre = artista.nombre
+                            .trimmingCharacters(in: .whitespacesAndNewlines)
+                            .lowercased()
+
+                        let imagen = artista.imagen
+                            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+                        if !nombre.isEmpty && !imagen.isEmpty {
+                            nuevasImagenes[nombre] = imagen
+                        }
+                    }
+
+                    DispatchQueue.main.async {
+                        self.imagenesArtistas = nuevasImagenes
+                        self.finalizarCargaArtistas()
+                    }
+
+                } catch {
+                    print("Error leyendo artistas.json:", error)
+
+                    DispatchQueue.main.async {
+                        self.finalizarCargaArtistas()
+                    }
+                }
+
+            } else {
+                DispatchQueue.main.async {
+                    self.finalizarCargaArtistas()
+                }
+            }
+
+        }.resume()
+    }
+
+    private func finalizarCargaArtistas() {
+
+        artistasCatalogoCargado = true
+        cargandoArtistasCatalogo = false
+
+        let callbacks = esperasArtistas
+        esperasArtistas.removeAll()
+
+        callbacks.forEach { $0() }
+    }
+
+    private func imagenDelArtista(
+        _ nombre: String,
+        imagenPredeterminada: String
+    ) -> String {
+
+        return imagenesArtistas[nombre.lowercased()]
+            ?? imagenPredeterminada
+    }
+
     // MARK: - SEPARAR COLABORACIONES
 
     private func nombresArtistas(_ texto: String) -> [String] {
@@ -84,10 +202,14 @@ class Buscador: ObservableObject {
     func cargarInicio() {
 
         cargarCancionesRemotas { [weak self] canciones in
+
             guard let self = self else { return }
 
-            self.recomendaciones = canciones
-            self.artistas = self.artistasDesde(canciones)
+            self.cargarImagenesArtistas {
+
+                self.recomendaciones = canciones
+                self.artistas = self.artistasDesde(canciones)
+            }
         }
     }
 
@@ -183,7 +305,7 @@ class Buscador: ObservableObject {
         callbacks.forEach { $0(canciones) }
     }
 
-    // MARK: - ACTUALIZAR CATÁLOGO MANUALMENTE
+    // MARK: - ACTUALIZAR CATÁLOGO
 
     func actualizarCatalogo(
         completion: (([Cancion]) -> Void)? = nil
@@ -204,6 +326,7 @@ class Buscador: ObservableObject {
         var claves = Set<String>()
 
         for cancion in primera + segunda {
+
             let clave = cancion.clave
 
             if claves.insert(clave).inserted {
@@ -214,15 +337,20 @@ class Buscador: ObservableObject {
         return resultado
     }
 
-    // MARK: - ARTISTAS DESDE EL CATÁLOGO
+    // MARK: - ID ESTABLE
 
     private func idEstable(_ texto: String) -> Int {
+
         texto.lowercased().unicodeScalars.reduce(7) {
             ($0 &* 31 &+ Int($1.value)) & 0x7FFFFFFF
         }
     }
 
-    private func artistasDesde(_ canciones: [Cancion]) -> [Artista] {
+    // MARK: - ARTISTAS DESDE EL CATÁLOGO
+
+    private func artistasDesde(
+        _ canciones: [Cancion]
+    ) -> [Artista] {
 
         var vistos = Set<String>()
         var lista: [Artista] = []
@@ -247,12 +375,17 @@ class Buscador: ObservableObject {
                     deEste.map { $0.album }
                 ).count
 
+                let imagen = imagenDelArtista(
+                    nombre,
+                    imagenPredeterminada: cancion.urlPortada
+                )
+
                 lista.append(
                     Artista(
                         id: idEstable(nombre),
                         name: nombre,
-                        picture_medium: cancion.urlPortada,
-                        picture_big: cancion.urlPortada,
+                        picture_medium: imagen,
+                        picture_big: imagen,
                         nb_fan: nil,
                         nb_album: albumes
                     )
@@ -296,34 +429,39 @@ class Buscador: ObservableObject {
 
             self.cargarCancionesRemotas { canciones in
 
-                DispatchQueue.main.async {
+                self.cargarImagenesArtistas {
 
-                    guard identificador == self.numeroBusqueda else {
-                        return
-                    }
+                    DispatchQueue.main.async {
 
-                    let filtradas = canciones.filter { cancion in
-
-                        cancion.titulo.localizedCaseInsensitiveContains(texto) ||
-                        nombresArtistas(cancion.artista).contains {
-                            $0.localizedCaseInsensitiveContains(texto)
-                        } ||
-                        cancion.album.localizedCaseInsensitiveContains(texto)
-                    }
-
-                    let artistasEncontrados = self
-                        .artistasDesde(canciones)
-                        .filter {
-                            $0.name.localizedCaseInsensitiveContains(texto)
+                        guard identificador == self.numeroBusqueda else {
+                            return
                         }
 
-                    self.resultados = filtradas
-                    self.artistas = artistasEncontrados
-                    self.buscando = false
+                        let filtradas = canciones.filter { cancion in
 
-                    if filtradas.isEmpty && artistasEncontrados.isEmpty {
-                        self.errorBusqueda =
-                        "No encontramos resultados."
+                            cancion.titulo.localizedCaseInsensitiveContains(texto) ||
+                            self.nombresArtistas(cancion.artista).contains {
+                                $0.localizedCaseInsensitiveContains(texto)
+                            } ||
+                            cancion.album.localizedCaseInsensitiveContains(texto)
+                        }
+
+                        let artistasEncontrados = self
+                            .artistasDesde(canciones)
+                            .filter {
+                                $0.name.localizedCaseInsensitiveContains(texto)
+                            }
+
+                        self.resultados = filtradas
+                        self.artistas = artistasEncontrados
+                        self.buscando = false
+
+                        if filtradas.isEmpty &&
+                            artistasEncontrados.isEmpty {
+
+                            self.errorBusqueda =
+                            "No encontramos resultados."
+                        }
                     }
                 }
             }
@@ -344,6 +482,8 @@ class Buscador: ObservableObject {
         artistaSeleccionado = artista
         cargarPerfil(artista)
     }
+
+    // MARK: - CARGAR PERFIL
 
     func cargarPerfil(_ artista: Artista) {
 
