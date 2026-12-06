@@ -169,7 +169,7 @@ struct PremiumView: View {
                 NavigationStack {
                     PlanesStreamify(plan: $planTexto)
                         .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
+                            ToolbarItem(placement: .navigationBarTrailing) {
                                 Button("Listo") {
                                     mostrarPlanes = false
                                 }
