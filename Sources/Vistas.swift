@@ -1,4 +1,3 @@
-
 import SwiftUI
 
 // MARK: - PORTADAS
@@ -499,7 +498,7 @@ struct PerfilArtistaView: View {
             .background(Color.black)
             .foregroundColor(.white)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     Button {
                         dismiss()
                     } label: {
@@ -957,7 +956,7 @@ struct CuentaView: View {
                 NavigationStack {
                     pantalla(seleccion)
                         .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
+                            ToolbarItem(placement: .navigationBarTrailing) {
                                 Button("Listo") {
                                     destino = nil
                                 }
@@ -1363,122 +1362,6 @@ struct InformacionStreamify: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black)
         .navigationTitle(titulo)
-    }
-}
-
-// MARK: - PREMIUM
-
-struct PremiumView: View {
-    @AppStorage("streamify_plan")
-    private var plan = "Gratis"
-
-    @State private var mostrarPlanes = false
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    Image(systemName: "crown.fill")
-                        .font(.system(size: 70))
-                        .foregroundColor(.green)
-                        .padding(.top, 20)
-
-                    Text("Streamify \(plan)")
-                        .font(.largeTitle.bold())
-
-                    Text(descripcionPlanActual)
-                        .foregroundColor(.gray)
-                        .multilineTextAlignment(.center)
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Beneficios de tu plan actual")
-                            .font(.headline)
-                            .foregroundColor(.green)
-
-                        ForEach(beneficiosActuales, id: \.self) { item in
-                            HStack(spacing: 10) {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.green)
-                                Text(item)
-                                    .foregroundColor(.white)
-                            }
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
-                    .background(Color(white: 0.13))
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
-
-                    Button {
-                        mostrarPlanes = true
-                    } label: {
-                        Text(plan == "Gratis" ? "Mejorar a Premium o Familiar" : "Ver o cambiar mi plan")
-                            .font(.headline)
-                            .foregroundColor(.black)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.green)
-                            .clipShape(Capsule())
-                    }
-                }
-                .padding()
-            }
-            .background(Color.black)
-            .navigationTitle("Premium")
-            .sheet(isPresented: $mostrarPlanes) {
-                NavigationStack {
-                    PlanesStreamify(plan: $plan)
-                        .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
-                                Button("Listo") {
-                                    mostrarPlanes = false
-                                }
-                                .foregroundColor(.green)
-                            }
-                        }
-                }
-                .preferredColorScheme(.dark)
-            }
-        }
-    }
-
-    private var descripcionPlanActual: String {
-        switch plan {
-        case "Premium":
-            return "Plan de pago activo: descargas ilimitadas, mejor calidad y todas las opciones desbloqueadas."
-        case "Familiar":
-            return "Plan Familiar de pago activo: comparte música en alta calidad, sin anuncios ni límites."
-        default:
-            return "Plan Gratis: hasta 30 descargas, 16 next hasta mañana, calidad estándar y con anuncios."
-        }
-    }
-
-    private var beneficiosActuales: [String] {
-        switch plan {
-        case "Premium":
-            return [
-                "Descargas ilimitadas",
-                "Next ilimitados",
-                "Mejor calidad de audio",
-                "Sin anuncios",
-                "Personalización completa de letras y opciones"
-            ]
-        case "Familiar":
-            return [
-                "Todo lo incluido en Streamify Premium",
-                "Hasta 6 miembros en familia",
-                "Descargas y next ilimitados",
-                "Mejor calidad de audio",
-                "Sin anuncios y opciones completas"
-            ]
-        default:
-            return [
-                "Hasta 30 canciones descargables",
-                "16 next (se reinician hasta mañana)",
-                "Calidad de audio estándar",
-                "Incluye anuncios"
-            ]
-        }
     }
 }
 
