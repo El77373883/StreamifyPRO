@@ -1,4 +1,3 @@
-
 import SwiftUI
 import PhotosUI
 
@@ -414,7 +413,7 @@ struct TerminosStreamify: View {
             .background(Color.black)
             .navigationTitle("Condiciones")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Cerrar") {
                         dismiss()
                     }
