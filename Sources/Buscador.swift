@@ -1,3 +1,4 @@
+
 import Foundation
 import SwiftUI
 
@@ -51,6 +52,30 @@ class Buscador: ObservableObject {
                 urlAudio: urlAudio,
                 urlVideo: urlVideo
             )
+        }
+    }
+
+    // MARK: - SEPARAR COLABORACIONES
+
+    private func nombresArtistas(_ texto: String) -> [String] {
+
+        texto.components(separatedBy: " X ")
+            .map {
+                $0.trimmingCharacters(
+                    in: .whitespacesAndNewlines
+                )
+            }
+            .filter { !$0.isEmpty }
+    }
+
+    private func participa(
+        _ cancion: Cancion,
+        artista: String
+    ) -> Bool {
+
+        nombresArtistas(cancion.artista).contains {
+            $0.localizedCaseInsensitiveCompare(artista)
+                == .orderedSame
         }
     }
 
@@ -204,25 +229,35 @@ class Buscador: ObservableObject {
 
         for cancion in canciones {
 
-            let clave = cancion.artista.lowercased()
-            guard vistos.insert(clave).inserted else { continue }
+            let nombres = nombresArtistas(cancion.artista)
 
-            let deEste = canciones.filter {
-                $0.artista.lowercased() == clave
-            }
+            for nombre in nombres {
 
-            let albumes = Set(deEste.map { $0.album }).count
+                let clave = nombre.lowercased()
 
-            lista.append(
-                Artista(
-                    id: idEstable(cancion.artista),
-                    name: cancion.artista,
-                    picture_medium: cancion.urlPortada,
-                    picture_big: cancion.urlPortada,
-                    nb_fan: nil,
-                    nb_album: albumes
+                guard vistos.insert(clave).inserted else {
+                    continue
+                }
+
+                let deEste = canciones.filter {
+                    participa($0, artista: nombre)
+                }
+
+                let albumes = Set(
+                    deEste.map { $0.album }
+                ).count
+
+                lista.append(
+                    Artista(
+                        id: idEstable(nombre),
+                        name: nombre,
+                        picture_medium: cancion.urlPortada,
+                        picture_big: cancion.urlPortada,
+                        nb_fan: nil,
+                        nb_album: albumes
+                    )
                 )
-            )
+            }
         }
 
         return lista
@@ -268,8 +303,11 @@ class Buscador: ObservableObject {
                     }
 
                     let filtradas = canciones.filter { cancion in
+
                         cancion.titulo.localizedCaseInsensitiveContains(texto) ||
-                        cancion.artista.localizedCaseInsensitiveContains(texto) ||
+                        nombresArtistas(cancion.artista).contains {
+                            $0.localizedCaseInsensitiveContains(texto)
+                        } ||
                         cancion.album.localizedCaseInsensitiveContains(texto)
                     }
 
@@ -320,9 +358,7 @@ class Buscador: ObservableObject {
                 guard let self = self else { return }
 
                 let deEste = canciones.filter {
-                    $0.artista.localizedCaseInsensitiveCompare(
-                        artista.name
-                    ) == .orderedSame
+                    self.participa($0, artista: artista.name)
                 }
 
                 self.cancionesArtista = deEste
@@ -331,7 +367,9 @@ class Buscador: ObservableObject {
                 var albumes: [AlbumArtista] = []
 
                 for cancion in deEste {
+
                     if vistos.insert(cancion.album.lowercased()).inserted {
+
                         albumes.append(
                             AlbumArtista(
                                 id: self.idEstable(cancion.album),
