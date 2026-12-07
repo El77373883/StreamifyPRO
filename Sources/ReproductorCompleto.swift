@@ -1,64 +1,255 @@
+
 import SwiftUI
 import UIKit
 import AVFoundation
 
-// MARK: - VIDEO DE FONDO (CANVAS)
+// MARK: - VIDEO DE FONDO OPTIMIZADO
 
 struct VideoFondoCanvas: UIViewRepresentable {
+
     let url: URL
-
-    func makeUIView(context: Context) -> UIView {
-        let vista = UIView(frame: .zero)
-        vista.backgroundColor = .black
-
-        let opcionesAsset: [String: Any] = [
-            AVURLAssetPreferPreciseDurationAndTimingKey: false
-        ]
-        let asset = AVURLAsset(url: url, options: opcionesAsset)
-        let item = AVPlayerItem(asset: asset)
-        item.preferredForwardBufferDuration = 2.0
-
-        let queuePlayer = AVQueuePlayer()
-        queuePlayer.automaticallyWaitsToMinimizeStalling = false
-
-        let looper = AVPlayerLooper(player: queuePlayer, templateItem: item)
-
-        let playerLayer = AVPlayerLayer(player: queuePlayer)
-        playerLayer.videoGravity = .resizeAspectFill
-        playerLayer.frame = vista.bounds
-        vista.layer.addSublayer(playerLayer)
-
-        queuePlayer.isMuted = true
-        queuePlayer.playImmediately(atRate: 1.0)
-
-        context.coordinator.queuePlayer = queuePlayer
-        context.coordinator.looper = looper
-        context.coordinator.playerLayer = playerLayer
-
-        return vista
-    }
-
-    func updateUIView(_ uiView: UIView, context: Context) {
-        DispatchQueue.main.async {
-            context.coordinator.playerLayer?.frame = uiView.bounds
-        }
-    }
-
-    static func dismantleUIView(_ uiView: UIView, coordinator: Coordinator) {
-        coordinator.queuePlayer?.pause()
-        coordinator.looper?.disableLooping()
-        coordinator.queuePlayer = nil
-        coordinator.looper = nil
-    }
 
     func makeCoordinator() -> Coordinator {
         Coordinator()
     }
 
+    func makeUIView(context: Context) -> VideoCanvasView {
+        let vista = VideoCanvasView()
+        vista.backgroundColor = .black
+
+        context.coordinator.cargarVideo(
+            url: url,
+            en: vista
+        )
+
+        return vista
+    }
+
+    func updateUIView(
+        _ uiView: VideoCanvasView,
+        context: Context
+    ) {
+        uiView.playerLayer.frame = uiView.bounds
+    }
+
+    static func dismantleUIView(
+        _ uiView: VideoCanvasView,
+        coordinator: Coordinator
+    ) {
+        coordinator.detener()
+    }
+
+    final class VideoCanvasView: UIView {
+
+        override class var layerClass: AnyClass {
+            AVPlayerLayer.self
+        }
+
+        var playerLayer: AVPlayerLayer {
+            layer as! AVPlayerLayer
+        }
+
+        private let indicador = UIActivityIndicatorView(style: .large)
+        private let mensaje = UILabel()
+
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+
+            playerLayer.videoGravity = .resizeAspectFill
+            playerLayer.backgroundColor = UIColor.black.cgColor
+
+            indicador.color = .white
+            indicador.translatesAutoresizingMaskIntoConstraints = false
+
+            mensaje.textColor = .white
+            mensaje.font = .systemFont(ofSize: 13, weight: .medium)
+            mensaje.textAlignment = .center
+            mensaje.numberOfLines = 2
+            mensaje.translatesAutoresizingMaskIntoConstraints = false
+
+            addSubview(indicador)
+            addSubview(mensaje)
+
+            NSLayoutConstraint.activate([
+                indicador.centerXAnchor.constraint(equalTo: centerXAnchor),
+                indicador.centerYAnchor.constraint(equalTo: centerYAnchor),
+
+                mensaje.topAnchor.constraint(
+                    equalTo: indicador.bottomAnchor,
+                    constant: 12
+                ),
+                mensaje.centerXAnchor.constraint(equalTo: centerXAnchor),
+                mensaje.leadingAnchor.constraint(
+                    greaterThanOrEqualTo: leadingAnchor,
+                    constant: 20
+                ),
+                mensaje.trailingAnchor.constraint(
+                    lessThanOrEqualTo: trailingAnchor,
+                    constant: -20
+                )
+            ])
+
+            indicador.startAnimating()
+        }
+
+        required init?(coder: NSCoder) {
+            fatalError("init(coder:) no está implementado")
+        }
+
+        func mostrarError() {
+            indicador.stopAnimating()
+            mensaje.text = "No se pudo cargar el video"
+        }
+
+        func ocultarCarga() {
+            indicador.stopAnimating()
+            mensaje.text = nil
+        }
+    }
+
+    @MainActor
     final class Coordinator {
-        var queuePlayer: AVQueuePlayer?
-        var looper: AVPlayerLooper?
-        var playerLayer: AVPlayerLayer?
+
+        private var player: AVQueuePlayer?
+        private var looper: AVPlayerLooper?
+        private var itemObservacion: NSKeyValueObservation?
+        private var tareaCarga: Task<Void, Never>?
+
+        private weak var vista: VideoCanvasView?
+
+        func cargarVideo(
+            url: URL,
+            en vista: VideoCanvasView
+        ) {
+            detener()
+
+            self.vista = vista
+
+            guard url.scheme == "https" || url.scheme == "http" else {
+                vista.mostrarError()
+                return
+            }
+
+            let asset = AVURLAsset(
+                url: url,
+                options: [
+                    AVURLAssetPreferPreciseDurationAndTimingKey: false
+                ]
+            )
+
+            tareaCarga = Task { [weak self, weak vista] in
+
+                do {
+                    let reproducible = try await asset.load(.isPlayable)
+
+                    guard !Task.isCancelled,
+                          let self,
+                          let vista else {
+                        return
+                    }
+
+                    guard reproducible else {
+                        vista.mostrarError()
+                        return
+                    }
+
+                    await MainActor.run {
+                        self.prepararReproduccion(
+                            asset: asset,
+                            en: vista
+                        )
+                    }
+
+                } catch {
+                    guard !Task.isCancelled,
+                          let vista else {
+                        return
+                    }
+
+                    await MainActor.run {
+                        vista.mostrarError()
+                    }
+                }
+            }
+        }
+
+        private func prepararReproduccion(
+            asset: AVURLAsset,
+            en vista: VideoCanvasView
+        ) {
+            let item = AVPlayerItem(asset: asset)
+
+            item.preferredForwardBufferDuration = 3.0
+
+            let nuevoPlayer = AVQueuePlayer()
+
+            nuevoPlayer.automaticallyWaitsToMinimizeStalling = true
+            nuevoPlayer.isMuted = true
+
+            let nuevoLooper = AVPlayerLooper(
+                player: nuevoPlayer,
+                templateItem: item
+            )
+
+            player = nuevoPlayer
+            looper = nuevoLooper
+
+            vista.playerLayer.player = nuevoPlayer
+
+            itemObservacion = item.observe(
+                \.status,
+                options: [.initial, .new]
+            ) { [weak self, weak vista] item, _ in
+
+                DispatchQueue.main.async {
+                    guard let self, let vista else {
+                        return
+                    }
+
+                    switch item.status {
+
+                    case .readyToPlay:
+                        vista.ocultarCarga()
+
+                        guard self.player != nil else {
+                            return
+                        }
+
+                        self.player?.play()
+
+                    case .failed:
+                        vista.mostrarError()
+
+                    default:
+                        break
+                    }
+                }
+            }
+        }
+
+        func detener() {
+            tareaCarga?.cancel()
+            tareaCarga = nil
+
+            itemObservacion?.invalidate()
+            itemObservacion = nil
+
+            player?.pause()
+            looper?.disableLooping()
+            player?.removeAllItems()
+
+            vista?.playerLayer.player = nil
+
+            looper = nil
+            player = nil
+            vista = nil
+        }
+
+        deinit {
+            tareaCarga?.cancel()
+            itemObservacion?.invalidate()
+            player?.pause()
+        }
     }
 }
 
@@ -137,7 +328,9 @@ struct ReproductorCompleto: View {
         for parte in normalizado.split(separator: "|") {
             let limpio = parte.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !limpio.isEmpty else { continue }
+
             let clave = limpio.lowercased()
+
             if vistos.insert(clave).inserted {
                 salida.append(limpio)
             }
@@ -148,6 +341,7 @@ struct ReproductorCompleto: View {
 
     private var artistasDeLaCancion: [Artista] {
         nombresArtistasCancion.map { nombre in
+
             if let existente = buscador.artistas.first(where: {
                 $0.name.localizedCaseInsensitiveCompare(nombre) == .orderedSame
             }) {
@@ -175,19 +369,29 @@ struct ReproductorCompleto: View {
 
     private var cancionesSugeridas: [Cancion] {
         guard let cancion else { return [] }
-        let nombresMinuscula = nombresArtistasCancion.map { $0.lowercased() }
+
+        let nombresMinuscula = nombresArtistasCancion.map {
+            $0.lowercased()
+        }
 
         let relacionadas = buscador.recomendaciones.filter { item in
             guard item.clave != cancion.clave else { return false }
+
             let artistaItem = item.artista.lowercased()
-            return nombresMinuscula.contains { artistaItem.contains($0) }
+
+            return nombresMinuscula.contains {
+                artistaItem.contains($0)
+            }
         }
 
         if !relacionadas.isEmpty {
             return Array(relacionadas.prefix(6))
         }
 
-        let otras = buscador.recomendaciones.filter { $0.clave != cancion.clave }
+        let otras = buscador.recomendaciones.filter {
+            $0.clave != cancion.clave
+        }
+
         return Array(otras.prefix(6))
     }
 
@@ -199,6 +403,7 @@ struct ReproductorCompleto: View {
             if mostrandoVideoDeFondo,
                let videoStr = cancion?.urlVideo,
                let videoURL = URL(string: videoStr) {
+
                 VideoFondoCanvas(url: videoURL)
                     .id(videoURL.absoluteString)
                     .ignoresSafeArea()
@@ -220,6 +425,7 @@ struct ReproductorCompleto: View {
                 VStack(spacing: 0) {
 
                     // ENCABEZADO
+
                     HStack {
                         Button {
                             dismiss()
@@ -241,14 +447,22 @@ struct ReproductorCompleto: View {
                             if tieneVideoDisponible {
                                 Button {
                                     withAnimation(.easeInOut(duration: 0.25)) {
-                                        modoVisual = (modoVisual == "video") ? "foto" : "video"
+                                        modoVisual = modoVisual == "video"
+                                            ? "foto" : "video"
                                     }
                                 } label: {
                                     HStack(spacing: 5) {
-                                        Image(systemName: mostrandoVideoDeFondo ? "photo.fill" : "film.fill")
-                                            .font(.caption.bold())
-                                        Text(mostrandoVideoDeFondo ? "Foto" : "Video")
-                                            .font(.caption.bold())
+                                        Image(
+                                            systemName: mostrandoVideoDeFondo
+                                                ? "photo.fill" : "film.fill"
+                                        )
+                                        .font(.caption.bold())
+
+                                        Text(
+                                            mostrandoVideoDeFondo
+                                                ? "Foto" : "Video"
+                                        )
+                                        .font(.caption.bold())
                                     }
                                     .foregroundColor(.black)
                                     .padding(.horizontal, 10)
@@ -270,19 +484,26 @@ struct ReproductorCompleto: View {
                     } else {
                         Spacer(minLength: 12)
 
-                        // PORTADA (SE MUESTRA EN MODO FOTO O SI NO HAY VIDEO)
                         PortadaCancion(url: cancion?.urlPortada ?? "")
                             .frame(width: 320, height: 320)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                                    .stroke(
+                                        Color.white.opacity(0.12),
+                                        lineWidth: 1
+                                    )
                             )
-                            .shadow(color: .black.opacity(0.5), radius: 20, y: 10)
+                            .shadow(
+                                color: .black.opacity(0.5),
+                                radius: 20,
+                                y: 10
+                            )
                             .padding(.bottom, 30)
                     }
 
-                    // INFORMACIÓN
+                    // INFORMACIÓN DE LA CANCIÓN
+
                     HStack(spacing: 12) {
                         if mostrandoVideoDeFondo {
                             PortadaCancion(url: cancion?.urlPortada ?? "")
@@ -298,7 +519,10 @@ struct ReproductorCompleto: View {
 
                             Text(cancion?.artista ?? "")
                                 .font(.headline)
-                                .foregroundColor(mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray)
+                                .foregroundColor(
+                                    mostrandoVideoDeFondo
+                                        ? .white.opacity(0.8) : .gray
+                                )
                                 .lineLimit(1)
                         }
 
@@ -314,11 +538,13 @@ struct ReproductorCompleto: View {
                                     .tint(.green)
                                     .frame(width: 34, height: 34)
                             } else {
-                                Image(systemName: descargada
-                                      ? "checkmark.circle.fill"
-                                      : "arrow.down.circle")
-                                    .font(.system(size: 30))
-                                    .foregroundColor(descargada ? .green : .white)
+                                Image(
+                                    systemName: descargada
+                                        ? "checkmark.circle.fill"
+                                        : "arrow.down.circle"
+                                )
+                                .font(.system(size: 30))
+                                .foregroundColor(descargada ? .green : .white)
                             }
                         }
                         .disabled(descargada || descargando)
@@ -328,14 +554,18 @@ struct ReproductorCompleto: View {
                                 reproductor.alternarFavorito(cancion)
                             }
                         } label: {
-                            Image(systemName: favorita ? "heart.fill" : "plus.circle")
-                                .font(.system(size: 30))
-                                .foregroundColor(favorita ? .green : .white)
+                            Image(
+                                systemName: favorita
+                                    ? "heart.fill" : "plus.circle"
+                            )
+                            .font(.system(size: 30))
+                            .foregroundColor(favorita ? .green : .white)
                         }
                     }
                     .padding(.horizontal, 24)
 
                     // MENSAJE DE DESCARGA
+
                     if !reproductor.mensajeDescarga.isEmpty {
                         Text(reproductor.mensajeDescarga)
                             .font(.caption)
@@ -346,10 +576,12 @@ struct ReproductorCompleto: View {
                     }
 
                     // PROGRESO DE DESCARGA
+
                     if descargando {
                         VStack(spacing: 9) {
                             HStack {
-                                ProgressView().tint(.green)
+                                ProgressView()
+                                    .tint(.green)
 
                                 Text("Descargando música...")
                                     .font(.caption)
@@ -357,11 +589,13 @@ struct ReproductorCompleto: View {
 
                                 Spacer()
 
-                                Text(avanceDescarga > 0
-                                     ? "\(Int(avanceDescarga * 100))%"
-                                     : "Preparando")
-                                    .font(.caption.bold().monospacedDigit())
-                                    .foregroundColor(.green)
+                                Text(
+                                    avanceDescarga > 0
+                                        ? "\(Int(avanceDescarga * 100))%"
+                                        : "Preparando"
+                                )
+                                .font(.caption.bold().monospacedDigit())
+                                .foregroundColor(.green)
                             }
 
                             ProgressView(value: avanceDescarga)
@@ -372,6 +606,7 @@ struct ReproductorCompleto: View {
                     }
 
                     // BARRA DE PROGRESO
+
                     VStack(spacing: 8) {
                         Slider(
                             value: $progresoLocal,
@@ -380,21 +615,34 @@ struct ReproductorCompleto: View {
                                 arrastrando = editing
 
                                 if !editing {
-                                    reproductor.cambiarProgreso(a: progresoLocal)
+                                    reproductor.cambiarProgreso(
+                                        a: progresoLocal
+                                    )
                                 }
                             }
                         )
                         .tint(.white)
 
                         HStack {
-                            Text(tiempo(progresoLocal * reproductor.duracion))
+                            Text(
+                                tiempo(
+                                    progresoLocal * reproductor.duracion
+                                )
+                            )
+
                             Spacer()
-                            Text("-" + tiempo(
-                                reproductor.duracion * (1 - progresoLocal)
-                            ))
+
+                            Text(
+                                "-" + tiempo(
+                                    reproductor.duracion * (1 - progresoLocal)
+                                )
+                            )
                         }
                         .font(.caption2)
-                        .foregroundColor(mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray)
+                        .foregroundColor(
+                            mostrandoVideoDeFondo
+                                ? .white.opacity(0.8) : .gray
+                        )
                     }
                     .padding(.horizontal, 24)
                     .padding(.top, mostrandoVideoDeFondo ? 16 : 20)
@@ -405,6 +653,7 @@ struct ReproductorCompleto: View {
                     }
 
                     // CONTROLES
+
                     HStack(spacing: 25) {
 
                         Button {
@@ -431,13 +680,21 @@ struct ReproductorCompleto: View {
                             ZStack {
                                 Circle()
                                     .fill(.white)
-                                    .frame(width: mostrandoVideoDeFondo ? 72 : 76,
-                                           height: mostrandoVideoDeFondo ? 72 : 76)
+                                    .frame(
+                                        width: mostrandoVideoDeFondo ? 72 : 76,
+                                        height: mostrandoVideoDeFondo ? 72 : 76
+                                    )
 
-                                Image(systemName: reproductor.reproduciendo
-                                      ? "pause.fill" : "play.fill")
-                                    .font(.system(size: mostrandoVideoDeFondo ? 28 : 30))
-                                    .foregroundColor(.black)
+                                Image(
+                                    systemName: reproductor.reproduciendo
+                                        ? "pause.fill" : "play.fill"
+                                )
+                                .font(
+                                    .system(
+                                        size: mostrandoVideoDeFondo ? 28 : 30
+                                    )
+                                )
+                                .foregroundColor(.black)
                             }
                         }
 
@@ -452,12 +709,15 @@ struct ReproductorCompleto: View {
                         Button {
                             reproductor.cambiarRepeticion()
                         } label: {
-                            Image(systemName: reproductor.repetirModo == 2
-                                  ? "repeat.1" : "repeat")
-                                .font(.title2)
-                                .foregroundColor(
-                                    reproductor.repetirModo == 0 ? .gray : .green
-                                )
+                            Image(
+                                systemName: reproductor.repetirModo == 2
+                                    ? "repeat.1" : "repeat"
+                            )
+                            .font(.title2)
+                            .foregroundColor(
+                                reproductor.repetirModo == 0
+                                    ? .gray : .green
+                            )
                         }
                     }
                     .padding(.top, mostrandoVideoDeFondo ? 20 : 28)
@@ -466,22 +726,29 @@ struct ReproductorCompleto: View {
                         Spacer(minLength: 12)
                     }
 
-                    // LETRAS GLOW
+                    // LETRAS
+
                     LetrasGlowView(
                         reproductor: reproductor,
-                        alExpandir: { mostrarLetras = true }
+                        alExpandir: {
+                            mostrarLetras = true
+                        }
                     )
-                    .frame(maxHeight: mostrandoVideoDeFondo ? 145 : nil)
+                    .frame(
+                        maxHeight: mostrandoVideoDeFondo ? 145 : nil
+                    )
                     .padding(.horizontal, 16)
                     .padding(.top, mostrandoVideoDeFondo ? 14 : 0)
 
-                    // ARTISTAS Y COLABORACIONES (ESTILO SPOTIFY)
+                    // ARTISTAS
+
                     if !artistasDeLaCancion.isEmpty {
                         VStack(alignment: .leading, spacing: 14) {
+
                             Text(
                                 artistasDeLaCancion.count > 1
-                                ? "Artistas y colaboraciones"
-                                : "Artista"
+                                    ? "Artistas y colaboraciones"
+                                    : "Artista"
                             )
                             .font(.headline.bold())
                             .foregroundColor(.white)
@@ -491,6 +758,7 @@ struct ReproductorCompleto: View {
                                 Array(artistasDeLaCancion.enumerated()),
                                 id: \.element.id
                             ) { indice, artista in
+
                                 tarjetaArtistaSpotify(
                                     artista: artista,
                                     esPrincipal: indice == 0
@@ -501,15 +769,18 @@ struct ReproductorCompleto: View {
                         .padding(.top, 20)
                     }
 
-                    // SUGERENCIAS RELACIONADAS
+                    // SUGERENCIAS
+
                     if !cancionesSugeridas.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
+
                             Text("Sugerencias para ti")
                                 .font(.headline.bold())
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 16)
 
                             ForEach(cancionesSugeridas) { sugerida in
+
                                 Button {
                                     reproductor.reproducir(
                                         sugerida,
@@ -519,11 +790,18 @@ struct ReproductorCompleto: View {
                                     )
                                 } label: {
                                     HStack(spacing: 12) {
-                                        PortadaCancion(url: sugerida.urlPortada)
-                                            .frame(width: 52, height: 52)
-                                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                                        PortadaCancion(
+                                            url: sugerida.urlPortada
+                                        )
+                                        .frame(width: 52, height: 52)
+                                        .clipShape(
+                                            RoundedRectangle(cornerRadius: 8)
+                                        )
 
-                                        VStack(alignment: .leading, spacing: 4) {
+                                        VStack(
+                                            alignment: .leading,
+                                            spacing: 4
+                                        ) {
                                             Text(sugerida.titulo)
                                                 .font(.subheadline.bold())
                                                 .foregroundColor(.white)
@@ -543,7 +821,9 @@ struct ReproductorCompleto: View {
                                     }
                                     .padding(10)
                                     .background(Color.white.opacity(0.06))
-                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                                    .clipShape(
+                                        RoundedRectangle(cornerRadius: 12)
+                                    )
                                 }
                                 .buttonStyle(.plain)
                                 .padding(.horizontal, 16)
@@ -557,6 +837,7 @@ struct ReproductorCompleto: View {
         }
         .onAppear {
             progresoLocal = reproductor.progreso
+
             if buscador.recomendaciones.isEmpty {
                 buscador.cargarInicio()
             }
@@ -576,10 +857,13 @@ struct ReproductorCompleto: View {
         }
     }
 
+    // MARK: SEGUIR ARTISTA
+
     private func estaSiguiendo(_ nombre: String) -> Bool {
         let lista = artistasSeguidosRaw
             .split(separator: "|")
             .map { String($0).lowercased() }
+
         return lista.contains(nombre.lowercased())
     }
 
@@ -600,18 +884,23 @@ struct ReproductorCompleto: View {
         artistasSeguidosRaw = lista.joined(separator: "|")
     }
 
+    // MARK: TARJETA DE ARTISTA
+
     private func tarjetaArtistaSpotify(
         artista: Artista,
         esPrincipal: Bool
     ) -> some View {
+
         let siguiendo = estaSiguiendo(artista.name)
 
         return VStack(alignment: .leading, spacing: 0) {
+
             ZStack(alignment: .topLeading) {
                 AsyncImage(url: URL(string: artista.fotografia)) { phase in
                     switch phase {
                     case .success(let img):
                         img.resizable().scaledToFill()
+
                     default:
                         Color(white: 0.16)
                             .overlay(
@@ -626,7 +915,11 @@ struct ReproductorCompleto: View {
                 .clipped()
 
                 LinearGradient(
-                    colors: [.black.opacity(0.55), .clear, .black.opacity(0.85)],
+                    colors: [
+                        .black.opacity(0.55),
+                        .clear,
+                        .black.opacity(0.85)
+                    ],
                     startPoint: .top,
                     endPoint: .bottom
                 )
@@ -639,11 +932,14 @@ struct ReproductorCompleto: View {
             .frame(height: 185)
 
             VStack(alignment: .leading, spacing: 10) {
+
                 HStack(alignment: .center, spacing: 12) {
+
                     AsyncImage(url: URL(string: artista.fotografia)) { phase in
                         switch phase {
                         case .success(let img):
                             img.resizable().scaledToFill()
+
                         default:
                             Circle()
                                 .fill(Color.white.opacity(0.12))
@@ -662,9 +958,13 @@ struct ReproductorCompleto: View {
                             .foregroundColor(.white)
                             .lineLimit(1)
 
-                        Text(esPrincipal ? "Artista principal" : "Colaboración")
-                            .font(.caption)
-                            .foregroundColor(.gray)
+                        Text(
+                            esPrincipal
+                                ? "Artista principal"
+                                : "Colaboración"
+                        )
+                        .font(.caption)
+                        .foregroundColor(.gray)
                     }
 
                     Spacer()
@@ -674,13 +974,19 @@ struct ReproductorCompleto: View {
                     } label: {
                         Text(siguiendo ? "Siguiendo" : "Seguir")
                             .font(.caption.bold())
-                            .foregroundColor(siguiendo ? .black : .white)
+                            .foregroundColor(
+                                siguiendo ? .black : .white
+                            )
                             .padding(.horizontal, 14)
                             .padding(.vertical, 7)
-                            .background(siguiendo ? Color.green : Color.clear)
+                            .background(
+                                siguiendo ? Color.green : Color.clear
+                            )
                             .overlay(
                                 Capsule().stroke(
-                                    siguiendo ? Color.green : Color.white.opacity(0.5),
+                                    siguiendo
+                                        ? Color.green
+                                        : Color.white.opacity(0.5),
                                     lineWidth: 1
                                 )
                             )
@@ -736,11 +1042,9 @@ struct LetrasGlowView: View {
 
     @ObservedObject var reproductor: Reproductor
 
-    // Modo pantalla completa (sin tarjeta) y acción del botón expandir
     var expandida: Bool = false
     var alExpandir: (() -> Void)? = nil
 
-    // Personalización guardada en el teléfono
     @AppStorage("letrasColor") var colorLetra: String = "verde"
     @AppStorage("letrasEfecto") var efectoLetra: String = "brillo"
 
@@ -783,7 +1087,9 @@ struct LetrasGlowView: View {
                 }
 
                 let marca = String(
-                    limpia[limpia.index(after: limpia.startIndex)..<cierre]
+                    limpia[
+                        limpia.index(after: limpia.startIndex)..<cierre
+                    ]
                 )
 
                 let contenido = String(
@@ -814,7 +1120,6 @@ struct LetrasGlowView: View {
         lineas.filter { $0.tiempo != nil }
     }
 
-    // progreso es una fracción (0...1); la letra usa segundos.
     private var segundosActuales: Double {
         reproductor.progreso * reproductor.duracion
     }
@@ -833,7 +1138,6 @@ struct LetrasGlowView: View {
 
         VStack(alignment: .leading, spacing: 18) {
 
-            // TÍTULO
             if !expandida {
                 HStack {
                     Image(systemName: "quote.bubble")
@@ -855,12 +1159,14 @@ struct LetrasGlowView: View {
                         Button {
                             alExpandir()
                         } label: {
-                            Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                .font(.system(size: 15, weight: .bold))
-                                .foregroundColor(.white)
-                                .frame(width: 38, height: 38)
-                                .background(Color.white.opacity(0.14))
-                                .clipShape(Circle())
+                            Image(
+                                systemName: "arrow.up.left.and.arrow.down.right"
+                            )
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundColor(.white)
+                            .frame(width: 38, height: 38)
+                            .background(Color.white.opacity(0.14))
+                            .clipShape(Circle())
                         }
                     }
                 }
@@ -886,23 +1192,28 @@ struct LetrasGlowView: View {
 
             } else if sincronizadas.isEmpty {
 
-                // LETRA SIN TIEMPOS
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         ForEach(lineas) { linea in
                             Text(linea.texto)
-                                .font(.system(size: expandida ? 24 : 19, weight: .semibold))
+                                .font(
+                                    .system(
+                                        size: expandida ? 24 : 19,
+                                        weight: .semibold
+                                    )
+                                )
                                 .foregroundColor(.white.opacity(0.8))
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, 12)
                 }
-                .frame(maxHeight: expandida ? CGFloat.infinity : 220)
+                .frame(
+                    maxHeight: expandida ? CGFloat.infinity : 220
+                )
 
             } else {
 
-                // KARAOKE SINCRONIZADO
                 ScrollViewReader { proxy in
 
                     ScrollView(showsIndicators: false) {
@@ -927,24 +1238,24 @@ struct LetrasGlowView: View {
                                     )
                                     .foregroundStyle(
                                         activa
-                                        ? EstiloLetras.relleno(
-                                            color: colorBase,
-                                            efecto: efectoLetra
-                                          )
-                                        : AnyShapeStyle(
-                                            Color.white.opacity(0.35)
-                                          )
+                                            ? EstiloLetras.relleno(
+                                                color: colorBase,
+                                                efecto: efectoLetra
+                                            )
+                                            : AnyShapeStyle(
+                                                Color.white.opacity(0.35)
+                                            )
                                     )
                                     .shadow(
                                         color: activa
-                                        ? colorBase.opacity(sombras.1)
-                                        : .clear,
+                                            ? colorBase.opacity(sombras.1)
+                                            : .clear,
                                         radius: activa ? sombras.0 : 0
                                     )
                                     .shadow(
                                         color: activa
-                                        ? colorBase.opacity(sombras.3)
-                                        : .clear,
+                                            ? colorBase.opacity(sombras.3)
+                                            : .clear,
                                         radius: activa ? sombras.2 : 0
                                     )
                                     .scaleEffect(
@@ -961,7 +1272,9 @@ struct LetrasGlowView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 35)
                     }
-                    .frame(maxHeight: expandida ? CGFloat.infinity : 230)
+                    .frame(
+                        maxHeight: expandida ? CGFloat.infinity : 230
+                    )
                     .onChange(of: indiceActivo) { nuevoIndice in
 
                         guard sincronizadas.indices.contains(nuevoIndice) else {
@@ -1009,7 +1322,9 @@ struct LetrasGlowView: View {
                 }
             }
         )
-        .clipShape(RoundedRectangle(cornerRadius: expandida ? 0 : 20))
+        .clipShape(
+            RoundedRectangle(cornerRadius: expandida ? 0 : 20)
+        )
         .overlay(
             RoundedRectangle(cornerRadius: expandida ? 0 : 20)
                 .stroke(
@@ -1044,7 +1359,6 @@ struct LetrasPantallaCompleta: View {
 
             VStack(spacing: 0) {
 
-                // ENCABEZADO
                 HStack {
                     Button {
                         dismiss()
@@ -1094,7 +1408,6 @@ struct LetrasPantallaCompleta: View {
                 .padding(.horizontal, 12)
                 .padding(.top, 8)
 
-                // LETRA COMPLETA
                 LetrasGlowView(
                     reproductor: reproductor,
                     expandida: true
@@ -1102,19 +1415,24 @@ struct LetrasPantallaCompleta: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 10)
 
-                // PROGRESO
                 VStack(spacing: 6) {
                     ProgressView(value: reproductor.progreso)
                         .tint(.white)
 
                     HStack {
-                        Text(tiempo(
-                            reproductor.progreso * reproductor.duracion
-                        ))
+                        Text(
+                            tiempo(
+                                reproductor.progreso * reproductor.duracion
+                            )
+                        )
+
                         Spacer()
-                        Text("-" + tiempo(
-                            reproductor.duracion * (1 - reproductor.progreso)
-                        ))
+
+                        Text(
+                            "-" + tiempo(
+                                reproductor.duracion * (1 - reproductor.progreso)
+                            )
+                        )
                     }
                     .font(.caption2)
                     .foregroundColor(.white.opacity(0.7))
@@ -1122,7 +1440,6 @@ struct LetrasPantallaCompleta: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 8)
 
-                // PLAY / PAUSA
                 Button {
                     reproductor.alternarPlayPausa()
                 } label: {
@@ -1131,10 +1448,12 @@ struct LetrasPantallaCompleta: View {
                             .fill(.white)
                             .frame(width: 70, height: 70)
 
-                        Image(systemName: reproductor.reproduciendo
-                              ? "pause.fill" : "play.fill")
-                            .font(.system(size: 28))
-                            .foregroundColor(.black)
+                        Image(
+                            systemName: reproductor.reproduciendo
+                                ? "pause.fill" : "play.fill"
+                        )
+                        .font(.system(size: 28))
+                        .foregroundColor(.black)
                     }
                 }
                 .padding(.vertical, 16)
@@ -1166,12 +1485,14 @@ struct OpcionColorLetra: Identifiable {
     let clave: String
     let nombre: String
     let color: Color
+
     var id: String { clave }
 }
 
 struct OpcionEfectoLetra: Identifiable {
     let clave: String
     let nombre: String
+
     var id: String { clave }
 }
 
@@ -1181,7 +1502,8 @@ enum EstiloLetras {
         OpcionColorLetra(clave: "verde", nombre: "Verde", color: .green),
         OpcionColorLetra(clave: "cian", nombre: "Cian", color: .cyan),
         OpcionColorLetra(
-            clave: "azul", nombre: "Azul",
+            clave: "azul",
+            nombre: "Azul",
             color: Color(red: 0.25, green: 0.5, blue: 1.0)
         ),
         OpcionColorLetra(clave: "morado", nombre: "Morado", color: .purple),
@@ -1204,20 +1526,33 @@ enum EstiloLetras {
         colores.first { $0.clave == clave }?.color ?? .green
     }
 
-    // (radio1, opacidad1, radio2, opacidad2)
     static func sombras(
         _ efecto: String
     ) -> (Double, Double, Double, Double) {
+
         switch efecto {
-        case "neon":     return (8, 1.0, 32, 1.0)
-        case "sutil":    return (4, 0.5, 0, 0)
-        case "arcoiris": return (10, 0.5, 20, 0.35)
-        case "ninguno":  return (0, 0, 0, 0)
-        default:         return (12, 0.95, 25, 0.65)
+        case "neon":
+            return (8, 1.0, 32, 1.0)
+
+        case "sutil":
+            return (4, 0.5, 0, 0)
+
+        case "arcoiris":
+            return (10, 0.5, 20, 0.35)
+
+        case "ninguno":
+            return (0, 0, 0, 0)
+
+        default:
+            return (12, 0.95, 25, 0.65)
         }
     }
 
-    static func relleno(color: Color, efecto: String) -> AnyShapeStyle {
+    static func relleno(
+        color: Color,
+        efecto: String
+    ) -> AnyShapeStyle {
+
         if efecto == "arcoiris" {
             return AnyShapeStyle(
                 LinearGradient(
@@ -1241,9 +1576,11 @@ struct PersonalizarLetrasView: View {
 
     @AppStorage("letrasColor") var colorLetra: String = "verde"
     @AppStorage("letrasEfecto") var efectoLetra: String = "brillo"
+
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+
         let color = EstiloLetras.color(colorLetra)
         let sombra = EstiloLetras.sombras(efectoLetra)
 
@@ -1259,6 +1596,7 @@ struct PersonalizarLetrasView: View {
                         .foregroundColor(.white)
 
                     // VISTA PREVIA
+
                     Text("Hoy traigo las ganas")
                         .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(
@@ -1281,6 +1619,7 @@ struct PersonalizarLetrasView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
 
                     // COLORES
+
                     Text("COLOR")
                         .font(.caption.bold())
                         .tracking(2)
@@ -1303,8 +1642,7 @@ struct PersonalizarLetrasView: View {
                                     .overlay(
                                         Circle().stroke(
                                             Color.white,
-                                            lineWidth:
-                                                colorLetra == item.clave
+                                            lineWidth: colorLetra == item.clave
                                                 ? 3 : 0
                                         )
                                         .padding(-4)
@@ -1315,6 +1653,7 @@ struct PersonalizarLetrasView: View {
                     .padding(.vertical, 4)
 
                     // EFECTOS
+
                     Text("EFECTO")
                         .font(.caption.bold())
                         .tracking(2)
@@ -1332,8 +1671,10 @@ struct PersonalizarLetrasView: View {
                                     Spacer()
 
                                     if efectoLetra == item.clave {
-                                        Image(systemName: "checkmark.circle.fill")
-                                            .foregroundColor(color)
+                                        Image(
+                                            systemName: "checkmark.circle.fill"
+                                        )
+                                        .foregroundColor(color)
                                     }
                                 }
                                 .padding(14)
