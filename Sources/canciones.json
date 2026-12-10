@@ -1,6 +1,30 @@
 {
   "canciones": [
     {
+      "id": "lirvie-dj-eu4oria-dj-fz-da-zn-matra-montagem-fearless-ultra-slowed",
+      "titulo": "MONTAGEM FEARLESS (ULTRA SLOWED)",
+      "artista": "lirvie X DJ eu4oria X DJ FZ DA ZN X Matra!",
+      "album": "MONTAGEM FEARLESS",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3074-mxi7qagha982bd.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MONTAGEM-FEARLESS-ULTRA-SLOWED-mxi7qd3zf8200d.mp3"
+    },
+    {
+      "id": "otvphonk-zertal-montagem-desce-slowed",
+      "titulo": "MONTAGEM DESCE - Slowed",
+      "artista": "OTVphonk X ZERTAL",
+      "album": "MONTAGEM DESCE",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3073-mxi7mpd54377ec.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MONTAGEM-DESCE---Slowed-mxi7msuvcff04c.mp3"
+    },
+    {
+      "id": "h6itam-n7san7os-mc-menor-do-alvorada-montagem-alquimia",
+      "titulo": "MONTAGEM ALQUIMIA",
+      "artista": "h6itam X n7san7os X Mc Menor Do Alvorada",
+      "album": "MONTAGEM ALQUIMIA",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3071-mxi7g8hoa8b208.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MONTAGEM-ALQUIMIA-mxi7ikzfee4c1d.mp3"
+    },
+    {
       "id": "alan-arrieta-marcos-villalobos-la-pantera",
       "titulo": "La Pantera",
       "artista": "Alan Arrieta X Marcos Villalobos",
