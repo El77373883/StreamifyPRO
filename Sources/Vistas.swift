@@ -2,6 +2,43 @@ import SwiftUI
 
 // MARK: - PORTADAS
 
+// MARK: - ARTISTA VERIFICADO
+
+/// Insignia azul de verificado (como en Spotify / Instagram)
+struct InsigniaVerificado: View {
+    var body: some View {
+        Image(systemName: "checkmark.seal.fill")
+            .symbolRenderingMode(.palette)
+            .foregroundStyle(
+                Color.white,
+                Color(red: 0.11, green: 0.61, blue: 0.94)
+            )
+            .imageScale(.small)
+            .fixedSize()
+            .layoutPriority(1)
+            .accessibilityLabel("Verificado")
+    }
+}
+
+/// Nombre de artista con la insignia de verificado al lado.
+/// Se usa igual que Text(nombre): acepta .font, .foregroundColor y .lineLimit.
+struct TextoVerificado: View {
+    let nombre: String
+
+    init(_ nombre: String) {
+        self.nombre = nombre
+    }
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Text(nombre)
+            if !nombre.trimmingCharacters(in: .whitespaces).isEmpty {
+                InsigniaVerificado()
+            }
+        }
+    }
+}
+
 struct PortadaCancion: View {
     let url: String
 
@@ -176,7 +213,7 @@ struct InicioView: View {
                                             .foregroundColor(.white)
                                             .lineLimit(1)
 
-                                        Text(cancion.artista)
+                                        TextoVerificado(cancion.artista)
                                             .font(.caption)
                                             .foregroundColor(.gray)
                                             .lineLimit(1)
@@ -295,7 +332,7 @@ struct BuscarView: View {
                                                         .stroke(Color.green, lineWidth: 2)
                                                 }
 
-                                                Text(artista.name)
+                                                TextoVerificado(artista.name)
                                                     .font(.subheadline.bold())
                                                     .foregroundColor(.white)
                                                     .lineLimit(1)
@@ -343,7 +380,7 @@ struct BuscarView: View {
                                                 .foregroundColor(.white)
                                                 .lineLimit(1)
 
-                                            Text(cancion.artista)
+                                            TextoVerificado(cancion.artista)
                                                 .font(.subheadline)
                                                 .foregroundColor(.gray)
                                                 .lineLimit(1)
@@ -437,7 +474,7 @@ struct PerfilArtistaView: View {
                         )
 
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(artista.name)
+                            TextoVerificado(artista.name)
                                 .font(.system(size: 35, weight: .bold))
 
                             Text(artista.fansTexto)
@@ -824,7 +861,7 @@ struct FilaCancion: View {
                     .foregroundColor(.white)
                     .lineLimit(1)
 
-                Text(cancion.artista)
+                TextoVerificado(cancion.artista)
                     .font(.caption)
                     .foregroundColor(.gray)
                     .lineLimit(1)
@@ -1459,7 +1496,7 @@ struct MiniReproductor: View {
                                 .foregroundColor(.white)
                                 .lineLimit(1)
 
-                            Text(cancion.artista)
+                            TextoVerificado(cancion.artista)
                                 .font(.caption)
                                 .foregroundColor(.gray)
                                 .lineLimit(1)
