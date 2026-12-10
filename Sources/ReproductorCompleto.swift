@@ -1,4 +1,5 @@
 
+
 import SwiftUI
 import UIKit
 import AVFoundation
@@ -508,7 +509,7 @@ struct ReproductorCompleto: View {
                                 .foregroundColor(.white)
                                 .lineLimit(1)
 
-                            Text(cancion?.artista ?? "")
+                            TextoVerificado(cancion?.artista ?? "")
                                 .font(.headline)
                                 .foregroundColor(
                                     mostrandoVideoDeFondo
@@ -944,7 +945,7 @@ struct ReproductorCompleto: View {
                     .clipShape(Circle())
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(artista.name)
+                        TextoVerificado(artista.name)
                             .font(.title3.bold())
                             .foregroundColor(.white)
                             .lineLimit(1)
@@ -1383,7 +1384,7 @@ struct LetrasPantallaCompleta: View {
                             .foregroundColor(.white)
                             .lineLimit(1)
 
-                        Text(reproductor.cancionActual?.artista ?? "")
+                        TextoVerificado(reproductor.cancionActual?.artista ?? "")
                             .font(.subheadline)
                             .foregroundColor(.white.opacity(0.7))
                             .lineLimit(1)
