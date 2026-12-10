@@ -1,6 +1,15 @@
 {
   "canciones": [
     {
+      "id": "clave-especial-chuyin-caravana",
+      "titulo": "Caravana",
+      "artista": "Clave Especial X Chuyin",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3016-mxgv2mcb2bc8a4.png",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Clave-Especial-X-Chuyin---CARAVANA-VIDEO-OFICIAL-mxgvlaai7e4be9.mp3",
+      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/copy_B2C5D27E-4C4C-4089-9924-9C4A53E8A6E5-mxgvjpsrba96fb.mov"
+    },
+    {
       "id": "clave-especial-ay-mija",
       "titulo": "Ay Mija",
       "artista": "Clave Especial",
