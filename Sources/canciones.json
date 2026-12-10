@@ -1,6 +1,14 @@
 {
   "canciones": [
     {
+      "id": "jan-glack-el-casper",
+      "titulo": "El Casper",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3020-mxgx0ls618c731.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EL-CASPER-mxgx8tco8de5c2.mp3"
+    },
+    {
       "id": "clave-especial-chuyin-caravana",
       "titulo": "Caravana",
       "artista": "Clave Especial X Chuyin",
