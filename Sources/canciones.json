@@ -1,6 +1,15 @@
 {
   "canciones": [
     {
+      "id": "alan-arrieta-marcos-villalobos-la-pantera",
+      "titulo": "La Pantera",
+      "artista": "Alan Arrieta X Marcos Villalobos",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3060-mxi3mfgj911ffd.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Alan-Arrieta-Marcos-villalobos---La-Pantera-Video-Oficial-mxi3odqqdb934a.mp3",
+      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/YTSave-to_YouTube_Media_JpA7iokTiLM_Alan-Arrieta-Marcos-vill-mxi3t0ayab9d8a.mp4"
+    },
+    {
       "id": "martinwhite-cachirula-santa-fe-klan-nemj-chingon-2",
       "titulo": "CHINGÓN 2",
       "artista": "Martinwhite X Cachirula X Santa Fe Klan X NEMJ",
@@ -13,7 +22,7 @@
       "titulo": "LA PATRULLA",
       "artista": "Peso Pluma X Neton Vega",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3043-mxi1icp913daa4.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LA-PATRULLA-Video-Oficial---Peso-Pluma-Neton-Vega-mxh5kjh75bc201.mp3"
     },
     {
