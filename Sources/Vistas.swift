@@ -102,6 +102,15 @@ struct MainView: View {
         .environmentObject(reproductor)
         .environmentObject(buscador)
         .tint(.green)
+        .onAppear {
+            let r = reproductor
+            buscador.alCargarCatalogo = { [weak r] catalogo in
+                r?.actualizarMetadatos(con: catalogo)
+            }
+            buscador.cargarCancionesRemotas { [weak r] catalogo in
+                r?.actualizarMetadatos(con: catalogo)
+            }
+        }
         .fullScreenCover(isPresented: $mostrarCompleto) {
             ReproductorCompleto(reproductor: reproductor)
                 .environmentObject(buscador)
@@ -633,19 +642,56 @@ struct PerfilArtistaView: View {
 struct BibliotecaView: View {
     @ObservedObject var reproductor: Reproductor
 
+    @State private var textoBusqueda = ""
+
+    // Busca sin importar acentos ni mayúsculas (funciona sin internet)
+    private func coincide(_ cancion: Cancion) -> Bool {
+        let t = textoBusqueda.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { return true }
+        let opciones: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
+        return cancion.titulo.range(of: t, options: opciones) != nil
+            || cancion.artista.range(of: t, options: opciones) != nil
+            || cancion.album.range(of: t, options: opciones) != nil
+    }
+
+    private var descargasFiltradas: [Cancion] {
+        reproductor.descargas.filter(coincide)
+    }
+
+    private var recientesFiltradas: [Cancion] {
+        reproductor.recientes.filter(coincide)
+    }
+
+    private var buscando: Bool {
+        !textoBusqueda.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     var body: some View {
         NavigationStack {
             List {
+                if !buscando, let cancion = reproductor.cancionActual {
+                    Section("Escuchando") {
+                        Button {
+                            reproductor.reproducir(cancion)
+                        } label: {
+                            FilaCancion(cancion: cancion)
+                        }
+                    }
+                }
+
                 Section("Música descargada") {
                     if reproductor.descargas.isEmpty {
                         Text("Todavía no tienes descargas.")
                             .foregroundColor(.gray)
+                    } else if descargasFiltradas.isEmpty {
+                        Text("No hay descargas que coincidan con \"\(textoBusqueda)\".")
+                            .foregroundColor(.gray)
                     } else {
-                        ForEach(reproductor.descargas) { cancion in
+                        ForEach(descargasFiltradas) { cancion in
                             Button {
                                 reproductor.reproducir(
                                     cancion,
-                                    de: reproductor.descargas
+                                    de: descargasFiltradas
                                 )
                             } label: {
                                 FilaCancion(cancion: cancion)
@@ -654,22 +700,47 @@ struct BibliotecaView: View {
                     }
                 }
 
-                Section("Escuchando") {
-                    if let cancion = reproductor.cancionActual {
-                        Button {
-                            reproductor.reproducir(cancion)
-                        } label: {
-                            FilaCancion(cancion: cancion)
-                        }
-                    } else {
-                        Text("Todavía no reproduces música.")
+                Section {
+                    if reproductor.recientes.isEmpty {
+                        Text("Aquí aparecerán las canciones que escuches.")
                             .foregroundColor(.gray)
+                    } else if recientesFiltradas.isEmpty {
+                        Text("No hay recientes que coincidan.")
+                            .foregroundColor(.gray)
+                    } else {
+                        ForEach(recientesFiltradas) { cancion in
+                            Button {
+                                reproductor.reproducir(
+                                    cancion,
+                                    de: recientesFiltradas
+                                )
+                            } label: {
+                                FilaCancion(cancion: cancion)
+                            }
+                        }
+                    }
+                } header: {
+                    HStack {
+                        Text("Recientes")
+                        Spacer()
+                        if !reproductor.recientes.isEmpty && !buscando {
+                            Button("Borrar") {
+                                reproductor.borrarRecientes()
+                            }
+                            .font(.caption)
+                            .foregroundColor(.green)
+                        }
                     }
                 }
             }
             .scrollContentBackground(.hidden)
             .background(Color.black)
             .navigationTitle("Tu biblioteca")
+            .searchable(
+                text: $textoBusqueda,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Buscar en tu biblioteca"
+            )
         }
     }
 }
