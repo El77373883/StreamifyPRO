@@ -112,7 +112,8 @@ struct VideoFondoCanvas: UIViewRepresentable {
 
         private var player: AVQueuePlayer?
         private var looper: AVPlayerLooper?
-        private var itemObservacion: NSKeyValueObservation?
+        private var playerObservacion: NSKeyValueObservation?
+        private var looperObservacion: NSKeyValueObservation?
         private var tareaCarga: Task<Void, Never>?
 
         private weak var vista: VideoCanvasView?
@@ -196,43 +197,43 @@ struct VideoFondoCanvas: UIViewRepresentable {
 
             vista.playerLayer.player = nuevoPlayer
 
-            itemObservacion = item.observe(
-                \.status,
+            // AVPlayerLooper reproduce COPIAS del item, así que el item original
+            // nunca pasa a .readyToPlay. Por eso se observa el player y no el item.
+            playerObservacion = nuevoPlayer.observe(
+                \.timeControlStatus,
                 options: [.initial, .new]
-            ) { [weak self, weak vista] item, _ in
-
+            ) { [weak vista] p, _ in
+                let reproduciendo = p.timeControlStatus == .playing
                 DispatchQueue.main.async {
-                    guard let self, let vista else {
-                        return
-                    }
-
-                    switch item.status {
-
-                    case .readyToPlay:
-                        vista.ocultarCarga()
-
-                        guard self.player != nil else {
-                            return
-                        }
-
-                        self.player?.play()
-
-                    case .failed:
-                        vista.mostrarError()
-
-                    default:
-                        break
+                    if reproduciendo {
+                        vista?.ocultarCarga()
                     }
                 }
             }
+
+            looperObservacion = nuevoLooper.observe(
+                \.status,
+                options: [.new]
+            ) { [weak vista] l, _ in
+                let fallo = l.status == .failed
+                DispatchQueue.main.async {
+                    if fallo {
+                        vista?.mostrarError()
+                    }
+                }
+            }
+
+            nuevoPlayer.play()
         }
 
         func detener() {
             tareaCarga?.cancel()
             tareaCarga = nil
 
-            itemObservacion?.invalidate()
-            itemObservacion = nil
+            playerObservacion?.invalidate()
+            playerObservacion = nil
+            looperObservacion?.invalidate()
+            looperObservacion = nil
 
             player?.pause()
             looper?.disableLooping()
@@ -247,7 +248,8 @@ struct VideoFondoCanvas: UIViewRepresentable {
 
         deinit {
             tareaCarga?.cancel()
-            itemObservacion?.invalidate()
+            playerObservacion?.invalidate()
+            looperObservacion?.invalidate()
             player?.pause()
         }
     }
