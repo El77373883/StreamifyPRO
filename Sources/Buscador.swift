@@ -22,6 +22,9 @@ class Buscador: ObservableObject {
     // MARK: - CATÁLOGO DE CANCIONES
 
     private var cancionesCatalogo: [Cancion] = []
+
+    /// Se llama cada vez que llega el catálogo nuevo (para actualizar descargas, etc.)
+    var alCargarCatalogo: (([Cancion]) -> Void)?
     private var catalogoCargado = false
     private var cargandoCatalogo = false
     private var esperasCatalogo: [([Cancion]) -> Void] = []
@@ -232,7 +235,10 @@ class Buscador: ObservableObject {
 
         guard !cargandoCatalogo else { return }
 
-        guard let url = URL(string: urlCatalogo) else {
+        // ?t= evita que GitHub entregue una copia vieja (caché de ~5 min)
+        let urlSinCache = urlCatalogo + "?t=\(Int(Date().timeIntervalSince1970))"
+
+        guard let url = URL(string: urlSinCache) else {
             finalizarCargaCatalogo([])
             return
         }
@@ -305,6 +311,7 @@ class Buscador: ObservableObject {
         )
 
         callbacks.forEach { $0(canciones) }
+        alCargarCatalogo?(canciones)
     }
 
     // MARK: - ACTUALIZAR CATÁLOGO
