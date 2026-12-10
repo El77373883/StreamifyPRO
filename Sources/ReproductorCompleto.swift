@@ -64,7 +64,7 @@ struct VideoFondoCanvas: UIViewRepresentable {
             mensaje.textColor = .white
             mensaje.font = .systemFont(ofSize: 13, weight: .medium)
             mensaje.textAlignment = .center
-            mensaje.numberOfLines = 2
+            mensaje.numberOfLines = 4
             mensaje.translatesAutoresizingMaskIntoConstraints = false
 
             addSubview(indicador)
@@ -96,9 +96,13 @@ struct VideoFondoCanvas: UIViewRepresentable {
             fatalError("init(coder:) no está implementado")
         }
 
-        func mostrarError() {
+        func mostrarError(_ motivo: String? = nil) {
             indicador.stopAnimating()
-            mensaje.text = "No se pudo cargar el video"
+            if let motivo, !motivo.isEmpty {
+                mensaje.text = "No se pudo cargar el video\n\(motivo)"
+            } else {
+                mensaje.text = "No se pudo cargar el video"
+            }
         }
 
         func ocultarCarga() {
@@ -110,11 +114,12 @@ struct VideoFondoCanvas: UIViewRepresentable {
     @MainActor
     final class Coordinator {
 
-        private var player: AVQueuePlayer?
-        private var looper: AVPlayerLooper?
+        private var player: AVPlayer?
+        private var itemObservacion: NSKeyValueObservation?
         private var playerObservacion: NSKeyValueObservation?
-        private var looperObservacion: NSKeyValueObservation?
-        private var tareaCarga: Task<Void, Never>?
+        private var finObservador: NSObjectProtocol?
+        private var timeout: DispatchWorkItem?
+        private var listo = false
 
         private weak var vista: VideoCanvasView?
 
@@ -125,132 +130,116 @@ struct VideoFondoCanvas: UIViewRepresentable {
             detener()
 
             self.vista = vista
+            listo = false
 
             guard url.scheme == "https" || url.scheme == "http" else {
-                vista.mostrarError()
+                vista.mostrarError("Link de video inválido")
                 return
             }
 
-            let asset = AVURLAsset(
-                url: url,
-                options: [
-                    AVURLAssetPreferPreciseDurationAndTimingKey: false
-                ]
-            )
+            // Reproductor normal (sin AVPlayerLooper): más confiable con videos de internet
+            let item = AVPlayerItem(url: url)
+            item.preferredForwardBufferDuration = 3.0
 
-            tareaCarga = Task { [weak self, weak vista] in
+            let nuevoPlayer = AVPlayer(playerItem: item)
+            nuevoPlayer.isMuted = true
+            nuevoPlayer.automaticallyWaitsToMinimizeStalling = true
+            nuevoPlayer.actionAtItemEnd = .none
 
-                do {
-                    let reproducible = try await asset.load(.isPlayable)
+            player = nuevoPlayer
+            vista.playerLayer.player = nuevoPlayer
 
-                    guard !Task.isCancelled,
-                          let self,
-                          let vista else {
-                        return
-                    }
+            // Repetir en bucle al terminar
+            finObservador = NotificationCenter.default.addObserver(
+                forName: .AVPlayerItemDidPlayToEndTime,
+                object: item,
+                queue: .main
+            ) { [weak nuevoPlayer] _ in
+                nuevoPlayer?.seek(to: .zero)
+                nuevoPlayer?.play()
+            }
 
-                    guard reproducible else {
-                        vista.mostrarError()
-                        return
-                    }
-
-                    await MainActor.run {
-                        self.prepararReproduccion(
-                            asset: asset,
-                            en: vista
-                        )
-                    }
-
-                } catch {
-                    guard !Task.isCancelled,
-                          let vista else {
-                        return
-                    }
-
-                    await MainActor.run {
-                        vista.mostrarError()
+            // Listo o error del video (ahora sí es el item que se reproduce)
+            itemObservacion = item.observe(
+                \.status,
+                options: [.initial, .new]
+            ) { [weak self] item, _ in
+                let estado = item.status
+                let error = item.error?.localizedDescription
+                DispatchQueue.main.async {
+                    guard let self else { return }
+                    switch estado {
+                    case .readyToPlay:
+                        self.marcarListo()
+                    case .failed:
+                        self.fallar(error ?? "Error desconocido")
+                    default:
+                        break
                     }
                 }
             }
-        }
 
-        private func prepararReproduccion(
-            asset: AVURLAsset,
-            en vista: VideoCanvasView
-        ) {
-            let item = AVPlayerItem(asset: asset)
-
-            item.preferredForwardBufferDuration = 3.0
-
-            let nuevoPlayer = AVQueuePlayer()
-
-            nuevoPlayer.automaticallyWaitsToMinimizeStalling = true
-            nuevoPlayer.isMuted = true
-
-            let nuevoLooper = AVPlayerLooper(
-                player: nuevoPlayer,
-                templateItem: item
-            )
-
-            player = nuevoPlayer
-            looper = nuevoLooper
-
-            vista.playerLayer.player = nuevoPlayer
-
-            // AVPlayerLooper reproduce COPIAS del item, así que el item original
-            // nunca pasa a .readyToPlay. Por eso se observa el player y no el item.
+            // Si ya está reproduciendo, quitar la ruedita
             playerObservacion = nuevoPlayer.observe(
                 \.timeControlStatus,
-                options: [.initial, .new]
-            ) { [weak vista] p, _ in
+                options: [.new]
+            ) { [weak self] p, _ in
                 let reproduciendo = p.timeControlStatus == .playing
                 DispatchQueue.main.async {
                     if reproduciendo {
-                        vista?.ocultarCarga()
+                        self?.marcarListo()
                     }
                 }
             }
 
-            looperObservacion = nuevoLooper.observe(
-                \.status,
-                options: [.new]
-            ) { [weak vista] l, _ in
-                let fallo = l.status == .failed
-                DispatchQueue.main.async {
-                    if fallo {
-                        vista?.mostrarError()
-                    }
-                }
+            // Nunca girar para siempre: a los 20 s mostrar el motivo
+            let espera = DispatchWorkItem { [weak self] in
+                guard let self, !self.listo else { return }
+                let motivo = self.player?.currentItem?.error?.localizedDescription
+                    ?? self.player?.reasonForWaitingToPlay?.rawValue
+                    ?? "Tardó demasiado en cargar"
+                self.fallar(motivo)
             }
+            timeout = espera
+            DispatchQueue.main.asyncAfter(deadline: .now() + 20, execute: espera)
 
             nuevoPlayer.play()
         }
 
-        func detener() {
-            tareaCarga?.cancel()
-            tareaCarga = nil
+        private func marcarListo() {
+            guard !listo else { return }
+            listo = true
+            timeout?.cancel()
+            vista?.ocultarCarga()
+            player?.play()
+        }
 
+        private func fallar(_ motivo: String) {
+            timeout?.cancel()
+            vista?.mostrarError(motivo)
+        }
+
+        func detener() {
+            timeout?.cancel()
+            timeout = nil
+
+            itemObservacion?.invalidate()
+            itemObservacion = nil
             playerObservacion?.invalidate()
             playerObservacion = nil
-            looperObservacion?.invalidate()
-            looperObservacion = nil
+
+            if let finObservador {
+                NotificationCenter.default.removeObserver(finObservador)
+            }
+            finObservador = nil
 
             player?.pause()
-            looper?.disableLooping()
-            player?.removeAllItems()
+            player?.replaceCurrentItem(with: nil)
 
             vista?.playerLayer.player = nil
 
-            looper = nil
             player = nil
             vista = nil
-        }
-
-        deinit {
-            tareaCarga?.cancel()
-            playerObservacion?.invalidate()
-            looperObservacion?.invalidate()
-            player?.pause()
         }
     }
 }
@@ -1118,8 +1107,13 @@ struct LetrasGlowView: View {
             }
     }
 
+    // Segundos de la canción ajustados con la sincronía:
+    // desfase del JSON (ej. intro del video) + ajuste manual del usuario
     private var segundosActuales: Double {
-        reproductor.progreso * reproductor.duracion
+        let actual = reproductor.progreso * reproductor.duracion
+        guard let cancion = reproductor.cancionActual else { return actual }
+        let desfase = (cancion.desfaseLetra ?? 0) + AjusteLetras.valor(cancion.clave)
+        return actual - desfase
     }
 
     // Calcula la línea activa sobre una lista YA procesada (no vuelve a leer la letra)
@@ -1127,13 +1121,14 @@ struct LetrasGlowView: View {
         en sincronizadas: [Linea],
         segundos: Double
     ) -> Int {
+        // -1 = todavía no empieza la primera línea (no se marca ninguna)
         guard !sincronizadas.isEmpty else {
-            return 0
+            return -1
         }
 
         return sincronizadas.lastIndex {
             ($0.tiempo ?? 0) <= segundos
-        } ?? 0
+        } ?? -1
     }
 
     var body: some View {
@@ -1426,6 +1421,10 @@ struct LetrasPantallaCompleta: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 10)
 
+                ControlSincroniaLetra(reproductor: reproductor)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 8)
+
                 VStack(spacing: 6) {
                     ProgressView(value: reproductor.progreso)
                         .tint(.white)
@@ -1487,6 +1486,91 @@ struct LetrasPantallaCompleta: View {
             Int(segundos) / 60,
             Int(segundos) % 60
         )
+    }
+}
+
+// MARK: - SINCRONÍA DE LETRA (AJUSTE POR CANCIÓN)
+
+enum AjusteLetras {
+
+    private static let llave = "StreamifyAjusteLetras"
+
+    static func valor(_ clave: String) -> Double {
+        let d = UserDefaults.standard.dictionary(forKey: llave) as? [String: Double]
+        return d?[clave] ?? 0
+    }
+
+    static func guardar(_ valor: Double, para clave: String) {
+        var d = (UserDefaults.standard.dictionary(forKey: llave) as? [String: Double]) ?? [:]
+        d[clave] = abs(valor) < 0.01 ? nil : valor
+        UserDefaults.standard.set(d, forKey: llave)
+    }
+}
+
+struct ControlSincroniaLetra: View {
+
+    @ObservedObject var reproductor: Reproductor
+    @State private var ajuste: Double = 0
+
+    private var clave: String {
+        reproductor.cancionActual?.clave ?? ""
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+
+            Button {
+                cambiar(-0.5)
+            } label: {
+                Label("Antes", systemImage: "backward.fill")
+                    .font(.caption.bold())
+                    .padding(.horizontal, 12)
+                    .frame(height: 34)
+                    .background(Color.white.opacity(0.14))
+                    .clipShape(Capsule())
+            }
+
+            Spacer()
+
+            Button {
+                ajuste = 0
+                AjusteLetras.guardar(0, para: clave)
+            } label: {
+                VStack(spacing: 1) {
+                    Text("Sincronía (toca para reiniciar)")
+                        .font(.caption2)
+                        .foregroundColor(.white.opacity(0.6))
+                    Text(String(format: "%+.1f s", ajuste))
+                        .font(.caption.bold().monospacedDigit())
+                }
+            }
+
+            Spacer()
+
+            Button {
+                cambiar(0.5)
+            } label: {
+                Label("Después", systemImage: "forward.fill")
+                    .font(.caption.bold())
+                    .padding(.horizontal, 12)
+                    .frame(height: 34)
+                    .background(Color.white.opacity(0.14))
+                    .clipShape(Capsule())
+            }
+        }
+        .foregroundColor(.white)
+        .onAppear {
+            ajuste = AjusteLetras.valor(clave)
+        }
+        .onChange(of: clave) { nueva in
+            ajuste = AjusteLetras.valor(nueva)
+        }
+    }
+
+    private func cambiar(_ delta: Double) {
+        guard !clave.isEmpty else { return }
+        ajuste = ((ajuste + delta) * 10).rounded() / 10
+        AjusteLetras.guardar(ajuste, para: clave)
     }
 }
 
