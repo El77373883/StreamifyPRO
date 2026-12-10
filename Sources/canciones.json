@@ -1,6 +1,366 @@
 {
   "canciones": [
     {
+      "id": "pesoplumaxnetonvega-lapatrulla",
+      "titulo": "LA PATRULLA",
+      "artista": "Peso Pluma X Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LA-PATRULLA-Video-Oficial---Peso-Pluma-Neton-Vega-mxh5kjh75bc201.mp3"
+    },
+    {
+      "id": "tornillo-fluya",
+      "titulo": "Fluya",
+      "artista": "Tornillo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fluya---Tornillo-Video-Oficial-Estilo-Fino-mxh5k5tfa99a69.mp3"
+    },
+    {
+      "id": "martinwhitexkatteyes-pollypocket",
+      "titulo": "POLLYPOCKET",
+      "artista": "Martinwhite X Katteyes",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-Katteyes---POLLYPOCKET-Video-Oficial-mxh5k5tf1f614b.mp3"
+    },
+    {
+      "id": "jasielnunezxpesopluma-enmimundo",
+      "titulo": "En Mi Mundo",
+      "artista": "Jasiel Nuñez X Peso Pluma",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/En-Mi-Mundo---Jasiel-Nunez-Peso-Pluma-Video-Oficial-mxh5khhkc7db27.mp3"
+    },
+    {
+      "id": "tornilloxdharius-infierno",
+      "titulo": "Infierno",
+      "artista": "Tornillo X Dharius",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tornillo-Dharius---Infierno-Video-Oficial-mxh5k5ff61a2d1.mp3"
+    },
+    {
+      "id": "netonvega-3",
+      "titulo": "3",
+      "artista": "Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---3-Lyric-Video-mxh5l4z343939a.mp3"
+    },
+    {
+      "id": "pesoplumaxtitodoublep-gavilanii",
+      "titulo": "GAVILÁN II",
+      "artista": "Peso Pluma X Tito Double P",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/GAVILAN-II-Visualizer---Peso-Pluma-Tito-Double-P-mxh5kwxc507bfc.mp3"
+    },
+    {
+      "id": "tornillo-nenaven",
+      "titulo": "Nena Ven",
+      "artista": "Tornillo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/TORNILLO---Nena-Ven-VIDEO-OFICIAL-mxh5k631f1fb2e.mp3"
+    },
+    {
+      "id": "martinwhitexsantiagoberrio-aybonita",
+      "titulo": "Ay Bonita",
+      "artista": "Martinwhite X Santiago Berrio",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-Santiago-Berrio---Ay-Bonita-Video-Oficial-mxh5kqy623e023.mp3"
+    },
+    {
+      "id": "jasielnunez-madrid",
+      "titulo": "Madrid",
+      "artista": "Jasiel Nuñez",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Madrid---Jasiel-Nunez-Video-Oficial-mxh5kkmn641b7b.mp3"
+    },
+    {
+      "id": "dharius-estilomalandro",
+      "titulo": "Estilo Malandro",
+      "artista": "Dharius",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---Estilo-Malandro-mxh5m4xi875655.mp3"
+    },
+    {
+      "id": "netonvegaxpesopluma-morena",
+      "titulo": "Morena",
+      "artista": "Neton Vega X Peso Pluma",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega-Peso-Pluma---Morena-Video-Oficial-mxh5mg6bceff87.mp3"
+    },
+    {
+      "id": "netonvega-riki",
+      "titulo": "RIKI",
+      "artista": "Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---RIKI-Video-Oficial-mxh5mfot5dda23.mp3"
+    },
+    {
+      "id": "dharius-ladurango",
+      "titulo": "La Durango",
+      "artista": "Dharius",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---La-Durango-mxh5mdw7401d9c.mp3"
+    },
+    {
+      "id": "netonvega-nalguitayteta",
+      "titulo": "Nalguita Y Teta",
+      "artista": "Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---Nalguita-Y-Teta-Video-Oficial-mxh5lxnbd8a23a.mp3"
+    },
+    {
+      "id": "jasielnunezxdannylux-corazonfrio",
+      "titulo": "Corazón Frío",
+      "artista": "Jasiel Nuñez X DannyLux",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Corazon-Frio-Video-Oficial---Jasiel-Nunez-DannyLux-mxh5lvp6a5d4ad.mp3"
+    },
+    {
+      "id": "netonvega-mm",
+      "titulo": "M&M",
+      "artista": "Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---M-M-Lyric-Video-mxh5lwlw6dd51f.mp3"
+    },
+    {
+      "id": "pesoplumaxtitodoublep-dano",
+      "titulo": "Daño",
+      "artista": "Peso Pluma X Tito Double P",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/dano---Peso-Pluma-Tito-Double-P-Lyric-Video-mxh5lx07fec6f4.mp3"
+    },
+    {
+      "id": "netonvega-pati",
+      "titulo": "Pa Ti",
+      "artista": "Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Naton-Vega---Pa-Ti-Liryc-Video-mxh5lk5p86c31f.mp3"
+    },
+    {
+      "id": "pesoplumaxestevanplazola-hollywood",
+      "titulo": "Hollywood",
+      "artista": "Peso Pluma X Estevan Plazola",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Hollywood---Peso-Pluma-Estevan-Plazola-Video-Oficial-mxh5k5yt2c43ba.mp3"
+    },
+    {
+      "id": "martinwhitexnemj-chingon",
+      "titulo": "CHINGÓN",
+      "artista": "Martinwhite X NEMJ",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-NEMJ---CHINGON-Video-Oficial-mxh5l88y9d8e22.mp3"
+    },
+    {
+      "id": "pesopluma-rubicon",
+      "titulo": "RUBICON",
+      "artista": "Peso Pluma",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/RUBICON-Lyric-Video---Peso-Pluma-mxh5k53l735f83.mp3"
+    },
+    {
+      "id": "netonvega-loco",
+      "titulo": "Loco",
+      "artista": "Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---Loco-Video-Oficial-mxh5lb3j3e6e82.mp3"
+    },
+    {
+      "id": "dharius-malafamabuenavidha",
+      "titulo": "Mala Fama Buena Vidha",
+      "artista": "Dharius",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---Mala-Fama-Buena-Vidha-Video-Oficial-mxh5mxpb5555a5.mp3"
+    },
+    {
+      "id": "pesoplumaxnatanaelcano-prc",
+      "titulo": "PRC",
+      "artista": "Peso Pluma X Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Peso-Pluma-Natanael-Cano---PRC-Video-Oficial-mxh5n6ks7a0a40.mp3"
+    },
+    {
+      "id": "pesoplumaxjasielnunez-lagunas",
+      "titulo": "LAGUNAS",
+      "artista": "Peso Pluma X Jasiel Nuñez",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Peso-Pluma-Jasiel-Nunez---LAGUNAS-Video-Oficial-mxh5mt0q6fa0a5.mp3"
+    },
+    {
+      "id": "dharius-laraja",
+      "titulo": "La Raja",
+      "artista": "Dharius",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---La-Raja-Explicito-mxh5mlg2f5e57a.mp3"
+    },
+    {
+      "id": "jasielnunez-nochesfrias",
+      "titulo": "Noches Frías",
+      "artista": "Jasiel Nuñez",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Noches-Frias--Jasiel-Nunez-Lyric-Video-mxh5mprs32e9df.mp3"
+    },
+    {
+      "id": "dhariusxleftysmxtirolokoxtoser-elbaison",
+      "titulo": "El Baison",
+      "artista": "Dharius X Lefty SM X Tiro Loko X Toser One",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius-x-Lefty-SM-x-Tiro-Loko-x-Toser-One---El-Baison---Vid-mxh5mtvddecda4.mp3"
+    },
+    {
+      "id": "netonvega-pvtaluna",
+      "titulo": "Pvta Luna",
+      "artista": "Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---Pvta-Luna-Video-Oficial-mxh5mdw49a43c8.mp3"
+    },
+    {
+      "id": "dharius-c-kan-tiro-loko-el-pasado-esta-olvidado",
+      "titulo": "El Pasado Está Olvidado",
+      "artista": "Dharius X C-Kan X Tiro Loko",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius-C-Kan-Tiro-Loko---El-Pasado-Esta-Olvidado-mxh5mz583eb28f.mp3"
+    },
+    {
+      "id": "peso-pluma-raul-vega-el-belicon",
+      "titulo": "El Belicón",
+      "artista": "Peso Pluma X Raul Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Belicon---Peso-Pluma-Raul-Vega-Video-Oficial-mxh5nl5d810f3d.mp3"
+    },
+    {
+      "id": "jasiel-nunez-formula-one",
+      "titulo": "Formula One",
+      "artista": "Jasiel Nuñez",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3040-mxh468ie28d0e0.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Formula-One---Jasiel-Nunez-Lyric-Video-mxh45q5x443524.mp3"
+    },
+    {
+      "id": "ovi-mojo-el-lambo",
+      "titulo": "Mojo el Lambo",
+      "artista": "Ovi",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3039-mxh4356e8e19cd.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Mojo-el-Lambo---OVI-Official-Video-mxh3kf8xc152f2.mp3"
+    },
+    {
+      "id": "clave-especial-fuerza-regida-no-pasa-nada",
+      "titulo": "No Pasa Nada",
+      "artista": "Clave Especial X Fuerza Regida",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3016-mxgv2mcb2bc8a4.png",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Clave-Especial-x-Fuerza-Regida---No-Pasa-Nada-Official-Video-mxh3kqqec6baf4.mp3"
+    },
+    {
+      "id": "ovi-no-creyeron",
+      "titulo": "No Creyeron",
+      "artista": "Ovi",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3032-mxh3r0yb78f9f7.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi---No-Creyeron-Official-Video-mxh3kf7x208a61.mp3"
+    },
+    {
+      "id": "ovi-x-natanael-cano-x-robgz-yo-vengo-de-barrio",
+      "titulo": "Yo Vengo De Barrio",
+      "artista": "Ovi X Natanael Cano X Robgz",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3034-mxh3vff6ef4c34.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi-x-Natanael-Cano-x-Robgz---Yo-Vengo-De-Barrio-Official-Vi-mxh3l48kf2d2ac.mp3"
+    },
+    {
+      "id": "neton-vega-x-fuerza-regida-olimpo",
+      "titulo": "Olimpo",
+      "artista": "Neton Vega X Fuerza Regida",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3033-mxh3s4sv876794.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega-Fuerza-Regida---Olimpo-Video-Oficial-mxh3kf2kb18139.mp3"
+    },
+    {
+      "id": "hades66-x-ovi-x-lmr-si-mijo-si",
+      "titulo": "Si Mijo Si",
+      "artista": "Hades66 X Ovi X LMR",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3037-mxh41d8x307b2d.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Hades66-Ovi-LMR---Si-Mijo-Si-EL-SEI66EIS-mxh3kefue8a2e3.mp3"
+    },
+    {
+      "id": "fuerza-regida-ansiedad",
+      "titulo": "ANSIEDAD",
+      "artista": "Fuerza Regida",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3035-mxh3xhx0df5bbd.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fuerza-Regida---ANSIEDAD-VIDEO-OFICIAL-mxh3l3gofd986c.mp3"
+    },
+    {
+      "id": "victor-mendivil-mira-como-vengo",
+      "titulo": "Mira Como Vengo",
+      "artista": "Victor Mendivil",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3036-mxh40ej25e22e1.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil---Mira-Como-Vengo-Visualizer-mxh3kosw412395.mp3"
+    },
+    {
+      "id": "ovi-x-hades66-hallandale",
+      "titulo": "HALLANDALE",
+      "artista": "Ovi X Hades66",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3038-mxh42a3q56eaf9.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/OVI-HADES-66-HALLANDALE-Official-Video-mxh3kf8w27dcba.mp3"
+    },
+    {
+      "id": "junior-h-x-gael-valenzuela-poledance",
+      "titulo": "POLEDANCE",
+      "artista": "Junior H X Gael Valenzuela",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3031-mxh32hvv380c55.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela---POLEDANCE-Official-Visualizer-mxh3kxvnc0adb9.mp3"
+    },
+    {
+      "id": "junior-h-gael-valenzuela-demencia",
+      "titulo": "DEMENCIA",
+      "artista": "Junior H X Gael Valenzuela",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3031-mxh32hvv380c55.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-Gael-Valenzuela---DEMENCIA-Lyric-Video-CantoYo-mxh3517h6dc57b.mp3"
+    },
+    {
+      "id": "junior-h-gael-valenzuela-errore",
+      "titulo": "ERRORE",
+      "artista": "Junior H X Gael Valenzuela",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3031-mxh32hvv380c55.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela---ERRORE-Official-Video-mxh2srrwe976c1.mp3"
+    },
+    {
       "id": "natanael-cano-tito-double-p-victor-mendivil-ovi-olivia-la-flaka",
       "titulo": "Olivia La Flaka",
       "artista": "Natanael Cano X Tito Double P X Victor Mendivil X Ovi",
