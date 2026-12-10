@@ -41,6 +41,7 @@ class Buscador: ObservableObject {
         let urlPortada: String
         let urlAudio: String
         let urlVideo: String?
+        let desfaseLetra: Double?
 
         var cancion: Cancion {
             Cancion(
@@ -50,7 +51,8 @@ class Buscador: ObservableObject {
                 album: album,
                 urlPortada: urlPortada,
                 urlAudio: urlAudio,
-                urlVideo: urlVideo
+                urlVideo: urlVideo,
+                desfaseLetra: desfaseLetra
             )
         }
     }
