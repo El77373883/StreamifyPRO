@@ -1118,25 +1118,34 @@ struct LetrasGlowView: View {
             }
     }
 
-    private var sincronizadas: [Linea] {
-        lineas.filter { $0.tiempo != nil }
-    }
-
     private var segundosActuales: Double {
         reproductor.progreso * reproductor.duracion
     }
 
-    private var indiceActivo: Int {
+    // Calcula la línea activa sobre una lista YA procesada (no vuelve a leer la letra)
+    private static func calcularIndiceActivo(
+        en sincronizadas: [Linea],
+        segundos: Double
+    ) -> Int {
         guard !sincronizadas.isEmpty else {
             return 0
         }
 
         return sincronizadas.lastIndex {
-            ($0.tiempo ?? 0) <= segundosActuales
+            ($0.tiempo ?? 0) <= segundos
         } ?? 0
     }
 
     var body: some View {
+
+        // La letra se procesa UNA sola vez por actualización
+        // (antes se procesaba completa por cada línea, 4 veces por segundo)
+        let todas = lineas
+        let sincronizadas = todas.filter { $0.tiempo != nil }
+        let indiceActivo = Self.calcularIndiceActivo(
+            en: sincronizadas,
+            segundos: segundosActuales
+        )
 
         VStack(alignment: .leading, spacing: 18) {
 
@@ -1185,7 +1194,7 @@ struct LetrasGlowView: View {
                     .frame(maxWidth: .infinity)
                     .padding()
 
-            } else if lineas.isEmpty {
+            } else if todas.isEmpty {
 
                 Text("No encontramos la letra de esta canción.")
                     .foregroundColor(.gray)
@@ -1196,7 +1205,7 @@ struct LetrasGlowView: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
-                        ForEach(lineas) { linea in
+                        ForEach(todas) { linea in
                             Text(linea.texto)
                                 .font(
                                     .system(
