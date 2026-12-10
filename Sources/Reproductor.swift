@@ -139,6 +139,7 @@ class Reproductor: ObservableObject {
 
     @Published var favoritos: [Cancion] = []
     @Published var descargas: [Cancion] = []
+    @Published var recientes: [Cancion] = []
 
     @Published var descargandoKeys: Set<String> = []
     @Published var progresoDescarga: [String: Double] = [:]
@@ -173,6 +174,8 @@ class Reproductor: ObservableObject {
 
     private let favoritosKey = "StreamifyFavoritos"
     private let descargasKey = "StreamifyDescargas"
+    private let recientesKey = "StreamifyRecientes"
+    private let limiteRecientes = 30
     private let nextUsadosKey = "StreamifyNextUsadosHoy"
     private let fechaNextKey = "StreamifyFechaNext"
 
@@ -296,6 +299,13 @@ class Reproductor: ObservableObject {
     // MARK: - DATOS
 
     private func cargarDatos() {
+        if let data = UserDefaults.standard.data(forKey: recientesKey) {
+            recientes = (try? JSONDecoder().decode(
+                [Cancion].self,
+                from: data
+            )) ?? []
+        }
+
         if let data = UserDefaults.standard.data(forKey: favoritosKey) {
             favoritos = (try? JSONDecoder().decode(
                 [Cancion].self,
@@ -324,6 +334,67 @@ class Reproductor: ObservableObject {
         if let data = try? JSONEncoder().encode(favoritos) {
             UserDefaults.standard.set(data, forKey: favoritosKey)
         }
+    }
+
+    private func guardarRecientes() {
+        if let data = try? JSONEncoder().encode(recientes) {
+            UserDefaults.standard.set(data, forKey: recientesKey)
+        }
+    }
+
+    // MARK: - RECIENTES
+
+    private func registrarReciente(_ cancion: Cancion) {
+        recientes.removeAll { $0.clave == cancion.clave }
+        recientes.insert(cancion, at: 0)
+        if recientes.count > limiteRecientes {
+            recientes = Array(recientes.prefix(limiteRecientes))
+        }
+        guardarRecientes()
+    }
+
+    func borrarRecientes() {
+        recientes.removeAll()
+        guardarRecientes()
+    }
+
+    // MARK: - ACTUALIZAR DATOS DESDE EL CATÁLOGO
+
+    /// Cuando cambias portada, video o sincronía en canciones.json,
+    /// actualiza también las canciones descargadas, favoritas y recientes
+    /// (antes se quedaban con los datos viejos del momento en que se guardaron).
+    func actualizarMetadatos(con catalogo: [Cancion]) {
+        guard !catalogo.isEmpty else { return }
+
+        var porClave: [String: Cancion] = [:]
+        for c in catalogo { porClave[c.clave] = c }
+
+        func refrescar(_ vieja: Cancion, conservarAudio: Bool) -> Cancion {
+            guard let nueva = porClave[vieja.clave] else { return vieja }
+            var c = vieja
+            c.album = nueva.album
+            c.urlPortada = nueva.urlPortada
+            c.urlVideo = nueva.urlVideo
+            c.desfaseLetra = nueva.desfaseLetra
+            if !conservarAudio {
+                c.urlAudio = nueva.urlAudio
+            }
+            return c
+        }
+
+        // Las descargadas conservan su archivo local de audio
+        descargas = descargas.map { refrescar($0, conservarAudio: true) }
+        favoritos = favoritos.map { refrescar($0, conservarAudio: false) }
+        recientes = recientes.map { refrescar($0, conservarAudio: false) }
+
+        if let actual = cancionActual {
+            let esLocal = !actual.urlAudio.hasPrefix("http")
+            cancionActual = refrescar(actual, conservarAudio: esLocal)
+        }
+
+        guardarDescargas()
+        guardarFavoritos()
+        guardarRecientes()
     }
 
     private func guardarDescargas() {
@@ -456,6 +527,7 @@ class Reproductor: ObservableObject {
         }
 
         cancionActual = cancion
+        registrarReciente(cancion)
         cargarLetra(cancion)
 
         let local = descargas.first {
