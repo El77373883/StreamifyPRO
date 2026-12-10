@@ -7,6 +7,7 @@ class Buscador: ObservableObject {
     @Published var resultados: [Cancion] = []
     @Published var artistas: [Artista] = []
     @Published var recomendaciones: [Cancion] = []
+    @Published var relacionadas: [Cancion] = []
 
     @Published var cancionesArtista: [Cancion] = []
     @Published var albumesArtista: [AlbumArtista] = []
@@ -422,6 +423,7 @@ class Buscador: ObservableObject {
 
             resultados = []
             artistas = []
+            relacionadas = []
             errorBusqueda = ""
             buscando = false
 
@@ -463,7 +465,16 @@ class Buscador: ObservableObject {
 
                         self.resultados = filtradas
                         self.artistas = artistasEncontrados
+                        self.relacionadas = self.relacionadasCon(
+                            filtradas,
+                            artistas: artistasEncontrados,
+                            catalogo: canciones
+                        )
                         self.buscando = false
+
+                        if !filtradas.isEmpty || !artistasEncontrados.isEmpty {
+                            self.registrarBusqueda(texto)
+                        }
 
                         if filtradas.isEmpty &&
                             artistasEncontrados.isEmpty {
@@ -482,6 +493,100 @@ class Buscador: ObservableObject {
             deadline: .now() + 0.4,
             execute: tarea
         )
+    }
+
+    // MARK: - RELACIONADAS (al buscar)
+
+    /// Otras canciones de los mismos artistas que salieron en la búsqueda
+    private func relacionadasCon(
+        _ encontradas: [Cancion],
+        artistas: [Artista],
+        catalogo: [Cancion]
+    ) -> [Cancion] {
+
+        var nombres = Set<String>()
+        for c in encontradas {
+            for n in nombresArtistas(c.artista) { nombres.insert(n.lowercased()) }
+        }
+        for a in artistas { nombres.insert(a.name.lowercased()) }
+        guard !nombres.isEmpty else { return [] }
+
+        let yaMostradas = Set(encontradas.map { $0.clave })
+
+        return catalogo.filter { c in
+            !yaMostradas.contains(c.clave) &&
+            nombresArtistas(c.artista).contains { nombres.contains($0.lowercased()) }
+        }
+        .prefix(15)
+        .map { $0 }
+    }
+
+    // MARK: - HISTORIAL DE BÚSQUEDAS
+
+    private let busquedasKey = "StreamifyBusquedas"
+
+    var busquedasRecientes: [String] {
+        UserDefaults.standard.stringArray(forKey: busquedasKey) ?? []
+    }
+
+    private func registrarBusqueda(_ texto: String) {
+        let t = texto.lowercased()
+        guard t.count >= 2 else { return }
+        var lista = busquedasRecientes
+        // "la patru" -> "la patrulla": se reemplaza la búsqueda a medias
+        if let ultima = lista.first, t.hasPrefix(ultima) || ultima.hasPrefix(t) {
+            lista.removeFirst()
+        }
+        lista.removeAll { $0 == t }
+        lista.insert(t, at: 0)
+        UserDefaults.standard.set(Array(lista.prefix(20)), forKey: busquedasKey)
+    }
+
+    // MARK: - SUGERENCIAS PARA TI
+
+    /// Canciones del catálogo según lo que escuchas, te gusta y buscas.
+    /// No repite las que ya escuchaste hace poco ni tus me gusta.
+    func sugerencias(
+        recientes: [Cancion],
+        favoritos: [Cancion],
+        limite: Int = 20
+    ) -> [Cancion] {
+
+        let catalogo = cancionesCatalogo.isEmpty ? recomendaciones : cancionesCatalogo
+        guard !catalogo.isEmpty else { return [] }
+
+        var peso: [String: Int] = [:]
+        for c in favoritos {
+            for n in nombresArtistas(c.artista) { peso[n.lowercased(), default: 0] += 3 }
+        }
+        for c in recientes.prefix(15) {
+            for n in nombresArtistas(c.artista) { peso[n.lowercased(), default: 0] += 2 }
+        }
+        let busquedas = busquedasRecientes.prefix(10)
+
+        let excluir = Set(recientes.prefix(8).map { $0.clave } + favoritos.map { $0.clave })
+
+        // Cambia el orden cada día para que no sea siempre lo mismo
+        let dia = Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0
+
+        let puntuadas: [(Cancion, Int, Int)] = catalogo
+            .filter { !excluir.contains($0.clave) }
+            .map { c in
+                var p = 0
+                for n in nombresArtistas(c.artista) { p += peso[n.lowercased()] ?? 0 }
+                for b in busquedas where
+                    c.titulo.localizedCaseInsensitiveContains(b) ||
+                    c.artista.localizedCaseInsensitiveContains(b) {
+                    p += 2
+                }
+                let azar = idEstable(c.clave + "\(dia)")
+                return (c, p, azar)
+            }
+
+        return puntuadas
+            .sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.2 < $1.2 }
+            .prefix(limite)
+            .map { $0.0 }
     }
 
     // MARK: - ABRIR PERFIL
