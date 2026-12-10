@@ -175,13 +175,140 @@ struct InicioView: View {
         GridItem(.flexible())
     ]
 
+    private let columnasAccesos = [
+        GridItem(.flexible(), spacing: 8),
+        GridItem(.flexible(), spacing: 8)
+    ]
+
+    private var saludo: String {
+        let hora = Calendar.current.component(.hour, from: Date())
+        if hora < 12 { return "Buenos días" }
+        if hora < 19 { return "Buenas tardes" }
+        return "Buenas noches"
+    }
+
+    // Accesos rápidos: tus recientes (o recomendaciones si aún no escuchas nada)
+    private var accesosRapidos: [Cancion] {
+        var lista = Array(reproductor.recientes.prefix(7))
+        if lista.count < 7 {
+            let claves = Set(lista.map { $0.clave })
+            lista += buscador.recomendaciones
+                .filter { !claves.contains($0.clave) }
+                .prefix(7 - lista.count)
+        }
+        return lista
+    }
+
     var body: some View {
+        let sugeridas = buscador.sugerencias(
+            recientes: reproductor.recientes,
+            favoritos: reproductor.favoritos
+        )
+
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    Text("Buenas tardes")
+                    Text(saludo)
                         .font(.largeTitle.bold())
                         .padding(.horizontal)
+
+                    // ACCESOS RÁPIDOS (como Spotify)
+
+                    LazyVGrid(columns: columnasAccesos, spacing: 8) {
+                        NavigationLink {
+                            FavoritosView(reproductor: reproductor)
+                        } label: {
+                            AccesoRapido(titulo: "Tus me gusta") {
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 0.27, green: 0.13, blue: 0.95),
+                                        Color(red: 0.55, green: 0.75, blue: 0.85)
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                                .overlay(
+                                    Image(systemName: "heart.fill")
+                                        .font(.system(size: 20))
+                                        .foregroundColor(.white)
+                                )
+                            }
+                        }
+                        .buttonStyle(.plain)
+
+                        ForEach(accesosRapidos) { cancion in
+                            Button {
+                                reproductor.reproducir(
+                                    cancion,
+                                    de: accesosRapidos
+                                )
+                            } label: {
+                                AccesoRapido(
+                                    titulo: cancion.titulo,
+                                    sonando: reproductor.cancionActual?.clave == cancion.clave
+                                ) {
+                                    PortadaCancion(url: cancion.urlPortada)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal)
+
+                    // SUGERENCIAS PARA TI
+
+                    if !sugeridas.isEmpty {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Sugerencias para ti")
+                                .font(.title2.bold())
+                                .padding(.horizontal)
+
+                            Text(
+                                reproductor.recientes.isEmpty && reproductor.favoritos.isEmpty
+                                    ? "Escucha y dale me gusta a canciones para mejorar tus sugerencias"
+                                    : "Basado en lo que escuchas, te gusta y buscas"
+                            )
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                            .padding(.horizontal)
+
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(alignment: .top, spacing: 14) {
+                                    ForEach(sugeridas) { cancion in
+                                        Button {
+                                            reproductor.reproducir(
+                                                cancion,
+                                                de: sugeridas
+                                            )
+                                        } label: {
+                                            VStack(alignment: .leading, spacing: 6) {
+                                                PortadaCancion(url: cancion.urlPortada)
+                                                    .frame(width: 145, height: 145)
+                                                    .clipShape(
+                                                        RoundedRectangle(cornerRadius: 8)
+                                                    )
+
+                                                Text(cancion.titulo)
+                                                    .font(.subheadline.bold())
+                                                    .foregroundColor(.white)
+                                                    .lineLimit(1)
+
+                                                TextoVerificado(cancion.artista)
+                                                    .font(.caption)
+                                                    .foregroundColor(.gray)
+                                                    .lineLimit(1)
+                                            }
+                                            .frame(width: 145, alignment: .leading)
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                                .padding(.horizontal)
+                            }
+                        }
+                    }
+
+                    // RECOMENDACIONES (todo el catálogo)
 
                     Text("Tus recomendaciones")
                         .font(.title2.bold())
@@ -228,13 +355,86 @@ struct InicioView: View {
                 .padding(.vertical)
             }
             .background(Color.black)
-            .navigationTitle("Inicio")
+            .navigationBarHidden(true)
             .onAppear {
                 if buscador.recomendaciones.isEmpty {
                     buscador.cargarInicio()
                 }
             }
         }
+    }
+}
+
+// MARK: - ACCESO RÁPIDO (tarjeta chica estilo Spotify)
+
+struct AccesoRapido<Imagen: View>: View {
+    let titulo: String
+    var sonando: Bool = false
+    @ViewBuilder let imagen: () -> Imagen
+
+    var body: some View {
+        HStack(spacing: 10) {
+            imagen()
+                .frame(width: 56, height: 56)
+                .clipped()
+
+            Text(titulo)
+                .font(.subheadline.bold())
+                .foregroundColor(sonando ? .green : .white)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+
+            Spacer(minLength: 4)
+        }
+        .frame(height: 56)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(white: 0.16))
+        .clipShape(RoundedRectangle(cornerRadius: 6))
+        .contentShape(Rectangle())
+    }
+}
+
+// MARK: - TUS ME GUSTA
+
+struct FavoritosView: View {
+    @ObservedObject var reproductor: Reproductor
+
+    var body: some View {
+        List {
+            if reproductor.favoritos.isEmpty {
+                Text("Todavía no tienes canciones que te gusten. Toca ＋ en una canción para agregarla.")
+                    .foregroundColor(.gray)
+            } else {
+                Section {
+                    Button {
+                        if let primera = reproductor.favoritos.first {
+                            reproductor.reproducir(primera, de: reproductor.favoritos)
+                        }
+                    } label: {
+                        Label("Reproducir todo", systemImage: "play.fill")
+                            .font(.headline)
+                            .foregroundColor(.green)
+                    }
+                }
+
+                Section("\(reproductor.favoritos.count) canciones") {
+                    ForEach(reproductor.favoritos) { cancion in
+                        Button {
+                            reproductor.reproducir(cancion, de: reproductor.favoritos)
+                        } label: {
+                            FilaCancion(cancion: cancion)
+                        }
+                    }
+                    .onDelete { indices in
+                        let quitar = indices.map { reproductor.favoritos[$0] }
+                        quitar.forEach { reproductor.alternarFavorito($0) }
+                    }
+                }
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background(Color.black)
+        .navigationTitle("Tus me gusta")
     }
 }
 
@@ -365,6 +565,54 @@ struct BuscarView: View {
                                     reproductor.reproducir(
                                         cancion,
                                         de: cancionesMostrar
+                                    )
+                                } label: {
+                                    HStack(spacing: 12) {
+                                        PortadaCancion(url: cancion.urlPortada)
+                                            .frame(width: 65, height: 65)
+                                            .clipShape(
+                                                RoundedRectangle(cornerRadius: 9)
+                                            )
+
+                                        VStack(alignment: .leading, spacing: 5) {
+                                            Text(cancion.titulo)
+                                                .font(.headline)
+                                                .foregroundColor(.white)
+                                                .lineLimit(1)
+
+                                            TextoVerificado(cancion.artista)
+                                                .font(.subheadline)
+                                                .foregroundColor(.gray)
+                                                .lineLimit(1)
+                                        }
+
+                                        Spacer()
+
+                                        Image(systemName: "play.circle.fill")
+                                            .font(.title)
+                                            .foregroundColor(.green)
+                                    }
+                                    .padding(.horizontal)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+
+                    // RELACIONADAS (otras canciones de los mismos artistas)
+
+                    if !termino.isEmpty && !buscador.relacionadas.isEmpty {
+                        VStack(alignment: .leading, spacing: 15) {
+                            Text("Relacionadas")
+                                .font(.title2.bold())
+                                .foregroundColor(.green)
+                                .padding(.horizontal)
+
+                            ForEach(buscador.relacionadas) { cancion in
+                                Button {
+                                    reproductor.reproducir(
+                                        cancion,
+                                        de: buscador.relacionadas
                                     )
                                 } label: {
                                     HStack(spacing: 12) {
