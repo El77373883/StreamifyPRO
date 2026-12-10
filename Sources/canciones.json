@@ -1,6 +1,14 @@
 {
   "canciones": [
     {
+      "id": "martinwhite-cachirula-santa-fe-klan-nemj-chingon-2",
+      "titulo": "CHINGÓN 2",
+      "artista": "Martinwhite X Cachirula X Santa Fe Klan X NEMJ",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3045-mxi1mhmfa6ef22.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-Cachirula-Santa-Fe-Klan-NEMJ---CHINGON-2-Video-O-mxi1od71df9365.mp3"
+    },
+    {
       "id": "pesoplumaxnetonvega-lapatrulla",
       "titulo": "LA PATRULLA",
       "artista": "Peso Pluma X Neton Vega",
