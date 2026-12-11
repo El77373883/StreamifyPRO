@@ -11,6 +11,7 @@ struct TextoMarquesina: View {
     var fuente: Font = .headline
     var color: Color = .white
     var verificado: Bool = false
+    var efecto: EfectoTitulo = .ninguno
 
     @State private var anchoContenido: CGFloat = 0
     @State private var mover = false
@@ -22,7 +23,7 @@ struct TextoMarquesina: View {
         HStack(spacing: 4) {
             Text(texto)
                 .font(fuente)
-                .foregroundColor(color)
+                .modifier(EstiloTituloModifier(efecto: efecto, color: color))
             if verificado && !texto.trimmingCharacters(in: .whitespaces).isEmpty {
                 InsigniaVerificado()
                     .font(fuente)
@@ -37,6 +38,8 @@ struct TextoMarquesina: View {
             .font(fuente)
             .lineLimit(1)
             .hidden()
+            // espacio extra para que no se corte el brillo de los efectos
+            .padding(.vertical, efecto == .ninguno ? 0 : 8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .overlay(
                 GeometryReader { geo in
@@ -65,7 +68,7 @@ struct TextoMarquesina: View {
                                 .repeatForever(autoreverses: false),
                         value: mover
                     )
-                    .frame(width: geo.size.width, alignment: .leading)
+                    .frame(width: geo.size.width, height: geo.size.height, alignment: .leading)
                     .clipped()
                     .mask(
                         HStack(spacing: 0) {
@@ -159,6 +162,9 @@ struct PortadaCancion: View {
 struct MainView: View {
     @StateObject private var reproductor = Reproductor()
     @StateObject private var buscador = Buscador()
+
+    @AppStorage("streamify_plan") private var planActual = "Gratis"
+    @AppStorage("streamify_color_tema") private var colorTema = "verde"
     @State private var mostrarCompleto = false
 
     @ViewBuilder
@@ -224,7 +230,7 @@ struct MainView: View {
         }
         .environmentObject(reproductor)
         .environmentObject(buscador)
-        .tint(.green)
+        .tint(PlanStreamify(planActual).esDePago ? TemaApp.color(colorTema) : .green)
         .onAppear {
             let r = reproductor
             buscador.alCargarCatalogo = { [weak r] catalogo in
@@ -539,7 +545,11 @@ struct InicioView: View {
             }
         }
         .sheet(item: $destinoMenu) { destino in
-            DestinoMenuView(destino: destino, reproductor: reproductor)
+            if destino == .personalizacion {
+                PersonalizacionPremiumView(reproductor: reproductor)
+            } else {
+                DestinoMenuView(destino: destino, reproductor: reproductor)
+            }
         }
         .alert("Nueva playlist", isPresented: $pidiendoNombrePlaylist) {
             TextField("Nombre", text: $nombrePlaylist)
