@@ -35,6 +35,14 @@ struct Cancion: Identifiable, Codable, Equatable {
     }
 }
 
+// MARK: - PLAYLISTS
+
+struct Playlist: Identifiable, Codable, Equatable {
+    var id: UUID = UUID()
+    var nombre: String
+    var canciones: [Cancion] = []
+}
+
 // MARK: - ARTISTAS
 
 struct Artista: Identifiable, Codable, Equatable {
