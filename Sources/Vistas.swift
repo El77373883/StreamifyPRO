@@ -928,6 +928,8 @@ struct BibliotecaView: View {
     @ObservedObject var reproductor: Reproductor
 
     @State private var textoBusqueda = ""
+    @State private var pidiendoNombre = false
+    @State private var nombreNueva = ""
 
     // Busca sin importar acentos ni mayúsculas (funciona sin internet)
     private func coincide(_ cancion: Cancion) -> Bool {
@@ -961,6 +963,44 @@ struct BibliotecaView: View {
                         } label: {
                             FilaCancion(cancion: cancion)
                         }
+                    }
+                }
+
+                if !buscando {
+                    Section {
+                        Button {
+                            nombreNueva = ""
+                            pidiendoNombre = true
+                        } label: {
+                            Label("Nueva playlist", systemImage: "plus")
+                                .foregroundColor(.green)
+                        }
+
+                        ForEach(reproductor.playlists) { lista in
+                            NavigationLink {
+                                PlaylistDetalleView(
+                                    reproductor: reproductor,
+                                    playlistID: lista.id
+                                )
+                            } label: {
+                                HStack(spacing: 12) {
+                                    PortadaPlaylist(playlist: lista)
+                                        .frame(width: 52, height: 52)
+
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(lista.nombre)
+                                            .font(.headline)
+                                            .foregroundColor(.white)
+                                            .lineLimit(1)
+                                        Text("Playlist • \(lista.canciones.count) canciones")
+                                            .font(.caption)
+                                            .foregroundColor(.gray)
+                                    }
+                                }
+                            }
+                        }
+                    } header: {
+                        Text("Tus playlists")
                     }
                 }
 
@@ -1026,7 +1066,295 @@ struct BibliotecaView: View {
                 placement: .navigationBarDrawer(displayMode: .always),
                 prompt: "Buscar en tu biblioteca"
             )
+            .alert("Nueva playlist", isPresented: $pidiendoNombre) {
+                TextField("Nombre", text: $nombreNueva)
+                Button("Cancelar", role: .cancel) { }
+                Button("Crear") {
+                    reproductor.crearPlaylist(nombreNueva)
+                }
+            } message: {
+                Text("Ponle nombre a tu playlist")
+            }
         }
+    }
+}
+
+// MARK: - AGREGAR A PLAYLIST
+
+struct SelectorPlaylistView: View {
+    @ObservedObject var reproductor: Reproductor
+    let cancion: Cancion
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var pidiendoNombre = false
+    @State private var nombreNueva = ""
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Button {
+                    nombreNueva = ""
+                    pidiendoNombre = true
+                } label: {
+                    Label("Nueva playlist", systemImage: "plus")
+                        .font(.headline)
+                        .foregroundColor(.green)
+                }
+
+                if !reproductor.playlists.isEmpty {
+                    Section("Tus playlists") {
+                        ForEach(reproductor.playlists) { lista in
+                            Button {
+                                reproductor.alternarEnPlaylist(cancion, lista.id)
+                            } label: {
+                                HStack(spacing: 12) {
+                                    PortadaPlaylist(playlist: lista)
+                                        .frame(width: 48, height: 48)
+
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(lista.nombre)
+                                            .foregroundColor(.white)
+                                            .lineLimit(1)
+                                        Text("\(lista.canciones.count) canciones")
+                                            .font(.caption)
+                                            .foregroundColor(.gray)
+                                    }
+
+                                    Spacer()
+
+                                    Image(
+                                        systemName: reproductor.estaEnPlaylist(cancion, lista.id)
+                                            ? "checkmark.circle.fill" : "circle"
+                                    )
+                                    .font(.title2)
+                                    .foregroundColor(
+                                        reproductor.estaEnPlaylist(cancion, lista.id) ? .green : .gray
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Color.black)
+            .navigationTitle("Agregar a playlist")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Listo") { dismiss() }
+                        .foregroundColor(.green)
+                }
+            }
+            .alert("Nueva playlist", isPresented: $pidiendoNombre) {
+                TextField("Nombre", text: $nombreNueva)
+                Button("Cancelar", role: .cancel) { }
+                Button("Crear") {
+                    let nueva = reproductor.crearPlaylist(nombreNueva)
+                    reproductor.alternarEnPlaylist(cancion, nueva.id)
+                }
+            } message: {
+                Text("Ponle nombre a tu playlist")
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+}
+
+// MARK: - PORTADA DE PLAYLIST (mosaico con las primeras 4 portadas)
+
+struct PortadaPlaylist: View {
+    let playlist: Playlist
+
+    var body: some View {
+        let portadas = Array(playlist.canciones.prefix(4).map { $0.urlPortada })
+        Group {
+            if portadas.count >= 4 {
+                VStack(spacing: 0) {
+                    HStack(spacing: 0) {
+                        PortadaCancion(url: portadas[0])
+                        PortadaCancion(url: portadas[1])
+                    }
+                    HStack(spacing: 0) {
+                        PortadaCancion(url: portadas[2])
+                        PortadaCancion(url: portadas[3])
+                    }
+                }
+            } else if let primera = portadas.first {
+                PortadaCancion(url: primera)
+            } else {
+                ZStack {
+                    Color(white: 0.2)
+                    Image(systemName: "music.note.list")
+                        .foregroundColor(.gray)
+                }
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 6))
+    }
+}
+
+// MARK: - DETALLE DE PLAYLIST
+
+struct PlaylistDetalleView: View {
+    @ObservedObject var reproductor: Reproductor
+    let playlistID: UUID
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var renombrando = false
+    @State private var nuevoNombre = ""
+    @State private var confirmandoBorrar = false
+
+    private var playlist: Playlist? {
+        reproductor.playlists.first { $0.id == playlistID }
+    }
+
+    var body: some View {
+        List {
+            if let playlist {
+                Section {
+                    VStack(spacing: 12) {
+                        PortadaPlaylist(playlist: playlist)
+                            .frame(width: 190, height: 190)
+                            .shadow(color: .black.opacity(0.5), radius: 14, y: 8)
+
+                        Text(playlist.nombre)
+                            .font(.title2.bold())
+                            .foregroundColor(.white)
+
+                        Text("\(playlist.canciones.count) canciones")
+                            .font(.caption)
+                            .foregroundColor(.gray)
+
+                        if let primera = playlist.canciones.first {
+                            Button {
+                                reproductor.reproducir(primera, de: playlist.canciones)
+                            } label: {
+                                Label("Reproducir", systemImage: "play.fill")
+                                    .font(.headline)
+                                    .foregroundColor(.black)
+                                    .padding(.horizontal, 28)
+                                    .frame(height: 44)
+                                    .background(Color.green)
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                    .listRowBackground(Color.clear)
+                }
+
+                Section {
+                    if playlist.canciones.isEmpty {
+                        Text("Agrega canciones desde los 3 puntos ⋯ del reproductor.")
+                            .foregroundColor(.gray)
+                    } else {
+                        ForEach(playlist.canciones) { cancion in
+                            Button {
+                                reproductor.reproducir(cancion, de: playlist.canciones)
+                            } label: {
+                                FilaCancion(cancion: cancion)
+                            }
+                        }
+                        .onDelete { indices in
+                            reproductor.quitarDePlaylist(playlistID, en: indices)
+                        }
+                    }
+                }
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background(Color.black)
+        .navigationTitle(playlist?.nombre ?? "Playlist")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Button {
+                        nuevoNombre = playlist?.nombre ?? ""
+                        renombrando = true
+                    } label: {
+                        Label("Cambiar nombre", systemImage: "pencil")
+                    }
+                    Button(role: .destructive) {
+                        confirmandoBorrar = true
+                    } label: {
+                        Label("Eliminar playlist", systemImage: "trash")
+                    }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .foregroundColor(.white)
+                }
+            }
+        }
+        .alert("Cambiar nombre", isPresented: $renombrando) {
+            TextField("Nombre", text: $nuevoNombre)
+            Button("Cancelar", role: .cancel) { }
+            Button("Guardar") {
+                reproductor.renombrarPlaylist(playlistID, a: nuevoNombre)
+            }
+        }
+        .confirmationDialog(
+            "¿Eliminar esta playlist?",
+            isPresented: $confirmandoBorrar,
+            titleVisibility: .visible
+        ) {
+            Button("Eliminar", role: .destructive) {
+                reproductor.borrarPlaylist(playlistID)
+                dismiss()
+            }
+        }
+    }
+}
+
+// MARK: - FILA (COLA DE REPRODUCCIÓN)
+
+struct ColaView: View {
+    @ObservedObject var reproductor: Reproductor
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let actual = reproductor.cancionActual {
+                    Section("Sonando ahora") {
+                        FilaCancion(cancion: actual)
+                    }
+                }
+
+                Section("Siguientes") {
+                    let siguientes = reproductor.siguientesEnCola
+                    if siguientes.isEmpty {
+                        Text("No hay más canciones en la fila. Usa \"Agregar a la cola\" en los 3 puntos ⋯.")
+                            .foregroundColor(.gray)
+                    } else {
+                        ForEach(Array(siguientes.enumerated()), id: \.offset) { _, cancion in
+                            Button {
+                                reproductor.reproducir(cancion)
+                            } label: {
+                                FilaCancion(cancion: cancion)
+                            }
+                        }
+                        .onDelete { indices in
+                            reproductor.quitarDeSiguientes(en: indices)
+                        }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Color.black)
+            .navigationTitle("Fila")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Listo") { dismiss() }
+                        .foregroundColor(.green)
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
     }
 }
 
