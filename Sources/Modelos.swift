@@ -43,6 +43,16 @@ struct Playlist: Identifiable, Codable, Equatable {
     var canciones: [Cancion] = []
 }
 
+// MARK: - ESTADÍSTICAS (cuántas veces escuchas cada canción)
+
+struct ConteoCancion: Identifiable, Codable, Equatable {
+    var cancion: Cancion
+    var veces: Int
+    var ultimaVez: Date
+
+    var id: String { cancion.clave }
+}
+
 // MARK: - ARTISTAS
 
 struct Artista: Identifiable, Codable, Equatable {
