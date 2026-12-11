@@ -1,6 +1,958 @@
 {
   "canciones": [
     {
+      "id": "xxxtentacion-hope",
+      "titulo": "Hope",
+      "artista": "XXXTENTACION",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Hope-mxijd53jdfbe48.mp3"
+    },
+    {
+      "id": "krushedslowed",
+      "titulo": "krushed (slowed)",
+      "artista": "",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/krushed-slowed-mxij8wrza32e12.mp3"
+    },
+    {
+      "id": "antrobearssuperslowed",
+      "titulo": "ANTROBEARS (Super Slowed)",
+      "artista": "",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ANTROBEARS-Super-Slowed-mxijdj03a438db.mp3"
+    },
+    {
+      "id": "xxxtentacionxtrippieredd-fcklove",
+      "titulo": "F*ck Love",
+      "artista": "XXXTENTACION X Trippie Redd",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/F-ck-love-XXXTENTACIONXXX-Ft-Trippie-Redd-mxije9x7dff453.mp3"
+    },
+    {
+      "id": "badbunny-tunometescabra",
+      "titulo": "TÚ NO METES CABRA",
+      "artista": "Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---TU-NO-METES-CABRA-Video-Oficial-mxijek8ia8d49c.mp3"
+    },
+    {
+      "id": "dukixneopistea-diablasoytufanatico",
+      "titulo": "Diabla (Soy Tu Fanático)",
+      "artista": "Duki X Neo Pistea",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Neo-Pistea---Diabla-Soy-Tu-Fanatico-mxijekj481d3d2.mp3"
+    },
+    {
+      "id": "lilpeep-16lines",
+      "titulo": "16 Lines",
+      "artista": "Lil Peep",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep----16-Lines-Official-Video-mxijf1o4e4c001.mp3"
+    },
+    {
+      "id": "kiddkeo-superstars",
+      "titulo": "SUPERSTARS",
+      "artista": "Kidd Keo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/KIDD-KEO---SUPERSTARS-mxijf1tgc53154.mp3"
+    },
+    {
+      "id": "victormendivilxoscarmaydon-mejoresjordans",
+      "titulo": "Mejores Jordans",
+      "artista": "Victor Mendivil X Oscar Maydon",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/VICTOR-MENDIVIL-X-OSCAR-MAYDON-MEJORES-JORDANS-ENGLISH-SUBTI-mxijf9k1b5d862.mp3"
+    },
+    {
+      "id": "lilpump-drugaddicts",
+      "titulo": "Drug Addicts",
+      "artista": "Lil Pump",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Drug-Addicts-Official-Music-Video-mxijfhc3b3d269.mp3"
+    },
+    {
+      "id": "kevinamfxmillonario-ponte",
+      "titulo": "Ponte",
+      "artista": "Kevin AMF X Millonario",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kevin-AMF-Millonario---Ponte-Video-Oficial-mxijg08i8ab319.mp3"
+    },
+    {
+      "id": "duki-madara",
+      "titulo": "Madara",
+      "artista": "Duki",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Madara-mxijg2ald8a9b9.mp3"
+    },
+    {
+      "id": "egovert-shakira",
+      "titulo": "SHAKIRA",
+      "artista": "Egovert",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SHAKIRA-FT-EGOVERT-Prod-nategoyard-mxijg8ax4ea292.mp3"
+    },
+    {
+      "id": "ovixkikoelcrazy-claroquesi",
+      "titulo": "Claro Que Sí",
+      "artista": "Ovi X Kiko El Crazy",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi-x-Kiko-El-Crazy---Claro-Que-Si-Official-Video-mxijgev126a3b8.mp3"
+    },
+    {
+      "id": "victormendivilxoscarmaydon-mejoresjordans2",
+      "titulo": "Mejores Jordans 2",
+      "artista": "Victor Mendivil X Oscar Maydon",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil-x-Oscar-Maydon---Mejores-Jordans-2-Video-Ofi-mxijgkz4fe7154.mp3"
+    },
+    {
+      "id": "kiddkeo-traplife",
+      "titulo": "TRAP LIFE",
+      "artista": "Kidd Keo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/KIDD-KEO---TRAP-LIFE-mxijgm4v8af60a.mp3"
+    },
+    {
+      "id": "liltecca-ransom",
+      "titulo": "Ransom",
+      "artista": "Lil Tecca",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Tecca---Ransom-Official-Music-Video-mxijgmwi51e74e.mp3"
+    },
+    {
+      "id": "millonarioxlalote-lascuentas",
+      "titulo": "Las Cuentas",
+      "artista": "Millonario X Lalote",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario-Lalote---Las-Cuentas-Video-Oficial-mxijgrry3b713c.mp3"
+    },
+    {
+      "id": "laovejanegra-elmorenomexicano",
+      "titulo": "El Moreno Mexicano",
+      "artista": "La Oveja Negra",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Oveja-Negra---El-Moreno-Mexicano-Official-Video-mxijgvd93100d0.mp3"
+    },
+    {
+      "id": "xxxtentacion-moonlight",
+      "titulo": "MOONLIGHT",
+      "artista": "XXXTENTACION",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---MOONLIGHT-OFFICIAL-MUSIC-VIDEO-mxijh0hn6824f8.mp3"
+    },
+    {
+      "id": "badbunnyxgigoloylaexce-sextosentido",
+      "titulo": "Sexto Sentido",
+      "artista": "Bad Bunny X Gigolo Y La Exce",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bad-Bunny-x-Gigolo-La-Exce---Sexto-Sentido-Video-Oficial-mxijhmozfaffb7.mp3"
+    },
+    {
+      "id": "badbunny-yonaguni",
+      "titulo": "Yonaguni",
+      "artista": "Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bad-Bunny---Yonaguni-Video-Oficial-mxijhscz86a8fd.mp3"
+    },
+    {
+      "id": "lilpeep-savethatshit",
+      "titulo": "Save That Shit",
+      "artista": "Lil Peep",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---Save-That-Shit-Official-Video-mxiji6ika5144f.mp3"
+    },
+    {
+      "id": "millonario-ellalosabebien",
+      "titulo": "Ella Lo Sabe Bien",
+      "artista": "Millonario",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario-Ella-Lo-Sabe-Bien-mxiji7kq415dfa.mp3"
+    },
+    {
+      "id": "dukixkhea-shedontgiveafo",
+      "titulo": "She Don't Give a FO",
+      "artista": "Duki X Khea",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Duki---She-Don-t-Give-a-FO-ft-Khea-Prod-by-Omar-Varela-mxijie8w6fd5ae.mp3"
+    },
+    {
+      "id": "lilpump-esskeetit",
+      "titulo": "ESSKEETIT",
+      "artista": "Lil Pump",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---ESSKEETIT-Official-Music-Video-mxijigd4112a94.mp3"
+    },
+    {
+      "id": "kodakblackxxxxtentacion-rollinpeace",
+      "titulo": "Roll In Peace",
+      "artista": "Kodak Black X XXXTENTACION",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kodak-Black---Roll-In-Peace-feat-XXXTentacion-Official-Music-mxijiyrj53ca36.mp3"
+    },
+    {
+      "id": "arcangelxbadbunny-meacostumbre",
+      "titulo": "Me Acostumbré",
+      "artista": "Arcángel X Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Arcangel-Bad-Bunny---Me-Acostumbre-Video-Oficial-mxijj5nx04acad.mp3"
+    },
+    {
+      "id": "santafeklanxdukixpesopluma-nosonklle",
+      "titulo": "NO SON KLLE",
+      "artista": "Santa Fe Klan X Duki X Peso Pluma",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SANTA-FE-KLAN-DUKI-PESO-PLUMA---NO-SON-KLLE-Video-Oficial-mxijjhme9cb6e0.mp3"
+    },
+    {
+      "id": "kiddkeoxyay-mavie",
+      "titulo": "Ma Vie",
+      "artista": "Kidd Keo X Yay",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/kidd-Keo---Ma-Vie-feat-Yay-Bienvenidos-a-YONKILAND-Lyric-Vid-mxijjnzwbce670.mp3"
+    },
+    {
+      "id": "lilpeepxliltracy-awfulthings",
+      "titulo": "Awful Things",
+      "artista": "Lil Peep X Lil Tracy",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---Awful-Things-feat-Lil-Tracy-Official-Video-mxijk5d0c5bb29.mp3"
+    },
+    {
+      "id": "millonario-manejandobienrapido",
+      "titulo": "Manejando Bien Rápido",
+      "artista": "Millonario",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario---Manejando-bien-rapido-TRAPYNOLLORES-Video-No-Of-mxijkdkg01f2b3.mp3"
+    },
+    {
+      "id": "duki-goteo",
+      "titulo": "Goteo",
+      "artista": "Duki",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Goteo-Video-Oficial-mxijkhr3e97ea3.mp3"
+    },
+    {
+      "id": "lilpumpxanuelaa-illuminati",
+      "titulo": "ILLUMINATI",
+      "artista": "Lil Pump X Anuel AA",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump-Anuel-AA---ILLUMINATI-Official-Music-Video-mxijkmil94ccb6.mp3"
+    },
+    {
+      "id": "bunnygirl",
+      "titulo": "Bunny Girl",
+      "artista": "",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bunny-Girl-mxijko439b14c1.mp3"
+    },
+    {
+      "id": "badbunnyxjhaycortez-dakiti",
+      "titulo": "DÁKITI",
+      "artista": "Bad Bunny X Jhay Cortez",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY-x-JHAY-CORTEZ---DAKITI-Video-Oficial-mxijl0p2876a0e.mp3"
+    },
+    {
+      "id": "omarcamachoxoscarmaydon-laciudaddelsol",
+      "titulo": "La Ciudad Del Sol",
+      "artista": "Omar Camacho X Oscar Maydon",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho-x-Oscar-Maydon---La-Ciudad-Del-Sol-mxijl69le46a5e.mp3"
+    },
+    {
+      "id": "kiddkeo-comovas",
+      "titulo": "Cómo Vas",
+      "artista": "Kidd Keo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Como-vas-mxijlirg9955db.mp3"
+    },
+    {
+      "id": "marshmelloxlilpeep-spotlight",
+      "titulo": "Spotlight",
+      "artista": "Marshmello X Lil Peep",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marshmello-x-Lil-Peep---Spotlight-Official-Music-Video-mxijljgi45d689.mp3"
+    },
+    {
+      "id": "elmillonariobmxdaniflowmx-platano",
+      "titulo": "Plátano",
+      "artista": "ElMillonarioBM X DaniFlowMX",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ELMILLONARIOBM-ft-DaniFlowMX---Platano-Video-Oficial-mxijm5jn800ab9.mp3"
+    },
+    {
+      "id": "dukixasanxyesan-chicoestrella",
+      "titulo": "Chico Estrella",
+      "artista": "Duki X Asan X Yesan",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Chico-Estrella-Video-Oficial-ft-Asan-Yesan-mxijmfc5c021d4.mp3"
+    },
+    {
+      "id": "lilpump-racksonracks",
+      "titulo": "Racks on Racks",
+      "artista": "Lil Pump",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Racks-on-Racks-Official-Music-Video-mxijmqd709a508.mp3"
+    },
+    {
+      "id": "arcangelxbadbunnyxdjluianxmamb-tunoviveasi",
+      "titulo": "Tú No Vive Así",
+      "artista": "Arcángel X Bad Bunny X DJ Luian X Mambo Kingz",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Arcangel-x-Bad-Bunny-X-Dj-Luian-X-Mambo-Kingz---Tu-No-Vive-A-mxijmvipde642a.mp3"
+    },
+    {
+      "id": "pixy-legacysloweddown",
+      "titulo": "LEGACY (Slowed Down)",
+      "artista": "PIXY",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/PIXY---LEGACY-Slowed-down-mxijmvrcea5303.mp3"
+    },
+    {
+      "id": "rusherkingxtiagopzkxkheaxlitki-ademasdemiremix",
+      "titulo": "Además de Mí (Remix)",
+      "artista": "Rusherking X Tiago PZK X Khea X LIT Killah X Duki X Maria Becerra",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Rusherking-Tiago-PZK-KHEA-LIT-Killah-Duki-Maria-Becerra---AD-mxijn19b5e341d.mp3"
+    },
+    {
+      "id": "dukixbizarrap-bzrpmusicsessions50",
+      "titulo": "BZRP Music Sessions #50",
+      "artista": "Duki X Bizarrap",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-BZRP-Music-Sessions-50-mxijndk4434f74.mp3"
+    },
+    {
+      "id": "kanyewestxlilpumpxadelegivens-iloveit",
+      "titulo": "I Love It",
+      "artista": "Kanye West X Lil Pump X Adele Givens",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kanye-West-Lil-Pump---I-Love-It-feat-Adele-Givens-Official-M-mxijnfip998b3e.mp3"
+    },
+    {
+      "id": "xxxtentacion-lookatme",
+      "titulo": "Look At Me",
+      "artista": "XXXTENTACION",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---Look-At-Me-Audio-mxijnmy8350233.mp3"
+    },
+    {
+      "id": "badbunnyxozunaxfarrukoxarcange-diles",
+      "titulo": "Diles",
+      "artista": "Bad Bunny X Ozuna X Farruko X Arcángel X Ñengo Flow",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Diles---Bad-Bunny-Ozuna-Farruko-Arcangel-Nengo-Flow-mxijo3xf82e3d1.mp3"
+    },
+    {
+      "id": "bandatierrasagradaxcolmillonor-elbuenoyelmalo",
+      "titulo": "El Bueno y el Malo",
+      "artista": "Banda Tierra Sagrada X Colmillo Norteño",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Banda-Tierra-Sagrada-ft-Colmillo-Norteno---El-Bueno-y-el-mal-mxijoalg7c75bc.mp3"
+    },
+    {
+      "id": "funkabnormalslowed",
+      "titulo": "FUNK ABNORMAL (Slowed)",
+      "artista": "",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FUNK-ABNORMAL-SLOWED-mxijob3oe131cb.mp3"
+    },
+    {
+      "id": "lilpeepxhorsehead-righthere",
+      "titulo": "right here",
+      "artista": "Lil Peep X Horse Head",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---right-here-feat-Horse-Head-Official-Audio-mxijoj3y14f25d.mp3"
+    },
+    {
+      "id": "carteldesantaxelmillonariobm-burbujasdecristal",
+      "titulo": "Burbujas de Cristal",
+      "artista": "Cartel de Santa X ElMillonarioBM",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cartel-de-Santa-ELMILLONARIOBM---Burbujas-de-Cristal-Video-O-mxijokl335bc80.mp3"
+    },
+    {
+      "id": "dukixsalastkbronxluchossj-otravez",
+      "titulo": "Otra Vez",
+      "artista": "Duki X Salastkbron X Lucho SSJ",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Salastkbron-Lucho-SSJ---Otra-Vez-mxijolh2e5470c.mp3"
+    },
+    {
+      "id": "1nonlyxlilbubblegum-ashkaashh",
+      "titulo": "ash kaashh",
+      "artista": "1nonly X lilbubblegum",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1nonly-x-lilbubblegum---ash-kaashh-prod-nategoyard-mxijp2jhb0890a.mp3"
+    },
+    {
+      "id": "xxxtentacionxlilpumpxmalumaxsw-armsaroundyou",
+      "titulo": "Arms Around You",
+      "artista": "XXXTENTACION X Lil Pump X Maluma X Swae Lee",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION-Lil-Pump---Arms-Around-You-feat-Maluma-Swae-Lee-mxijoltcd8dc20.mp3"
+    },
+    {
+      "id": "leftysmxsantafeklanxdhariusxck-pormimexicoremix",
+      "titulo": "Por Mi México (Remix)",
+      "artista": "Lefty SM X Santa Fe Klan X Dharius X C-Kan",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Por-Mi-Mexico-Remix---Lefty-SM-Santa-Fe-Klan-Dharius-C-Kan-M-mxijp2xq101b98.mp3"
+    },
+    {
+      "id": "natanaelcanoxoscarmaydon-madonna",
+      "titulo": "Madonna",
+      "artista": "Natanael Cano X Oscar Maydon",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano-Oscar-Maydon---Madonna-Lyric-Video-CantoYo-mxijpap747357b.mp3"
+    },
+    {
+      "id": "kiddkeoxeleaeldominio-serpienteveneno",
+      "titulo": "Serpiente Veneno",
+      "artista": "Kidd Keo X Ele A El Dominio",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Serpiente-Veneno-feat-Ele-A-El-Dominio-Official-V-mxijpfql83f9d7.mp3"
+    },
+    {
+      "id": "lilpeep-thebrightside",
+      "titulo": "The Brightside",
+      "artista": "Lil Peep",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---The-Brightside-mxijq1ai50b487.mp3"
+    },
+    {
+      "id": "millonarioxaleman-tiorico",
+      "titulo": "Tío Rico",
+      "artista": "Millonario X Aleman",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MILLONARIO-FT-ALEMAN---TIO-RICO-TRAPYNOLLORES-mxijrvo75338c4.mp3"
+    },
+    {
+      "id": "duki-rockstar",
+      "titulo": "Rockstar",
+      "artista": "Duki",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Rockstar-Video-Oficial-mxijs7tn2cecda.mp3"
+    },
+    {
+      "id": "badbunny-dosmil16",
+      "titulo": "Dos Mil 16",
+      "artista": "Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bad-Bunny---Dos-Mil-16-360-Visualizer-Un-Verano-Sin-Ti-mxijsmxh143bad.mp3"
+    },
+    {
+      "id": "dukixmyketowers-nuevaera",
+      "titulo": "Nueva Era",
+      "artista": "Duki X Myke Towers",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Myke-Towers---Nueva-Era-mxijt1ud9f952b.mp3"
+    },
+    {
+      "id": "dukixcro-harakiri",
+      "titulo": "hARAkiRi",
+      "artista": "Duki X C.R.O",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Duki-C-R-O---hARAkiRi-Video-Oficial-mxijt3au0800db.mp3"
+    },
+    {
+      "id": "xxxtentacion-sad",
+      "titulo": "SAD!",
+      "artista": "XXXTENTACION",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---SAD-mxijt5ty7af607.mp3"
+    },
+    {
+      "id": "badbunny-soypeor",
+      "titulo": "SOY PEOR",
+      "artista": "Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---SOY-PEOR-Video-Oficial-mxijt93k0ef8e0.mp3"
+    },
+    {
+      "id": "lilpump-butterflydoors",
+      "titulo": "Butterfly Doors",
+      "artista": "Lil Pump",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Butterfly-Doors-Official-Music-Video-mxij6ql3b1824c.mp3"
+    },
+    {
+      "id": "leonleidenxyungdupexsalmajeisx-gitana",
+      "titulo": "GITANA",
+      "artista": "Leon Leiden X Yung Dupe X Salma Jeis X Pao Alvarado",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/GITANA---Leon-Leiden-Yung-Dupe-Salma-Jeis-Pao-Alvarado-Charl-mxij6qxu211005.mp3"
+    },
+    {
+      "id": "rvssianxbadbunnyxfarrukoxnicky-situlodejas",
+      "titulo": "Si Tu Lo Dejas",
+      "artista": "Rvssian X Bad Bunny X Farruko X Nicky Jam",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Rvssian---Si-Tu-Lo-Dejas-FT-Bad-Bunny-X-Farruko-X-Nicky-Jam--mxij6qxi2f183f.mp3"
+    },
+    {
+      "id": "kiddkeo-olvidate",
+      "titulo": "Olvídate",
+      "artista": "Kidd Keo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Olvidate-Official-Video-mxij6qzla00fe3.mp3"
+    },
+    {
+      "id": "remikgonzalezxmillonario-uyuyuy",
+      "titulo": "Uy Uy Uy",
+      "artista": "Remik Gonzalez X Millonario",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Uy-Uy-Uy---Remik-Gonzalez-Millonario-2-Video-Oficial-mxij6qxq3ce52b.mp3"
+    },
+    {
+      "id": "liltecca-500lbs",
+      "titulo": "500lbs",
+      "artista": "Lil Tecca",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Tecca---500lbs-Official-Video-mxij78bh872d61.mp3"
+    },
+    {
+      "id": "lilpump-boss",
+      "titulo": "Boss",
+      "artista": "Lil Pump",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Boss-Official-Music-Video-mxij7jrh6c0d55.mp3"
+    },
+    {
+      "id": "lilpeepxliltracy-witchblades",
+      "titulo": "witchblades",
+      "artista": "Lil Peep X Lil Tracy",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/lil-peep-x-lil-tracy---witchblades-Official-Video-mxij7t7kaf775e.mp3"
+    },
+    {
+      "id": "dukixluchossjxsalastkbron-tanmal",
+      "titulo": "Tan Mal",
+      "artista": "Duki X Lucho SSJ X Salastkbron",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Lucho-SSJ-Salastkbron---Tan-Mal-mxij7udz0d7b56.mp3"
+    },
+    {
+      "id": "jhaycortezxjbalvinxbadbunny-nomeconoceremix",
+      "titulo": "No Me Conoce (Remix)",
+      "artista": "Jhay Cortez X J Balvin X Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Jhay-Cortez-J-Balvin-Bad-Bunny---No-Me-Conoce-Remix-mxij7y3ufb5ce7.mp3"
+    },
+    {
+      "id": "luisrconriquezxnetonvega-sinoquieresno",
+      "titulo": "Si No Quieres No",
+      "artista": "Luis R Conriquez X Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Luis-R-Conriquez-Neton-Vega---Si-No-Quieres-No-Video-Oficial-mxij80zkfe285b.mp3"
+    },
+    {
+      "id": "lilbubblegumx1nonlyxletoaxcisc-doubletap",
+      "titulo": "double tap",
+      "artista": "lilbubblegum X 1nonly X letoa X ciscaux",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/lilbubblegum-x-1nonly-x-letoa-x-ciscaux---double-tap-prod-up-mxij873e72ec44.mp3"
+    },
+    {
+      "id": "brytiagoxbadbunny-netflixxx",
+      "titulo": "NETFLIXXX",
+      "artista": "Brytiago X Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Brytiago-x-Bad-Bunny---NETFLIXXX-Video-Oficial-mxij89nf6f4136.mp3"
+    },
+    {
+      "id": "grupofronteraxbadbunny-unx100to",
+      "titulo": "UN X100TO",
+      "artista": "Grupo Frontera X Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Frontera-x-Bad-Bunny---UN-X100TO-Video-Oficial-mxij8qlj68550f.mp3"
+    },
+    {
+      "id": "dukixpablochillexluchossj-sudaca",
+      "titulo": "Sudaca",
+      "artista": "Duki X Pablo Chill-E X Lucho SSJ",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Pablo-Chill-E-Lucho-SSJ---Sudaca-mxij94p8f7f092.mp3"
+    },
+    {
+      "id": "xxxtentacion-jocelynflores",
+      "titulo": "Jocelyn Flores",
+      "artista": "XXXTENTACION",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---Jocelyn-Flores-Audio-mxij99via84c69.mp3"
+    },
+    {
+      "id": "oscarmaydonxrempxvictormendivi-dondimadon",
+      "titulo": "Don Dimadon",
+      "artista": "Oscar Maydon X Remp X Victor Mendivil",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Oscar-Maydon-x-Remp-x-Victor-Mendivil---Don-Dimadon-Official-mxij9c0i648e68.mp3"
+    },
+    {
+      "id": "xxxtentacion-bad",
+      "titulo": "BAD!",
+      "artista": "XXXTENTACION",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---BAD-Official-Music-Video-mxij9ftu7c1eb4.mp3"
+    },
+    {
+      "id": "badbunny-chambea",
+      "titulo": "CHAMBEA",
+      "artista": "Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---CHAMBEA-Video-Oficial-mxij9gfb52fcfb.mp3"
+    },
+    {
+      "id": "kiddkeo-bandoboyzfree",
+      "titulo": "Bando Boyz Free",
+      "artista": "Kidd Keo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Bando-Boyz-Free-Official-Video-mxij9jkxc103c2.mp3"
+    },
+    {
+      "id": "dukixpablochille-elmalo",
+      "titulo": "El Malo",
+      "artista": "Duki X Pablo Chill-E",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Pablo-Chill-E---El-Malo-mxij9v7mf3238c.mp3"
+    },
+    {
+      "id": "lilpump-drose",
+      "titulo": "D Rose",
+      "artista": "Lil Pump",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---D-Rose-Official-Music-Video-mxij9vgxfccd80.mp3"
+    },
+    {
+      "id": "duki-givenchy",
+      "titulo": "GIVENCHY",
+      "artista": "Duki",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---GIVENCHY-Video-Oficial-mxija5f35846be.mp3"
+    },
+    {
+      "id": "oscarmaydonxjuniorh-volveralfuturo",
+      "titulo": "Volver Al Futuro",
+      "artista": "Oscar Maydon X Junior H",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Oscar-Maydon-x-Junior-H---Volver-Al-Futuro-Official-Video-mxijag8y5cd10d.mp3"
+    },
+    {
+      "id": "kiddkeo-foreign",
+      "titulo": "Foreign",
+      "artista": "Kidd Keo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Foreign-mxijagkqd0a2d7.mp3"
+    },
+    {
+      "id": "1nonly-kiss",
+      "titulo": "kiss",
+      "artista": "1nonly",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1nonly---kiss-prod-tydavid-okayjml-mxijawfi791510.mp3"
+    },
+    {
+      "id": "lilpeep-beamerboy",
+      "titulo": "beamer boy",
+      "artista": "Lil Peep",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---beamer-boy-Official-Video-mxijb25344a68d.mp3"
+    },
+    {
+      "id": "millonario-rayasdepatron",
+      "titulo": "Rayas de Patrón",
+      "artista": "Millonario",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario-Rayas-de-Patron-mxijba2k3ba2f0.mp3"
+    },
+    {
+      "id": "lilpeepxxxxtentacion-fallingdown",
+      "titulo": "Falling Down",
+      "artista": "Lil Peep X XXXTENTACION",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep-XXXTENTACION---Falling-Down-mxijbcoc5f1090.mp3"
+    },
+    {
+      "id": "lilpeepxrainybear-nuts",
+      "titulo": "nuts",
+      "artista": "Lil Peep X rainy bear",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---nuts-feat-rainy-bear-Official-Audio-mxijbdczd39b2a.mp3"
+    },
+    {
+      "id": "lilpumpxlilwayne-belikeme",
+      "titulo": "Be Like Me",
+      "artista": "Lil Pump X Lil Wayne",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Be-Like-Me-feat-Lil-Wayne-Official-Music-Video-mxijbl0p97e4d0.mp3"
+    },
+    {
+      "id": "badbunnyxdrake-mia",
+      "titulo": "MIA",
+      "artista": "Bad Bunny X Drake",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY-x-DRAKE---MIA-Video-Oficial-mxijbmuk49324d.mp3"
+    },
+    {
+      "id": "kiddkeoxaleman-touchdown",
+      "titulo": "TOUCHDOWN",
+      "artista": "Kidd Keo X Aleman",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo-Ft-Aleman---TOUCHDOWN-mxijbn6vb42a02.mp3"
+    },
+    {
+      "id": "luisrconriquez-muchachoalegre",
+      "titulo": "Muchacho Alegre",
+      "artista": "Luis R Conriquez",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Luis-R-Conriquez---Muchacho-Alegre-Video-Oficial-mxijbxjt02cfb1.mp3"
+    },
+    {
+      "id": "ghostemane-mercury",
+      "titulo": "Mercury",
+      "artista": "Ghostemane",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/GHOSTEMANE---Mercury-mxijcwyl62c92e.mp3"
+    },
+    {
+      "id": "duki-simesobraraeltiempo",
+      "titulo": "Si Me Sobrara el Tiempo",
+      "artista": "Duki",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Si-Me-Sobrara-el-Tiempo-Video-Oficial-mxijcxwu7daa3a.mp3"
+    },
+    {
+      "id": "eladiocarrionxnatanaelcanoxovi-eleuveremix",
+      "titulo": "Ele Uve (Remix)",
+      "artista": "Eladio Carrión X Natanael Cano X Ovi",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Eladio-Carrion-x-Natanael-Cano-x-Ovi---Ele-Uve-Remix-ft-Nori-mxijd0qy158a9c.mp3"
+    },
+    {
+      "id": "badbunnyxbryantmyers-pati",
+      "titulo": "Pa Ti",
+      "artista": "Bad Bunny X Bryant Myers",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pa-Ti---Bad-Bunny-x-Bryant-Myers-Video-Oficial-mxijdc298b7cd3.mp3"
+    },
+    {
+      "id": "millonarioxwcoronaxcarteldesan-extasis",
+      "titulo": "EXTASIS",
+      "artista": "Millonario X W Corona X Cartel de Santa",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EXTASIS-MILLONARIO-Y-W-CORONA-FEAT-CARTEL-DE-SANTA-Video-Ofi-mxijdlc54b1bca.mp3"
+    },
+    {
+      "id": "lilpeep-starshopping",
+      "titulo": "Star Shopping",
+      "artista": "Lil Peep",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---Star-Shopping-Official-Audio-mxijdulk2f7eea.mp3"
+    },
+    {
+      "id": "badbunny-monaco",
+      "titulo": "MONACO",
+      "artista": "Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---MONACO-Official-Video-nadie-sabe-lo-que-va-a-pas-mxije3bea381f9.mp3"
+    },
+    {
+      "id": "lilpump-guccigang",
+      "titulo": "Gucci Gang",
+      "artista": "Lil Pump",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Gucci-Gang-Official-Music-Video-mxije5047d9d25.mp3"
+    },
+    {
+      "id": "juniorhxgaelvalenzuelaxpesoplu-drogaletal",
+      "titulo": "DROGA LETAL",
+      "artista": "Junior H X Gael Valenzuela X Peso Pluma",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela-x-Peso-Pluma---DROGA-LETAL-Offici-mxid2mk37b8c85.mp3"
+    },
+    {
+      "id": "juniorh-elhijomayorenvivo",
+      "titulo": "El Hijo Mayor (En Vivo)",
+      "artista": "Junior H",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-con-Banda---El-Hijo-Mayor-En-Vivo-mxid2kh3bc304f.mp3"
+    },
+    {
+      "id": "juniorh-lasnoches",
+      "titulo": "LAS NOCHES",
+      "artista": "Junior H",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---LAS-NOCHES-Official-Visualizer-mxid21p56f1fb7.mp3"
+    },
+    {
+      "id": "juniorhxgaelvalenzuela-valledeombra",
+      "titulo": "VALLE DE OMBRA",
+      "artista": "Junior H X Gael Valenzuela",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela---VALLE-DE-OMBRA-Official-Video-mxid1kfrbbb29f.mp3"
+    },
+    {
+      "id": "juniorh-mientrasduermes",
+      "titulo": "MIENTRAS DUERMES",
+      "artista": "Junior H",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---MIENTRAS-DUERMES-Lyric-Video-CantoYo-mxid1kead64fb9.mp3"
+    },
+    {
+      "id": "juniorh-extssymodel",
+      "titulo": "Extssy Model",
+      "artista": "Junior H",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---Extssy-Model-mxid1kie1bcc66.mp3"
+    },
+    {
+      "id": "juniorhxjosemejia-suena",
+      "titulo": "Sueña",
+      "artista": "Junior H X Jose Mejia",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-Ft-Jose-Mejia---Suena-Audio-Oficial-mxid1kl5ee73c9.mp3"
+    },
+    {
+      "id": "juniorh-1004km",
+      "titulo": "1004 KM",
+      "artista": "Junior H",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---1004-KM-Letra-Lyrics-mxid1kdmcf1bc2.mp3"
+    },
+    {
+      "id": "juniorh-ylloro",
+      "titulo": "Y LLORO",
+      "artista": "Junior H",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---Y-LLORO-Official-Video-mxid1k219e9c95.mp3"
+    },
+    {
+      "id": "junior-h-ella",
+      "titulo": "Ella",
+      "artista": "Junior H",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3089-mxic77yhbb5163.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---Ella-Official-Video-mxic9jjoeb26a3.mp3"
+    },
+    {
       "id": "lirvie-dj-eu4oria-dj-fz-da-zn-matra-montagem-fearless-ultra-slowed",
       "titulo": "MONTAGEM FEARLESS (ULTRA SLOWED)",
       "artista": "lirvie X DJ eu4oria X DJ FZ DA ZN X Matra!",
