@@ -263,6 +263,7 @@ struct ReproductorCompleto: View {
     @State private var arrastrando = false
     @State private var mostrarLetras = false
     @State private var artistaDetalle: Artista?
+    @State private var mostrarArtistas = false
 
     private var cancion: Cancion? {
         reproductor.cancionActual
@@ -473,6 +474,13 @@ struct ReproductorCompleto: View {
                                 ? .white.opacity(0.8) : .gray
                         )
                         .lineLimit(1)
+                }
+                // Tocar el título o los artistas abre la lista de artistas (como Spotify)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    if !artistasDeLaCancion.isEmpty {
+                        mostrarArtistas = true
+                    }
                 }
 
                 Spacer()
@@ -886,6 +894,123 @@ struct ReproductorCompleto: View {
                 buscador: buscador,
                 reproductor: reproductor
             )
+        }
+        .sheet(isPresented: $mostrarArtistas) {
+            hojaArtistas
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+    }
+
+    // MARK: HOJA DE ARTISTAS (al tocar el título o los nombres)
+
+    private var hojaArtistas: some View {
+        ScrollView {
+            VStack(spacing: 4) {
+                ForEach(artistasDeLaCancion) { artista in
+                    HStack(spacing: 14) {
+                        Button {
+                            abrirPerfilDesdeHoja(artista)
+                        } label: {
+                            HStack(spacing: 14) {
+                                AsyncImage(url: URL(string: artista.fotografia)) { img in
+                                    img.resizable().scaledToFill()
+                                } placeholder: {
+                                    Circle()
+                                        .fill(Color.gray.opacity(0.25))
+                                        .overlay(
+                                            Image(systemName: "person.fill")
+                                                .foregroundColor(.gray)
+                                        )
+                                }
+                                .frame(width: 58, height: 58)
+                                .clipShape(Circle())
+
+                                VStack(alignment: .leading, spacing: 4) {
+                                    TextoVerificado(artista.name)
+                                        .font(.title3)
+                                        .foregroundColor(.white)
+                                        .lineLimit(1)
+
+                                    Text("Artista")
+                                        .font(.subheadline)
+                                        .foregroundColor(.gray)
+                                }
+
+                                Spacer(minLength: 8)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+
+                        let siguiendo = estaSiguiendo(artista.name)
+
+                        Button {
+                            alternarSeguir(artista.name)
+                        } label: {
+                            Text(siguiendo ? "Siguiendo" : "Seguir")
+                                .font(.subheadline.bold())
+                                .foregroundColor(siguiendo ? .black : .white)
+                                .padding(.horizontal, 16)
+                                .frame(height: 36)
+                                .background(siguiendo ? Color.white : Color.clear)
+                                .overlay(
+                                    Capsule().stroke(Color.white.opacity(0.6), lineWidth: 1)
+                                )
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 8)
+                }
+
+                // Álbum / sencillo de la canción
+                if let cancion {
+                    HStack(spacing: 14) {
+                        PortadaCancion(url: cancion.urlPortada)
+                            .frame(width: 58, height: 58)
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(cancion.album)
+                                .font(.title3)
+                                .foregroundColor(.white)
+                                .lineLimit(1)
+
+                            Text(cancion.album == "Sencillo" ? "Sencillo" : "Álbum")
+                                .font(.subheadline)
+                                .foregroundColor(.gray)
+                        }
+
+                        Spacer(minLength: 8)
+
+                        Button {
+                            reproductor.alternarFavorito(cancion)
+                        } label: {
+                            Image(systemName: favorita ? "checkmark.circle.fill" : "plus.circle")
+                                .font(.system(size: 30))
+                                .foregroundColor(favorita ? .green : .white)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 8)
+                }
+            }
+            .padding(.top, 24)
+            .padding(.bottom, 20)
+        }
+        .background(Color(white: 0.13).ignoresSafeArea())
+        .preferredColorScheme(.dark)
+    }
+
+    private func abrirPerfilDesdeHoja(_ artista: Artista) {
+        mostrarArtistas = false
+        // Espera a que se cierre la hoja para abrir el perfil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+            buscador.abrirArtista(artista)
+            artistaDetalle = artista
         }
     }
 
