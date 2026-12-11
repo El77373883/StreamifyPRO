@@ -521,7 +521,12 @@ struct PremiumView: View {
                 "Next ilimitados",
                 "Elige tu calidad de audio",
                 "Sin anuncios",
-                "Personalización completa de letras"
+                "Personalización completa de letras",
+                "Título con efectos: brillo, neón, arcoíris, fuego, hielo y dorado",
+                "Colores y tipos de letra para el título",
+                "Velocidad de reproducción (0.75x a 1.5x)",
+                "Cambia el color de toda la app",
+                "Insignia Premium en tu perfil"
             ]
         case .familiar:
             return [
@@ -529,7 +534,10 @@ struct PremiumView: View {
                 "Hasta 6 miembros en familia",
                 "Descargas y next ilimitados",
                 "Elige tu calidad de audio",
-                "Sin anuncios y opciones completas"
+                "Sin anuncios y opciones completas",
+                "Título con 6 efectos, colores y tipos de letra",
+                "Velocidad de reproducción y color de la app",
+                "Insignia Familiar en tu perfil"
             ]
         case .gratis:
             return [
