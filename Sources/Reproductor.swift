@@ -173,6 +173,12 @@ class Reproductor: ObservableObject {
     private var player: AVPlayer?
     private var timer: AnyCancellable?
 
+    // Velocidad de reproducción (Premium y Familiar)
+    @Published var velocidad: Float = {
+        let guardada = UserDefaults.standard.float(forKey: "StreamifyVelocidad")
+        return guardada > 0 ? guardada : 1
+    }()
+
     // Temporizador para dormir
     @Published var finTemporizador: Date?
     private var temporizadorApagado: Timer?
@@ -722,6 +728,12 @@ class Reproductor: ObservableObject {
 
         configurarFinDeCancion()
         player?.play()
+        if velocidadEfectiva != 1 {
+            player?.rate = velocidadEfectiva
+        }
+        if #available(iOS 16.0, *) {
+            player?.defaultRate = velocidadEfectiva
+        }
 
         reproduciendo = true
         actualizarInfoPantallaBloqueo(cancion)
@@ -906,6 +918,29 @@ class Reproductor: ObservableObject {
 
     // MARK: - PLAY / PAUSA
 
+    // MARK: - VELOCIDAD (Premium y Familiar)
+
+    /// Solo los planes de pago pueden cambiar la velocidad
+    private var velocidadEfectiva: Float {
+        AccesoPremium.activo ? velocidad : 1
+    }
+
+    func cambiarVelocidad(_ nueva: Float) {
+        velocidad = nueva
+        UserDefaults.standard.set(nueva, forKey: "StreamifyVelocidad")
+        aplicarVelocidad()
+    }
+
+    private func aplicarVelocidad() {
+        guard let player else { return }
+        if #available(iOS 16.0, *) {
+            player.defaultRate = velocidadEfectiva
+        }
+        if reproduciendo {
+            player.rate = velocidadEfectiva
+        }
+    }
+
     // MARK: - TEMPORIZADOR PARA DORMIR
 
     /// Pausa la música después de `minutos`. nil = cancelar.
@@ -940,6 +975,9 @@ class Reproductor: ObservableObject {
     func reanudar() {
         guard player != nil else { return }
         player?.play()
+        if velocidadEfectiva != 1 {
+            player?.rate = velocidadEfectiva
+        }
         reproduciendo = true
         actualizarEstadoBloqueo()
     }
