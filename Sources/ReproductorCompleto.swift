@@ -682,18 +682,19 @@ struct ReproductorCompleto: View {
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(cancion?.titulo ?? "Sin canción")
-                        .font(.title2.bold())
-                        .foregroundColor(.white)
-                        .lineLimit(1)
+                    // Títulos largos se mueven solos (como Spotify)
+                    TextoMarquesina(
+                        texto: cancion?.titulo ?? "Sin canción",
+                        fuente: .title2.bold(),
+                        color: .white
+                    )
 
-                    TextoVerificado(cancion?.artista ?? "")
-                        .font(.headline)
-                        .foregroundColor(
-                            mostrandoVideoDeFondo
-                                ? .white.opacity(0.8) : .gray
-                        )
-                        .lineLimit(1)
+                    TextoMarquesina(
+                        texto: cancion?.artista ?? "",
+                        fuente: .headline,
+                        color: mostrandoVideoDeFondo ? .white.opacity(0.8) : .gray,
+                        verificado: true
+                    )
                 }
                 // Tocar el título o los artistas abre la lista de artistas (como Spotify)
                 .contentShape(Rectangle())
