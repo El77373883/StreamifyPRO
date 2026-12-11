@@ -141,6 +141,7 @@ class Reproductor: ObservableObject {
     @Published var descargas: [Cancion] = []
     @Published var recientes: [Cancion] = []
     @Published var playlists: [Playlist] = []
+    @Published var estadisticas: [ConteoCancion] = []
 
     @Published var descargandoKeys: Set<String> = []
     @Published var progresoDescarga: [String: Double] = [:]
@@ -181,6 +182,7 @@ class Reproductor: ObservableObject {
     private let descargasKey = "StreamifyDescargas"
     private let recientesKey = "StreamifyRecientes"
     private let playlistsKey = "StreamifyPlaylists"
+    private let estadisticasKey = "StreamifyEstadisticas"
     private let limiteRecientes = 30
     private let nextUsadosKey = "StreamifyNextUsadosHoy"
     private let fechaNextKey = "StreamifyFechaNext"
@@ -305,6 +307,13 @@ class Reproductor: ObservableObject {
     // MARK: - DATOS
 
     private func cargarDatos() {
+        if let data = UserDefaults.standard.data(forKey: estadisticasKey) {
+            estadisticas = (try? JSONDecoder().decode(
+                [ConteoCancion].self,
+                from: data
+            )) ?? []
+        }
+
         if let data = UserDefaults.standard.data(forKey: playlistsKey) {
             playlists = (try? JSONDecoder().decode(
                 [Playlist].self,
@@ -512,6 +521,60 @@ class Reproductor: ObservableObject {
         descarga.iniciar()
     }
 
+    // MARK: - ESTADÍSTICAS / TU TOP
+
+    private func guardarEstadisticas() {
+        if let data = try? JSONEncoder().encode(estadisticas) {
+            UserDefaults.standard.set(data, forKey: estadisticasKey)
+        }
+    }
+
+    private func contarReproduccion(_ cancion: Cancion) {
+        if let i = estadisticas.firstIndex(where: { $0.cancion.clave == cancion.clave }) {
+            estadisticas[i].veces += 1
+            estadisticas[i].ultimaVez = Date()
+            estadisticas[i].cancion = cancion
+        } else {
+            estadisticas.append(ConteoCancion(cancion: cancion, veces: 1, ultimaVez: Date()))
+        }
+        guardarEstadisticas()
+    }
+
+    /// Tus canciones más escuchadas
+    func topCanciones(_ limite: Int = 50) -> [ConteoCancion] {
+        Array(
+            estadisticas
+                .sorted { $0.veces != $1.veces ? $0.veces > $1.veces : $0.ultimaVez > $1.ultimaVez }
+                .prefix(limite)
+        )
+    }
+
+    /// Tus artistas más escuchados (suma las reproducciones de sus canciones)
+    func topArtistas(_ limite: Int = 20) -> [(nombre: String, veces: Int, foto: String)] {
+        var conteo: [String: (nombre: String, veces: Int, foto: String)] = [:]
+        for e in estadisticas {
+            let nombres = e.cancion.artista
+                .components(separatedBy: " X ")
+                .map { $0.trimmingCharacters(in: .whitespaces) }
+                .filter { !$0.isEmpty }
+            for n in nombres {
+                let k = n.lowercased()
+                let previo = conteo[k] ?? (nombre: n, veces: 0, foto: e.cancion.urlPortada)
+                conteo[k] = (nombre: previo.nombre, veces: previo.veces + e.veces, foto: previo.foto)
+            }
+        }
+        return Array(conteo.values.sorted { $0.veces > $1.veces }.prefix(limite))
+    }
+
+    var totalReproducciones: Int {
+        estadisticas.reduce(0) { $0 + $1.veces }
+    }
+
+    func borrarEstadisticas() {
+        estadisticas.removeAll()
+        guardarEstadisticas()
+    }
+
     // MARK: - PLAYLISTS
 
     private func guardarPlaylists() {
@@ -628,6 +691,7 @@ class Reproductor: ObservableObject {
 
         cancionActual = cancion
         registrarReciente(cancion)
+        contarReproduccion(cancion)
         cargarLetra(cancion)
 
         let local = descargas.first {
