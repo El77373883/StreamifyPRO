@@ -3,6 +3,9 @@
 import SwiftUI
 import UIKit
 import AVFoundation
+#if canImport(Translation)
+import Translation
+#endif
 
 // MARK: - VIDEO DE FONDO OPTIMIZADO
 
@@ -264,6 +267,10 @@ struct ReproductorCompleto: View {
     @State private var mostrarLetras = false
     @State private var artistaDetalle: Artista?
     @State private var mostrarArtistas = false
+    @State private var mostrarOpciones = false
+    @State private var mostrarSelectorPlaylist = false
+    @State private var mostrarCola = false
+    @State private var mostrarTraduccion = false
 
     private var cancion: Cancion? {
         reproductor.cancionActual
@@ -441,12 +448,225 @@ struct ReproductorCompleto: View {
                     }
                 }
 
-                Image(systemName: "ellipsis")
-                    .font(.title2)
-                    .foregroundColor(.white)
+                menuOpciones
             }
         }
         .padding()
+    }
+
+    // MARK: - MENÚ DE LOS 3 PUNTOS (como Spotify)
+
+    private var textoTemporizador: String {
+        guard let fin = reproductor.finTemporizador else { return "Temporizador" }
+        let minutos = max(1, Int(ceil(fin.timeIntervalSinceNow / 60)))
+        return "Temporizador: \(minutos) min"
+    }
+
+    private var menuOpciones: some View {
+        Button {
+            mostrarOpciones = true
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.title2)
+                .foregroundColor(.white)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+    }
+
+    /// Letra sin las marcas de tiempo [00:12.34], para traducirla
+    private var letraPlana: String {
+        reproductor.letra
+            .replacingOccurrences(of: #"\[[0-9:.]+\]"#, with: "", options: .regularExpression)
+            .components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+            .joined(separator: "\n")
+    }
+
+    /// Cierra la hoja de opciones y luego hace la acción (para abrir otra hoja)
+    private func despuesDeCerrarOpciones(_ accion: @escaping () -> Void) {
+        mostrarOpciones = false
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45, execute: accion)
+    }
+
+    private func filaOpcion(
+        _ titulo: String,
+        icono: String,
+        color: Color = .white,
+        accion: @escaping () -> Void
+    ) -> some View {
+        Button(action: accion) {
+            HStack(spacing: 18) {
+                Image(systemName: icono)
+                    .font(.title3)
+                    .foregroundColor(color)
+                    .frame(width: 30)
+                Text(titulo)
+                    .font(.body)
+                    .foregroundColor(.white)
+                Spacer()
+            }
+            .padding(.horizontal, 22)
+            .frame(height: 54)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: HOJA DE OPCIONES (los 3 puntos, como Spotify)
+
+    private var hojaOpciones: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                if let cancion {
+                    // Encabezado: portada, título y colaboradores
+                    HStack(spacing: 14) {
+                        PortadaCancion(url: cancion.urlPortada)
+                            .frame(width: 58, height: 58)
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(cancion.titulo)
+                                .font(.headline)
+                                .foregroundColor(.white)
+                                .lineLimit(1)
+
+                            HStack(spacing: 4) {
+                                TextoVerificado(cancion.artista)
+                                    .lineLimit(1)
+                                Text("• \(cancion.album)")
+                                    .lineLimit(1)
+                            }
+                            .font(.subheadline)
+                            .foregroundColor(.gray)
+                        }
+                    }
+                    .padding(.horizontal, 22)
+                    .padding(.top, 26)
+                    .padding(.bottom, 16)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        despuesDeCerrarOpciones { mostrarArtistas = true }
+                    }
+
+                    Divider().overlay(Color.white.opacity(0.12))
+
+                    // Compartir
+                    if let url = URL(string: cancion.urlAudio),
+                       url.scheme?.hasPrefix("http") == true {
+                        ShareLink(
+                            item: url,
+                            subject: Text(cancion.titulo),
+                            message: Text("Escucha \(cancion.titulo) de \(cancion.artista) en Streamify 🎵")
+                        ) {
+                            HStack(spacing: 18) {
+                                Image(systemName: "square.and.arrow.up")
+                                    .font(.title3)
+                                    .frame(width: 30)
+                                Text("Compartir")
+                                Spacer()
+                            }
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 22)
+                            .frame(height: 54)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    // Letra: traducir (iOS 17.4 o más nuevo) y pantalla completa
+                    if !letraPlana.isEmpty {
+                        if #available(iOS 17.4, *) {
+                            filaOpcion("Letra • Traducir a otro idioma", icono: "character.bubble", color: .green) {
+                                despuesDeCerrarOpciones { mostrarTraduccion = true }
+                            }
+                        }
+                    }
+
+                    filaOpcion("Letra en pantalla completa", icono: "quote.bubble") {
+                        despuesDeCerrarOpciones { mostrarLetras = true }
+                    }
+
+                    filaOpcion("Agregar a playlist", icono: "plus.circle") {
+                        despuesDeCerrarOpciones { mostrarSelectorPlaylist = true }
+                    }
+
+                    filaOpcion(
+                        favorita ? "Quitar de Tus me gusta" : "Agregar a Tus me gusta",
+                        icono: favorita ? "heart.fill" : "heart",
+                        color: favorita ? .green : .white
+                    ) {
+                        reproductor.alternarFavorito(cancion)
+                    }
+
+                    filaOpcion("Agregar a la cola", icono: "text.badge.plus") {
+                        reproductor.agregarACola(cancion)
+                        mostrarOpciones = false
+                    }
+
+                    filaOpcion("Ir a fila", icono: "list.bullet") {
+                        despuesDeCerrarOpciones { mostrarCola = true }
+                    }
+
+                    if !descargada {
+                        filaOpcion(
+                            descargando ? "Descargando..." : "Descargar",
+                            icono: "arrow.down.circle"
+                        ) {
+                            reproductor.descargar(cancion)
+                        }
+                        .disabled(descargando)
+                    }
+
+                    filaOpcion("Ver artistas", icono: "person.2") {
+                        despuesDeCerrarOpciones { mostrarArtistas = true }
+                    }
+
+                    if tieneVideoDisponible {
+                        filaOpcion(
+                            mostrandoVideoDeFondo ? "Ver foto" : "Ver video",
+                            icono: mostrandoVideoDeFondo ? "photo" : "film"
+                        ) {
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                modoVisual = modoVisual == "video" ? "foto" : "video"
+                            }
+                            mostrarOpciones = false
+                        }
+                    }
+
+                    // Temporizador para dormir
+                    Menu {
+                        ForEach([15, 30, 45, 60, 90], id: \.self) { m in
+                            Button("\(m) minutos") {
+                                reproductor.programarTemporizador(minutos: m)
+                            }
+                        }
+                        if reproductor.finTemporizador != nil {
+                            Button("Cancelar temporizador", role: .destructive) {
+                                reproductor.programarTemporizador(minutos: nil)
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 18) {
+                            Image(systemName: "moon.zzz")
+                                .font(.title3)
+                                .foregroundColor(reproductor.finTemporizador == nil ? .white : .green)
+                                .frame(width: 30)
+                            Text(textoTemporizador)
+                                .foregroundColor(.white)
+                            Spacer()
+                        }
+                        .padding(.horizontal, 22)
+                        .frame(height: 54)
+                        .contentShape(Rectangle())
+                    }
+                }
+            }
+            .padding(.bottom, 20)
+        }
+        .background(Color(white: 0.13).ignoresSafeArea())
+        .preferredColorScheme(.dark)
     }
 
     // MARK: - INFO + PROGRESO + CONTROLES
@@ -900,6 +1120,20 @@ struct ReproductorCompleto: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
+        .sheet(isPresented: $mostrarOpciones) {
+            hojaOpciones
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $mostrarSelectorPlaylist) {
+            if let cancion {
+                SelectorPlaylistView(reproductor: reproductor, cancion: cancion)
+            }
+        }
+        .sheet(isPresented: $mostrarCola) {
+            ColaView(reproductor: reproductor)
+        }
+        .modifier(TraduccionLetra(mostrar: $mostrarTraduccion, texto: letraPlana))
     }
 
     // MARK: HOJA DE ARTISTAS (al tocar el título o los nombres)
@@ -1652,6 +1886,25 @@ struct LetrasPantallaCompleta: View {
             Int(segundos) / 60,
             Int(segundos) % 60
         )
+    }
+}
+
+// MARK: - TRADUCIR LETRA (traductor de Apple, iOS 17.4+)
+
+struct TraduccionLetra: ViewModifier {
+    @Binding var mostrar: Bool
+    let texto: String
+
+    func body(content: Content) -> some View {
+        #if canImport(Translation)
+        if #available(iOS 17.4, *) {
+            content.translationPresentation(isPresented: $mostrar, text: texto)
+        } else {
+            content
+        }
+        #else
+        content
+        #endif
     }
 }
 
