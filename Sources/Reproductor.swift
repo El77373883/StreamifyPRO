@@ -140,6 +140,7 @@ class Reproductor: ObservableObject {
     @Published var favoritos: [Cancion] = []
     @Published var descargas: [Cancion] = []
     @Published var recientes: [Cancion] = []
+    @Published var playlists: [Playlist] = []
 
     @Published var descargandoKeys: Set<String> = []
     @Published var progresoDescarga: [String: Double] = [:]
@@ -170,11 +171,16 @@ class Reproductor: ObservableObject {
 
     private var player: AVPlayer?
     private var timer: AnyCancellable?
+
+    // Temporizador para dormir
+    @Published var finTemporizador: Date?
+    private var temporizadorApagado: Timer?
     private var observadorFinal: NSObjectProtocol?
 
     private let favoritosKey = "StreamifyFavoritos"
     private let descargasKey = "StreamifyDescargas"
     private let recientesKey = "StreamifyRecientes"
+    private let playlistsKey = "StreamifyPlaylists"
     private let limiteRecientes = 30
     private let nextUsadosKey = "StreamifyNextUsadosHoy"
     private let fechaNextKey = "StreamifyFechaNext"
@@ -299,6 +305,13 @@ class Reproductor: ObservableObject {
     // MARK: - DATOS
 
     private func cargarDatos() {
+        if let data = UserDefaults.standard.data(forKey: playlistsKey) {
+            playlists = (try? JSONDecoder().decode(
+                [Playlist].self,
+                from: data
+            )) ?? []
+        }
+
         if let data = UserDefaults.standard.data(forKey: recientesKey) {
             recientes = (try? JSONDecoder().decode(
                 [Cancion].self,
@@ -386,6 +399,12 @@ class Reproductor: ObservableObject {
         descargas = descargas.map { refrescar($0, conservarAudio: true) }
         favoritos = favoritos.map { refrescar($0, conservarAudio: false) }
         recientes = recientes.map { refrescar($0, conservarAudio: false) }
+        playlists = playlists.map { lista in
+            var l = lista
+            l.canciones = l.canciones.map { refrescar($0, conservarAudio: false) }
+            return l
+        }
+        guardarPlaylists()
 
         if let actual = cancionActual {
             let esLocal = !actual.urlAudio.hasPrefix("http")
@@ -493,10 +512,91 @@ class Reproductor: ObservableObject {
         descarga.iniciar()
     }
 
+    // MARK: - PLAYLISTS
+
+    private func guardarPlaylists() {
+        if let data = try? JSONEncoder().encode(playlists) {
+            UserDefaults.standard.set(data, forKey: playlistsKey)
+        }
+    }
+
+    @discardableResult
+    func crearPlaylist(_ nombre: String) -> Playlist {
+        let limpio = nombre.trimmingCharacters(in: .whitespacesAndNewlines)
+        let nueva = Playlist(nombre: limpio.isEmpty ? "Mi playlist #\(playlists.count + 1)" : limpio)
+        playlists.insert(nueva, at: 0)
+        guardarPlaylists()
+        return nueva
+    }
+
+    func borrarPlaylist(_ id: UUID) {
+        playlists.removeAll { $0.id == id }
+        guardarPlaylists()
+    }
+
+    func renombrarPlaylist(_ id: UUID, a nombre: String) {
+        guard let i = playlists.firstIndex(where: { $0.id == id }) else { return }
+        let limpio = nombre.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !limpio.isEmpty else { return }
+        playlists[i].nombre = limpio
+        guardarPlaylists()
+    }
+
+    func estaEnPlaylist(_ cancion: Cancion, _ id: UUID) -> Bool {
+        playlists.first { $0.id == id }?.canciones.contains { $0.clave == cancion.clave } ?? false
+    }
+
+    /// Agrega o quita la canción de la playlist
+    func alternarEnPlaylist(_ cancion: Cancion, _ id: UUID) {
+        guard let i = playlists.firstIndex(where: { $0.id == id }) else { return }
+        if let j = playlists[i].canciones.firstIndex(where: { $0.clave == cancion.clave }) {
+            playlists[i].canciones.remove(at: j)
+        } else {
+            playlists[i].canciones.append(cancion)
+        }
+        guardarPlaylists()
+    }
+
+    func quitarDePlaylist(_ id: UUID, en indices: IndexSet) {
+        guard let i = playlists.firstIndex(where: { $0.id == id }) else { return }
+        playlists[i].canciones.remove(atOffsets: indices)
+        guardarPlaylists()
+    }
+
     // MARK: - COLA DE REPRODUCCIÓN
 
     func establecerCola(_ canciones: [Cancion]) {
         cola = canciones
+    }
+
+    /// Posición de la canción que suena dentro de la cola
+    var indiceEnCola: Int { indiceActual }
+
+    /// Canciones que siguen después de la actual
+    var siguientesEnCola: [Cancion] {
+        guard indiceActual + 1 < cola.count else { return [] }
+        return Array(cola[(indiceActual + 1)...])
+    }
+
+    /// Pone la canción justo después de la que suena (como "Agregar a la cola" de Spotify)
+    func agregarACola(_ cancion: Cancion) {
+        if cola.isEmpty || cancionActual == nil {
+            cola = [cancion]
+            indiceActual = 0
+            return
+        }
+        // si ya estaba más adelante, se mueve
+        if let j = cola.firstIndex(where: { $0.clave == cancion.clave }), j > indiceActual {
+            cola.remove(at: j)
+        }
+        let destino = min(indiceActual + 1, cola.count)
+        cola.insert(cancion, at: destino)
+    }
+
+    /// Quita canciones de "Siguientes" (los índices son relativos a siguientesEnCola)
+    func quitarDeSiguientes(en indices: IndexSet) {
+        let absolutos = IndexSet(indices.map { $0 + indiceActual + 1 })
+        cola.remove(atOffsets: absolutos)
     }
 
     func reproducir(_ cancion: Cancion, de canciones: [Cancion]) {
@@ -741,6 +841,31 @@ class Reproductor: ObservableObject {
     }
 
     // MARK: - PLAY / PAUSA
+
+    // MARK: - TEMPORIZADOR PARA DORMIR
+
+    /// Pausa la música después de `minutos`. nil = cancelar.
+    func programarTemporizador(minutos: Int?) {
+        temporizadorApagado?.invalidate()
+        temporizadorApagado = nil
+        finTemporizador = nil
+
+        guard let minutos, minutos > 0 else { return }
+
+        let fin = Date().addingTimeInterval(Double(minutos) * 60)
+        finTemporizador = fin
+
+        temporizadorApagado = Timer.scheduledTimer(
+            withTimeInterval: Double(minutos) * 60,
+            repeats: false
+        ) { [weak self] _ in
+            DispatchQueue.main.async {
+                self?.pausar()
+                self?.finTemporizador = nil
+                self?.temporizadorApagado = nil
+            }
+        }
+    }
 
     func pausar() {
         player?.pause()
