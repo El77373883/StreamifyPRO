@@ -52,7 +52,7 @@ struct BarraSuperiorInicio: View {
 // MARK: - MENÚ LATERAL (al tocar tu foto)
 
 enum DestinoMenu: String, Identifiable {
-    case perfil, plan, estadisticas, recientes, meGusta, configuracion
+    case perfil, plan, estadisticas, recientes, meGusta, configuracion, personalizacion
     var id: String { rawValue }
 }
 
@@ -127,6 +127,7 @@ struct MenuLateralView: View {
                                 .font(.title2.bold())
                                 .foregroundColor(.white)
                                 .lineLimit(1)
+                            InsigniaPremium(plan: plan)
                             Text("Ver perfil")
                                 .font(.subheadline)
                                 .foregroundColor(.gray)
@@ -144,6 +145,10 @@ struct MenuLateralView: View {
 
                 fila("Tu plan", icono: "crown.fill", etiqueta: plan) {
                     alElegir(.plan)
+                }
+
+                fila("Personalización", icono: "paintbrush.pointed.fill", etiqueta: PlanStreamify(plan).esDePago ? nil : "Premium") {
+                    alElegir(.personalizacion)
                 }
 
                 fila("Tu top y estadísticas", icono: "chart.line.uptrend.xyaxis", nuevo: true) {
@@ -221,6 +226,8 @@ struct DestinoMenuView: View {
                     FavoritosView(reproductor: reproductor)
                 case .configuracion:
                     ConfiguracionStreamify()
+                case .personalizacion:
+                    PersonalizacionPremiumView(reproductor: reproductor)
                 }
             }
             .toolbar {
