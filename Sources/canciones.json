@@ -1,6 +1,46 @@
 {
   "canciones": [
     {
+      "id": "regulomolina-oscarmaydon-netonvega-canasteo",
+      "titulo": "Canasteo",
+      "artista": "Regulo Molina X Oscar Maydon X Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3121-mxjiiv64586165.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Canasteo---Regulo-Molina-Oscar-Maydon-y-Neton-Vega-Video-ofi-mxjiki464478db.mp3"
+    },
+    {
+      "id": "victormendivil-tutankamon",
+      "titulo": "Tutankamón",
+      "artista": "Victor Mendivil",
+      "album": "Tutankamón",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3119-mxjhnucx9c85bc.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1-Tutankamon---Victor-Mendivil-Visualizer-Oficial-mxjhnz9y7621a5.mp3"
+    },
+    {
+      "id": "victormendivil-cairo",
+      "titulo": "Cairo",
+      "artista": "Victor Mendivil",
+      "album": "Tutankamón",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3119-mxjhnucx9c85bc.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/2-Cairo---Victor-Mendivil-Visualizer-oficial-mxjhwka2bf72eb.mp3"
+    },
+    {
+      "id": "victormendivilxfenixflexin-pv",
+      "titulo": "P.V",
+      "artista": "Victor Mendivil X Fenix Flexin",
+      "album": "Tutankamón",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3119-mxjhnucx9c85bc.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/5-P-V---Victor-Mendivil-x-Fenix-Flexin-Visualizer-Oficial-mxji1r49f23dd7.mp3"
+    },
+    {
+      "id": "victormendivil-rafagasalviento",
+      "titulo": "Ráfagas Al Viento",
+      "artista": "Victor Mendivil",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3120-mxjhs03fe9fe7d.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil---Rafagas-Al-Viento-Lyric-Video-mxjhsamxe7e530.mp3"
+    },
+    {
       "id": "xxxtentacion-hope",
       "titulo": "Hope",
       "artista": "XXXTENTACION",
