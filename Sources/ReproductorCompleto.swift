@@ -271,6 +271,22 @@ struct ReproductorCompleto: View {
     @State private var mostrarSelectorPlaylist = false
     @State private var mostrarCola = false
     @State private var mostrarTraduccion = false
+    @State private var mostrarPersonalizacion = false
+
+    // Personalización Premium del título
+    @AppStorage("streamify_plan") private var planUsuario = "Gratis"
+    @AppStorage("streamify_titulo_efecto") private var tituloEfecto = "Normal"
+    @AppStorage("streamify_titulo_color") private var tituloColor = "blanco"
+    @AppStorage("streamify_titulo_letra") private var tituloLetra = "Normal"
+
+    private var estiloTitulo: EstiloTitulo {
+        EstiloTitulo.actual(
+            efecto: tituloEfecto,
+            color: tituloColor,
+            letra: tituloLetra,
+            premium: PlanStreamify(planUsuario).esDePago
+        )
+    }
 
     private var cancion: Cancion? {
         reproductor.cancionActual
@@ -588,6 +604,16 @@ struct ReproductorCompleto: View {
                         despuesDeCerrarOpciones { mostrarLetras = true }
                     }
 
+                    filaOpcion(
+                        PlanStreamify(planUsuario).esDePago
+                            ? "Personalizar título y reproductor ✨"
+                            : "Personalizar título ✨ (Premium)",
+                        icono: "paintbrush.pointed.fill",
+                        color: .yellow
+                    ) {
+                        despuesDeCerrarOpciones { mostrarPersonalizacion = true }
+                    }
+
                     filaOpcion("Agregar a playlist", icono: "plus.circle") {
                         despuesDeCerrarOpciones { mostrarSelectorPlaylist = true }
                     }
@@ -685,8 +711,9 @@ struct ReproductorCompleto: View {
                     // Títulos largos se mueven solos (como Spotify)
                     TextoMarquesina(
                         texto: cancion?.titulo ?? "Sin canción",
-                        fuente: .title2.bold(),
-                        color: .white
+                        fuente: .system(.title2, design: estiloTitulo.diseno).bold(),
+                        color: estiloTitulo.color,
+                        efecto: estiloTitulo.efecto
                     )
 
                     TextoMarquesina(
@@ -1133,6 +1160,9 @@ struct ReproductorCompleto: View {
         }
         .sheet(isPresented: $mostrarCola) {
             ColaView(reproductor: reproductor)
+        }
+        .sheet(isPresented: $mostrarPersonalizacion) {
+            PersonalizacionPremiumView(reproductor: reproductor)
         }
         .modifier(TraduccionLetra(mostrar: $mostrarTraduccion, texto: letraPlana))
     }
@@ -1896,6 +1926,7 @@ struct TraduccionLetra: ViewModifier {
     @Binding var mostrar: Bool
     let texto: String
 
+    @ViewBuilder
     func body(content: Content) -> some View {
         #if canImport(Translation)
         if #available(iOS 17.4, *) {
