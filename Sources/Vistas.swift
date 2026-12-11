@@ -180,6 +180,12 @@ struct InicioView: View {
         GridItem(.flexible(), spacing: 8)
     ]
 
+    @State private var filtro: FiltroInicio = .todas
+    @State private var menuAbierto = false
+    @State private var destinoMenu: DestinoMenu?
+    @State private var pidiendoNombrePlaylist = false
+    @State private var nombrePlaylist = ""
+
     private var saludo: String {
         let hora = Calendar.current.component(.hour, from: Date())
         if hora < 12 { return "Buenos días" }
@@ -205,9 +211,53 @@ struct InicioView: View {
             favoritos: reproductor.favoritos
         )
 
+        ZStack(alignment: .leading) {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
+                    BarraSuperiorInicio(filtro: $filtro) {
+                        withAnimation(.easeOut(duration: 0.25)) {
+                            menuAbierto = true
+                        }
+                    }
+
+                    switch filtro {
+                    case .playlists:
+                        Text("Tus playlists")
+                            .font(.title.bold())
+                            .padding(.horizontal)
+
+                        PlaylistsInicioView(reproductor: reproductor) {
+                            nombrePlaylist = ""
+                            pidiendoNombrePlaylist = true
+                        }
+
+                    case .top:
+                        TuTopView(reproductor: reproductor, mostrarTitulo: false)
+
+                    case .meGusta:
+                        Text("Tus me gusta")
+                            .font(.title.bold())
+                            .padding(.horizontal)
+
+                        if reproductor.favoritos.isEmpty {
+                            Text("Toca ＋ en una canción para agregarla a Tus me gusta.")
+                                .foregroundColor(.gray)
+                                .padding(.horizontal)
+                        } else {
+                            ForEach(reproductor.favoritos) { cancion in
+                                Button {
+                                    reproductor.reproducir(cancion, de: reproductor.favoritos)
+                                } label: {
+                                    FilaCancion(cancion: cancion)
+                                        .padding(.horizontal)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+
+                    case .todas:
+
                     Text(saludo)
                         .font(.largeTitle.bold())
                         .padding(.horizontal)
@@ -351,6 +401,7 @@ struct InicioView: View {
                         }
                         .padding(.horizontal)
                     }
+                    }
                 }
                 .padding(.vertical)
             }
@@ -361,6 +412,58 @@ struct InicioView: View {
                     buscador.cargarInicio()
                 }
             }
+        }
+
+            // MENÚ LATERAL (como Spotify)
+            if menuAbierto {
+                Color.black.opacity(0.55)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        withAnimation(.easeOut(duration: 0.25)) { menuAbierto = false }
+                    }
+                    .transition(.opacity)
+
+                MenuLateralView(
+                    reproductor: reproductor,
+                    abierto: $menuAbierto,
+                    alElegir: { destino in
+                        withAnimation(.easeOut(duration: 0.25)) { menuAbierto = false }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                            destinoMenu = destino
+                        }
+                    },
+                    alCrearPlaylist: {
+                        withAnimation(.easeOut(duration: 0.25)) { menuAbierto = false }
+                        nombrePlaylist = ""
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                            pidiendoNombrePlaylist = true
+                        }
+                    }
+                )
+                .frame(width: min(UIScreen.main.bounds.width * 0.86, 380))
+                .transition(.move(edge: .leading))
+                .gesture(
+                    DragGesture().onEnded { g in
+                        if g.translation.width < -60 {
+                            withAnimation(.easeOut(duration: 0.25)) { menuAbierto = false }
+                        }
+                    }
+                )
+                .zIndex(1)
+            }
+        }
+        .sheet(item: $destinoMenu) { destino in
+            DestinoMenuView(destino: destino, reproductor: reproductor)
+        }
+        .alert("Nueva playlist", isPresented: $pidiendoNombrePlaylist) {
+            TextField("Nombre", text: $nombrePlaylist)
+            Button("Cancelar", role: .cancel) { }
+            Button("Crear") {
+                reproductor.crearPlaylist(nombrePlaylist)
+                filtro = .playlists
+            }
+        } message: {
+            Text("Ponle nombre a tu playlist")
         }
     }
 }
