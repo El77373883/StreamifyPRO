@@ -939,6 +939,7 @@ class Reproductor: ObservableObject {
         if reproduciendo {
             player.rate = velocidadEfectiva
         }
+        refrescarInfoBloqueo()
     }
 
     // MARK: - TEMPORIZADOR PARA DORMIR
@@ -999,7 +1000,11 @@ class Reproductor: ObservableObject {
         player.seek(to: CMTime(
             seconds: segundos,
             preferredTimescale: 600
-        ))
+        )) { [weak self] _ in
+            DispatchQueue.main.async {
+                self?.refrescarInfoBloqueo()
+            }
+        }
 
         progreso = seguro
     }
@@ -1025,52 +1030,111 @@ class Reproductor: ObservableObject {
                dur.isFinite, dur > 0 {
                 self.duracion = dur
                 self.progreso = min(max(actual / dur, 0), 1)
+
+                // En cuanto se conoce la duración, se manda a la pantalla de bloqueo
+                if abs(dur - self.duracionInformada) > 0.5 {
+                    self.duracionInformada = dur
+                    self.refrescarInfoBloqueo()
+                }
             }
 
-            self.reproduciendo =
-                player.timeControlStatus == .playing
+            let sonando = player.timeControlStatus == .playing
+            self.reproduciendo = sonando
+
+            // Si se pausa o reanuda (audífonos, llamada, etc.), se actualiza
+            if self.ultimoEstadoInformado != sonando {
+                self.ultimoEstadoInformado = sonando
+                self.refrescarInfoBloqueo()
+            }
         }
     }
 
     // MARK: - PANTALLA BLOQUEADA
 
-    private func actualizarInfoPantallaBloqueo(_ cancion: Cancion) {
-        var info: [String: Any] = [
-            MPMediaItemPropertyTitle: cancion.titulo,
-            MPMediaItemPropertyArtist: cancion.artista,
-            MPNowPlayingInfoPropertyPlaybackRate: 1.0
-        ]
+    // Portada y duración que ya se mandaron a la pantalla de bloqueo
+    private var portadaBloqueo: MPMediaItemArtwork?
+    private var portadaBloqueoClave = ""
+    private var duracionInformada: Double = 0
+    private var ultimoEstadoInformado: Bool?
 
-        MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+    private func actualizarInfoPantallaBloqueo(_ cancion: Cancion) {
+        // Nueva canción: se olvida la portada y duración anteriores
+        if portadaBloqueoClave != cancion.clave {
+            portadaBloqueo = nil
+            portadaBloqueoClave = cancion.clave
+        }
+        duracionInformada = 0
+        refrescarInfoBloqueo()
 
         guard let url = URL(string: cancion.urlPortada) else { return }
 
-        URLSession.shared.dataTask(with: url) { data, _, _ in
+        URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
             guard let data,
                   let imagen = UIImage(data: data) else { return }
 
-            info[MPMediaItemPropertyArtwork] =
-                MPMediaItemArtwork(boundsSize: imagen.size) { _ in imagen }
+            let portada = MPMediaItemArtwork(boundsSize: imagen.size) { _ in imagen }
 
             DispatchQueue.main.async {
-                MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+                guard let self,
+                      self.cancionActual?.clave == cancion.clave else { return }
+                self.portadaBloqueo = portada
+                self.refrescarInfoBloqueo()
             }
         }.resume()
     }
 
-    private func actualizarEstadoBloqueo() {
-        var info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
+    /// Manda a iOS (pantalla de bloqueo, Isla Dinámica, Control Center, CarPlay)
+    /// el título, artista, portada, DURACIÓN y TIEMPO ACTUAL de la canción.
+    private func refrescarInfoBloqueo() {
+        guard let cancion = cancionActual else {
+            MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+            return
+        }
 
-        info[MPNowPlayingInfoPropertyPlaybackRate] =
-            reproduciendo ? 1.0 : 0.0
+        var info: [String: Any] = [
+            MPMediaItemPropertyTitle: cancion.titulo,
+            MPMediaItemPropertyArtist: cancion.artista,
+            MPMediaItemPropertyAlbumTitle: cancion.album,
+            MPNowPlayingInfoPropertyMediaType: MPNowPlayingInfoMediaType.audio.rawValue,
+            MPNowPlayingInfoPropertyPlaybackRate: reproduciendo ? Double(velocidadEfectiva) : 0.0,
+            MPNowPlayingInfoPropertyDefaultPlaybackRate: Double(velocidadEfectiva)
+        ]
+
+        if let player {
+            let actual = CMTimeGetSeconds(player.currentTime())
+            if actual.isFinite {
+                info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = max(actual, 0)
+            }
+            if let dur = player.currentItem?.duration.seconds, dur.isFinite, dur > 0 {
+                info[MPMediaItemPropertyPlaybackDuration] = dur
+            }
+        }
+
+        if let portadaBloqueo {
+            info[MPMediaItemPropertyArtwork] = portadaBloqueo
+        }
 
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+    }
+
+    private func actualizarEstadoBloqueo() {
+        refrescarInfoBloqueo()
     }
 
     // MARK: - CONTROLES REMOTOS
 
     private func configurarControlesRemotos() {
         let centro = MPRemoteCommandCenter.shared()
+
+        // Adelantar / regresar arrastrando la barra en la pantalla de bloqueo
+        centro.changePlaybackPositionCommand.isEnabled = true
+        centro.changePlaybackPositionCommand.addTarget { [weak self] evento in
+            guard let self,
+                  let e = evento as? MPChangePlaybackPositionCommandEvent,
+                  self.duracion > 0 else { return .commandFailed }
+            self.cambiarProgreso(a: e.positionTime / self.duracion)
+            return .success
+        }
 
         centro.playCommand.addTarget { [weak self] _ in
             self?.reanudar()
