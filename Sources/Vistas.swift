@@ -2,6 +2,92 @@ import SwiftUI
 
 // MARK: - PORTADAS
 
+// MARK: - TEXTO QUE SE MUEVE (títulos largos, como Spotify)
+
+/// Si el texto cabe, se ve normal. Si es más largo que el espacio,
+/// se desliza solo de derecha a izquierda en bucle para poder leerlo completo.
+struct TextoMarquesina: View {
+    let texto: String
+    var fuente: Font = .headline
+    var color: Color = .white
+    var verificado: Bool = false
+
+    @State private var anchoContenido: CGFloat = 0
+    @State private var mover = false
+
+    private let separacion: CGFloat = 48
+    private let velocidad: CGFloat = 32   // puntos por segundo
+
+    private var contenido: some View {
+        HStack(spacing: 4) {
+            Text(texto)
+                .font(fuente)
+                .foregroundColor(color)
+            if verificado && !texto.trimmingCharacters(in: .whitespaces).isEmpty {
+                InsigniaVerificado()
+                    .font(fuente)
+            }
+        }
+        .fixedSize()
+    }
+
+    var body: some View {
+        // Texto invisible solo para dar la altura correcta
+        Text(texto.isEmpty ? " " : texto)
+            .font(fuente)
+            .lineLimit(1)
+            .hidden()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay(
+                GeometryReader { geo in
+                    let cabe = anchoContenido <= geo.size.width + 0.5
+                    let recorrido = anchoContenido + separacion
+
+                    HStack(spacing: separacion) {
+                        contenido
+                            .background(
+                                GeometryReader { g in
+                                    Color.clear.onAppear {
+                                        anchoContenido = g.size.width
+                                    }
+                                }
+                            )
+                        if !cabe {
+                            contenido
+                        }
+                    }
+                    .offset(x: (!cabe && mover) ? -recorrido : 0)
+                    .animation(
+                        cabe
+                            ? nil
+                            : .linear(duration: Double(recorrido / velocidad))
+                                .delay(1.5)
+                                .repeatForever(autoreverses: false),
+                        value: mover
+                    )
+                    .frame(width: geo.size.width, alignment: .leading)
+                    .clipped()
+                    .mask(
+                        HStack(spacing: 0) {
+                            LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing)
+                                .frame(width: cabe ? 0 : 10)
+                            Color.black
+                            LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                                .frame(width: cabe ? 0 : 14)
+                        }
+                    )
+                    .onAppear {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                            mover = true
+                        }
+                    }
+                }
+            )
+            // si cambia la canción, se reinicia la animación
+            .id(texto)
+    }
+}
+
 // MARK: - ARTISTA VERIFICADO
 
 /// Insignia azul de verificado (como en Spotify / Instagram)
@@ -2170,10 +2256,11 @@ struct MiniReproductor: View {
                             .clipShape(RoundedRectangle(cornerRadius: 8))
 
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(cancion.titulo)
-                                .font(.headline)
-                                .foregroundColor(.white)
-                                .lineLimit(1)
+                            TextoMarquesina(
+                                texto: cancion.titulo,
+                                fuente: .headline,
+                                color: .white
+                            )
 
                             TextoVerificado(cancion.artista)
                                 .font(.caption)
