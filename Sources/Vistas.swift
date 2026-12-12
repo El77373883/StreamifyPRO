@@ -128,10 +128,100 @@ struct TextoVerificado: View {
     }
 }
 
+// MARK: - PORTADA DE COLORES (canciones sin foto)
+
+enum PortadaColor {
+    static let prefijo = "color://"
+    static let generica = "IMG_2782"
+
+    /// true si la canción no tiene foto propia
+    static func sinFoto(_ url: String) -> Bool {
+        let u = url.trimmingCharacters(in: .whitespaces)
+        return u.isEmpty || u.contains(generica)
+    }
+
+    /// Convierte la portada genérica en una de colores única para esa canción
+    static func para(url: String, titulo: String, artista: String) -> String {
+        sinFoto(url) ? prefijo + "\(titulo)|\(artista)" : url
+    }
+
+    static let paletas: [[Color]] = [
+        [Color(red: 1.00, green: 0.18, blue: 0.47), Color(red: 1.00, green: 0.60, blue: 0.20)],
+        [Color(red: 0.36, green: 0.20, blue: 0.95), Color(red: 0.10, green: 0.80, blue: 0.95)],
+        [Color(red: 0.11, green: 0.84, blue: 0.38), Color(red: 0.05, green: 0.40, blue: 0.75)],
+        [Color(red: 0.98, green: 0.82, blue: 0.10), Color(red: 0.95, green: 0.25, blue: 0.35)],
+        [Color(red: 0.75, green: 0.20, blue: 0.95), Color(red: 1.00, green: 0.40, blue: 0.70)],
+        [Color(red: 0.00, green: 0.75, blue: 0.70), Color(red: 0.55, green: 0.95, blue: 0.35)],
+        [Color(red: 1.00, green: 0.45, blue: 0.10), Color(red: 0.70, green: 0.05, blue: 0.40)],
+        [Color(red: 0.15, green: 0.45, blue: 1.00), Color(red: 0.85, green: 0.30, blue: 1.00)],
+        [Color(red: 0.95, green: 0.10, blue: 0.20), Color(red: 0.30, green: 0.05, blue: 0.55)],
+        [Color(red: 0.20, green: 0.90, blue: 0.85), Color(red: 0.25, green: 0.30, blue: 0.95)]
+    ]
+
+    /// Número fijo para cada texto (no cambia entre aperturas de la app)
+    static func semilla(_ texto: String) -> Int {
+        var h: UInt64 = 5381
+        for b in texto.lowercased().utf8 { h = (h &* 33) &+ UInt64(b) }
+        return Int(h % 100_000)
+    }
+
+    /// Imagen para la pantalla de bloqueo
+    @MainActor
+    static func imagen(_ url: String) -> UIImage? {
+        let r = ImageRenderer(content: PortadaColores(clave: url).frame(width: 600, height: 600))
+        r.scale = 1
+        return r.uiImage
+    }
+}
+
+struct PortadaColores: View {
+    let clave: String
+
+    var body: some View {
+        let n = PortadaColor.semilla(clave)
+        let colores = PortadaColor.paletas[n % PortadaColor.paletas.count]
+        let tercero = PortadaColor.paletas[(n / 10) % PortadaColor.paletas.count][0]
+        let angulo = Double(n % 360)
+
+        GeometryReader { geo in
+            let lado = min(geo.size.width, geo.size.height)
+            ZStack {
+                LinearGradient(
+                    colors: colores,
+                    startPoint: UnitPoint(x: 0.5 + 0.5 * cos(angulo * .pi / 180),
+                                          y: 0.5 + 0.5 * sin(angulo * .pi / 180)),
+                    endPoint: UnitPoint(x: 0.5 - 0.5 * cos(angulo * .pi / 180),
+                                        y: 0.5 - 0.5 * sin(angulo * .pi / 180))
+                )
+                Circle()
+                    .fill(tercero.opacity(0.55))
+                    .frame(width: lado * 0.9)
+                    .blur(radius: lado * 0.18)
+                    .offset(x: lado * (n % 2 == 0 ? 0.3 : -0.3),
+                            y: lado * ((n / 2) % 2 == 0 ? 0.3 : -0.3))
+                Image(systemName: "music.note")
+                    .font(.system(size: lado * 0.32, weight: .bold))
+                    .foregroundColor(.white.opacity(0.9))
+                    .shadow(color: .black.opacity(0.25), radius: lado * 0.04)
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+        }
+        .clipped()
+    }
+}
+
 struct PortadaCancion: View {
     let url: String
 
     var body: some View {
+        if url.hasPrefix(PortadaColor.prefijo) {
+            PortadaColores(clave: url)
+        } else {
+            portadaRed
+        }
+    }
+
+    private var portadaRed: some View {
         AsyncImage(url: URL(string: url)) { phase in
             switch phase {
             case .success(let image):
