@@ -1,6 +1,86 @@
 {
   "canciones": [
     {
+      "id": "saidnorzagaray-cristianesparza-venybesame",
+      "titulo": "Ven y Bésame",
+      "artista": "Said Norzagaray X Cristian Esparza",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3268-mxkrsncff668fd.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Said-Norzagaray-Cristian-Esparza---Ven-y-Besame-Video-Oficia-mxkrub496f1290.mp3"
+    },
+    {
+      "id": "tombochio-0a100",
+      "titulo": "0 A 100",
+      "artista": "Tombochio",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3267-mxkrpjln80d559.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tombochio---0-A-100-Official-Video-mxkrqky0426296.mp3"
+    },
+    {
+      "id": "ilimitado-borrachodecochera",
+      "titulo": "Borracho De Cochera",
+      "artista": "Ilimitado",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3264-mxkrgaw79ff9e2.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Borracho-De-Cochera-mxkrglhc9f45e3.mp3"
+    },
+    {
+      "id": "ladiferencia-sinfindelucro",
+      "titulo": "Sin Fin De Lucro",
+      "artista": "La Diferencia",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3263-mxkrbpnz4bba86.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Sin-Fin-De-Lucro---Video-Oficial---LA-DIFERENCIA---DEL-Recor-mxkrgm28649186.mp3"
+    },
+    {
+      "id": "elfantasma-calibre50-borrachodecochera",
+      "titulo": "Borracho De Cochera",
+      "artista": "El Fantasma X Calibre 50",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3266-mxkrgan32f967b.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Fantasma-Calibre-50---Borracho-De-Cochera-Video-Musical-mxkrhyeg75f855.mp3"
+    },
+    {
+      "id": "reyquinto-pesopluma-atravesao",
+      "titulo": "ATRAVESAO",
+      "artista": "Rey Quinto X Peso Pluma",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3261-mxkr6b0e84b50f.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Rey-Quinto-Peso-Pluma---ATRAVESAO-Visualizer-mxkr6iiof38d81.mp3"
+    },
+    {
+      "id": "juanfreer-legionrg-lossuenossetrabajan",
+      "titulo": "Los Sueños Se Trabajan",
+      "artista": "Juan Freer X Legion RG",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3262-mxkr986oe39074.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Juan-Freer-x-Legion-RG---Los-Suenos-Se-Trabajan-Video-Oficia-mxkr9qux25a7b3.mp3"
+    },
+    {
+      "id": "victorvalverde-jrtorres-elmayordelosranas",
+      "titulo": "El Mayor de Los Ranas",
+      "artista": "Victor Valverde X JR Torres",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3260-mxkqxcoe78c767.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Valverde-x-JR-Torres---El-Mayor-de-Los-Ranas-Video-Of-mxkr3l2za2490b.mp3"
+    },
+    {
+      "id": "t3relemento-gerardoortiz-aerolineacarrillo",
+      "titulo": "Aerolínea Carrillo",
+      "artista": "T3R Elemento X Gerardo Ortiz",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3259-mxkqtuvvf70236.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Aerolinea-Carrillo---Video-Oficial---T3R-Elemento-Ft-Gerardo-mxkqtxy085b98b.mp3"
+    },
+    {
+      "id": "claveespecial-mana",
+      "titulo": "MAÑA",
+      "artista": "Clave Especial",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3258-mxkqr1lj8b8fb1.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Clave-Especial---MANA-Video-Oficial-mxkqqt2qcc3b9f.mp3"
+    },
+    {
       "id": "1nonly-freddiedredd-grailed",
       "titulo": "GRAILED",
       "artista": "1nonly X Freddie Dredd",
