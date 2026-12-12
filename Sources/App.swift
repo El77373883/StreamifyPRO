@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @main
 struct StreamifyApp: App {
@@ -20,6 +21,12 @@ struct StreamifyApp: App {
                 }
             }
             .preferredColorScheme(.dark)
+            .onAppear { SuscripcionRegalo.revisarVencimiento() }
+            .onReceive(
+                NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)
+            ) { _ in
+                SuscripcionRegalo.revisarVencimiento()
+            }
         }
     }
 }
