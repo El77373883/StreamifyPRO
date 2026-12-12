@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import AuthenticationServices
 
 // MARK: - CUENTAS REALES (guardadas en tu servidor hypenmedia)
 
@@ -92,6 +93,60 @@ enum CuentaStreamify {
         ]))
     }
 
+    // MARK: Entrar con Google
+
+    /// Abre la ventanita de Google. Regresa la foto de perfil de Google (si hay).
+    @MainActor
+    static func entrarConGoogle() async -> (Resultado, foto: String) {
+        guard let url = URL(string: base + "/auth/google") else {
+            return (.error("Error interno"), "")
+        }
+
+        let regreso: URL? = await withCheckedContinuation { cont in
+            let sesion = ASWebAuthenticationSession(
+                url: url,
+                callbackURLScheme: "streamify"
+            ) { urlRegreso, _ in
+                VentanaLogin.sesionActiva = nil
+                cont.resume(returning: urlRegreso)
+            }
+            VentanaLogin.sesionActiva = sesion // se guarda para que no se cierre sola
+            sesion.presentationContextProvider = VentanaLogin.compartida
+            sesion.prefersEphemeralWebBrowserSession = false
+            if !sesion.start() {
+                VentanaLogin.sesionActiva = nil
+                cont.resume(returning: nil)
+            }
+        }
+
+        guard let regreso,
+              let partes = URLComponents(url: regreso, resolvingAgainstBaseURL: false)
+        else {
+            return (.error("Cancelaste el inicio con Google"), "")
+        }
+
+        func valor(_ nombre: String) -> String {
+            (partes.queryItems?.first { $0.name == nombre }?.value ?? "")
+                .replacingOccurrences(of: "+", with: " ")
+        }
+
+        let error = valor("error")
+        if !error.isEmpty { return (.error(error), "") }
+
+        let tokenNuevo = valor("token")
+        guard !tokenNuevo.isEmpty else {
+            return (.error("No se pudo entrar con Google"), "")
+        }
+
+        UserDefaults.standard.set(tokenNuevo, forKey: claveToken)
+        let r = await procesar(await pedir("GET", "/api/cuenta"))
+        if case .ok = r {
+            return (r, valor("foto"))
+        }
+        UserDefaults.standard.removeObject(forKey: claveToken)
+        return (.error("No se pudo entrar con Google"), "")
+    }
+
     static func cambiarNombre(_ nombre: String) async {
         guard conSesion else { return }
         _ = await procesar(await pedir("PUT", "/api/cuenta", cuerpo: ["nombre": nombre]))
@@ -149,5 +204,18 @@ enum CuentaStreamify {
             d.set(c.vence / 1000, forKey: SuscripcionRegalo.claveVence)
             if planAnterior == "Gratis" { d.set(true, forKey: "streamify_calidad_alta") }
         }
+    }
+}
+
+// Le dice a iOS sobre qué ventana mostrar el inicio con Google
+final class VentanaLogin: NSObject, ASWebAuthenticationPresentationContextProviding {
+    static let compartida = VentanaLogin()
+    static var sesionActiva: ASWebAuthenticationSession?
+
+    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        let escenas = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        return escenas.flatMap { $0.windows }.first { $0.isKeyWindow }
+            ?? escenas.first?.windows.first
+            ?? ASPresentationAnchor()
     }
 }
