@@ -366,7 +366,8 @@ struct ReproductorCompleto: View {
 
             let foto = buscador.recomendaciones.first(where: {
                 $0.artista.localizedCaseInsensitiveContains(nombre)
-            })?.urlPortada ?? cancion?.urlPortada ?? ""
+                    && !$0.urlPortada.hasPrefix(PortadaColor.prefijo)
+            })?.urlPortada ?? "https://archive.org/download/img-2782_202612/IMG_2782.jpeg"
 
             let idEstable = nombre.lowercased().unicodeScalars.reduce(7) {
                 ($0 &* 31 &+ Int($1.value)) & 0x7FFFFFFF
