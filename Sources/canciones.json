@@ -1,6 +1,30 @@
 {
   "canciones": [
     {
+      "id": "yovngchimi-babyfather20",
+      "titulo": "BABY FATHER 2.0",
+      "artista": "YOVNGCHIMI X Myke Towers X Arcángel X Ñengo Flow",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3216-mxkgksjd367a6a.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BABY-FATHER-2-0---YOVNGCHIMI-ft-Myke-Towers-Arcangel-Nengo-F-mxkglbks240623.mp3"
+    },
+    {
+      "id": "slayter-yovngchimi-losgremlins",
+      "titulo": "los gremlins",
+      "artista": "SLAYTER X YOVNGCHIMI",
+      "album": "malas decisiones",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3215-mxkgfngtf7557d.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SLAYTER-YOVNGCHIMI---los-gremlins-Video-Oficial-malas-decisi-mxkggabw028138.mp3"
+    },
+    {
+      "id": "yovngchimi-fdoelinfaltable",
+      "titulo": "FDO EL INFALTABLE",
+      "artista": "YOVNGCHIMI",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3214-mxkgbce419870e.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/YOVNGCHIMI---FDO-EL-INFALTABLE-Official-Video-mxkgc7ty52e16c.mp3"
+    },
+    {
       "id": "titodoublep-entretuyyo",
       "titulo": "ENTRE TU Y YO",
       "artista": "Tito Double P",
