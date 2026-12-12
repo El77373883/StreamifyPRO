@@ -49,6 +49,8 @@ enum SuscripcionRegalo {
         let ok: Bool?
         let plan: String?
         let dias: Int?
+        let vence: Double?
+        let cuenta: CuentaRemota?
         let error: String?
     }
 
@@ -58,11 +60,15 @@ enum SuscripcionRegalo {
     }
 
     static func canjear(_ codigo: String, nombre: String) async -> Resultado {
+        guard CuentaStreamify.conSesion else {
+            return .error("Inicia sesión para canjear tu código.")
+        }
         guard let url = URL(string: urlCanjear) else { return .error("Error interno") }
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
         req.timeoutInterval = 20
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue("Bearer \(CuentaStreamify.token)", forHTTPHeaderField: "Authorization")
         req.httpBody = try? JSONSerialization.data(withJSONObject: [
             "codigo": codigo,
             "nombre": nombre,
@@ -72,9 +78,12 @@ enum SuscripcionRegalo {
         do {
             let (data, _) = try await URLSession.shared.data(for: req)
             let r = try JSONDecoder().decode(Respuesta.self, from: data)
-            if r.ok == true, let plan = r.plan, let dias = r.dias {
-                let vence = await MainActor.run { aplicar(plan: plan, dias: dias) }
-                return .exito(plan: plan, vence: vence)
+            if r.ok == true, let cuenta = r.cuenta {
+                await MainActor.run { CuentaStreamify.aplicar(cuenta) }
+                return .exito(
+                    plan: cuenta.plan,
+                    vence: Date(timeIntervalSince1970: cuenta.vence / 1000)
+                )
             }
             return .error(r.error ?? "No se pudo canjear el código")
         } catch {
@@ -209,7 +218,7 @@ struct CanjearCodigoView: View {
             }
             .disabled(!codigoCompleto || cargando)
 
-            Text("Cada código se puede usar una sola vez y dura 1 mes. Si ya tienes el mismo plan, se suman los días.")
+            Text("Cada código se puede usar una sola vez y dura 1 mes. Se guarda en tu cuenta, así que sirve en cualquier iPhone donde entres. Si ya tienes el mismo plan, se suman los días.")
                 .font(.caption)
                 .foregroundColor(.gray)
                 .multilineTextAlignment(.center)
