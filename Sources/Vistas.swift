@@ -735,6 +735,7 @@ struct BuscarView: View {
 
     @State private var termino = ""
     @State private var mostrarArtista: Artista?
+    @FocusState private var tecladoActivo: Bool
 
     var body: some View {
         NavigationStack {
@@ -755,6 +756,21 @@ struct BuscarView: View {
                         .foregroundColor(.white)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
+                        .focused($tecladoActivo)
+                        .submitLabel(.search)
+                        .onSubmit {
+                            // Botón "Buscar" del teclado: busca y cierra el teclado
+                            buscador.buscar(termino)
+                            tecladoActivo = false
+                        }
+
+                        if tecladoActivo {
+                            Button("Listo") {
+                                tecladoActivo = false
+                            }
+                            .font(.subheadline.bold())
+                            .foregroundColor(.green)
+                        }
 
                         if !termino.isEmpty {
                             Button {
@@ -948,6 +964,7 @@ struct BuscarView: View {
                 .padding(.vertical, 15)
             }
             .background(Color.black)
+            .scrollDismissesKeyboard(.immediately)
             .onChange(of: termino) { nuevoValor in
                 buscador.buscar(nuevoValor)
             }
