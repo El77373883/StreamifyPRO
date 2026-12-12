@@ -184,6 +184,46 @@ struct RegistroStreamify: View {
                     .pickerStyle(.segmented)
                     .onChange(of: modoEntrar) { _ in error = "" }
 
+                    // ENTRAR CON GOOGLE
+
+                    Button {
+                        entrarConGoogle()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Text("G")
+                                .font(.system(size: 22, weight: .heavy, design: .rounded))
+                                .foregroundStyle(
+                                    LinearGradient(
+                                        colors: [
+                                            Color(red: 0.26, green: 0.52, blue: 0.96),
+                                            Color(red: 0.92, green: 0.26, blue: 0.21),
+                                            Color(red: 0.98, green: 0.74, blue: 0.02),
+                                            Color(red: 0.20, green: 0.66, blue: 0.33)
+                                        ],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                            Text("Continuar con Google")
+                                .font(.headline)
+                                .foregroundColor(.black)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.white)
+                        .clipShape(Capsule())
+                    }
+                    .disabled(cargando)
+
+                    HStack {
+                        Rectangle().fill(Color.white.opacity(0.15)).frame(height: 1)
+                        Text("o con tu correo")
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                            .fixedSize()
+                        Rectangle().fill(Color.white.opacity(0.15)).frame(height: 1)
+                    }
+
                     // CORREO Y CONTRASEÑA
 
                     VStack(spacing: 12) {
@@ -489,6 +529,29 @@ struct RegistroStreamify: View {
                 case .sesionVencida:
                     error = "Correo o contraseña incorrectos"
                 }
+            }
+        }
+    }
+
+    private func entrarConGoogle() {
+        error = ""
+        cargando = true
+        Task { @MainActor in
+            let (r, foto) = await CuentaStreamify.entrarConGoogle()
+            cargando = false
+            switch r {
+            case .ok:
+                if avatarData.isEmpty && !foto.isEmpty {
+                    avatarURL = foto
+                } else if avatarData.isEmpty && avatarURL.isEmpty {
+                    avatarURL = avataresStreamify[0].url
+                }
+                terminosAceptados = true
+                registrado = true
+            case .error(let mensaje):
+                if !mensaje.contains("Cancelaste") { error = mensaje }
+            case .sesionVencida:
+                error = "No se pudo entrar con Google"
             }
         }
     }
