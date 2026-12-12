@@ -1,6 +1,46 @@
 {
   "canciones": [
     {
+      "id": "natanaelcano-gabitoballesteros-cuernoazulado",
+      "titulo": "Cuerno Azulado",
+      "artista": "Natanael Cano X Gabito Ballesteros",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3277-mxkswnhz8117b8.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano-ft-Gabito-Ballesteros---Cuerno-Azulado-La-canc-mxkswr688ecfb5.mp3"
+    },
+    {
+      "id": "grupofirme-herenciadegrandes-amordeantes",
+      "titulo": "Amor De Antes",
+      "artista": "Grupo Firme X Herencia De Grandes",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3276-mxkst95ucde457.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Firme---Herencia-de-Grandes---Amor-De-Antes-Video-Ofic-mxksteuce7b11b.mp3"
+    },
+    {
+      "id": "herenciadegrandes-noregreses",
+      "titulo": "No Regreses",
+      "artista": "Herencia De Grandes",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3275-mxksrcr3166faf.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Herencia-De-Grandes---No-Regreses-Official-Video-mxksrfwf935106.mp3"
+    },
+    {
+      "id": "herenciadegrandes-fugadeljefe",
+      "titulo": "Fuga Del Jefe",
+      "artista": "Herencia De Grandes",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3274-mxksnz745cc2ec.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fuga-Del-Jefe--Herencia-De-Grandes-Letra-mxkso3t1553067.mp3"
+    },
+    {
+      "id": "herenciadegrandes-yaborracho",
+      "titulo": "Ya Borracho",
+      "artista": "Herencia De Grandes",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3273-mxkslsrf8b93c3.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Herencia-De-Grandes---Ya-Borracho-Official-Video-mxkslw2a95a72f.mp3"
+    },
+    {
       "id": "elrabbanito-codiciado-cheers",
       "titulo": "Cheers",
       "artista": "El Rabbanito X Codiciado",
@@ -9,9 +49,9 @@
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cheers---Video-Oficial---El-Rabbanito-y-Codiciado---DEL-Reco-mxksf3vzcbb698.mp3"
     },
     {
-      "id": "lamedusa",
+      "id": "grupoaztteca-lamedusa",
       "titulo": "La Medusa",
-      "artista": "",
+      "artista": "Grupo Aztteca",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3271-mxks6jbhcd3888.webp",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Medusa-mxksbylee5f432.mp3"
