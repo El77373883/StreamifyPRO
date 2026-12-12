@@ -17,6 +17,7 @@ targets:
       properties:
         UIBackgroundModes:
           - audio
+        NSPhotoLibraryAddUsageDescription: "Streamify guarda en tus fotos los videos e imágenes de canciones que compartes."
 
     settings:
       base:
