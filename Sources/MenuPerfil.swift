@@ -294,6 +294,7 @@ struct TuTopView: View {
 
     @State private var pestana: PestanaTop = .escuchadas
     @State private var imagenCompartir: UIImage?
+    @State private var turnoImagen = 0
 
     @AppStorage("streamify_nombre") private var nombre = "Usuario Streamify"
 
@@ -458,19 +459,27 @@ struct TuTopView: View {
     // Crea la imagen de la tarjeta para compartir (historias, WhatsApp, etc.)
     @MainActor
     private func generarImagen() {
-        let filas: [(String, String)]
+        let filas: [FilaTop]
         let subtitulo: String
+        var redondas = false
 
         switch pestana {
         case .escuchadas:
             subtitulo = "Mis canciones más escuchadas"
-            filas = reproductor.topCanciones(5).map { ($0.cancion.titulo, $0.cancion.artista) }
+            filas = reproductor.topCanciones(5).map {
+                FilaTop(titulo: $0.cancion.titulo, detalle: $0.cancion.artista, foto: $0.cancion.urlPortada)
+            }
         case .favoritas:
             subtitulo = "Mis canciones favoritas"
-            filas = reproductor.favoritos.prefix(5).map { ($0.titulo, $0.artista) }
+            filas = reproductor.favoritos.prefix(5).map {
+                FilaTop(titulo: $0.titulo, detalle: $0.artista, foto: $0.urlPortada)
+            }
         case .artistas:
             subtitulo = "Mis artistas más escuchados"
-            filas = reproductor.topArtistas(5).map { ($0.nombre, "\($0.veces) reproducciones") }
+            redondas = true
+            filas = reproductor.topArtistas(5).map {
+                FilaTop(titulo: $0.nombre, detalle: "\($0.veces) reproducciones", foto: $0.foto)
+            }
         }
 
         guard !filas.isEmpty else {
@@ -478,23 +487,55 @@ struct TuTopView: View {
             return
         }
 
-        let tarjeta = TarjetaTopCompartir(
-            nombre: nombre,
-            subtitulo: subtitulo,
-            filas: filas
-        )
-        let renderer = ImageRenderer(content: tarjeta)
-        renderer.scale = 3
-        imagenCompartir = renderer.uiImage
+        func dibujar(_ fotos: [String: UIImage]) {
+            let tarjeta = TarjetaTopCompartir(
+                nombre: nombre,
+                subtitulo: subtitulo,
+                filas: filas,
+                fotos: fotos,
+                redondas: redondas
+            )
+            let renderer = ImageRenderer(content: tarjeta)
+            renderer.scale = 3
+            imagenCompartir = renderer.uiImage
+        }
+
+        // Primero sin fotos (sale al instante) y luego con las fotos descargadas
+        dibujar([:])
+        turnoImagen += 1
+        let turno = turnoImagen
+
+        Task {
+            var fotos: [String: UIImage] = [:]
+            for fila in filas where fotos[fila.foto] == nil {
+                guard !fila.foto.hasPrefix(PortadaColor.prefijo),
+                      let url = URL(string: fila.foto),
+                      let respuesta = try? await URLSession.shared.data(from: url),
+                      let img = UIImage(data: respuesta.0) else { continue }
+                fotos[fila.foto] = img
+            }
+            await MainActor.run {
+                guard turno == turnoImagen, !fotos.isEmpty else { return }
+                dibujar(fotos)
+            }
+        }
     }
 }
 
 // MARK: - TARJETA PARA COMPARTIR TU TOP
 
+struct FilaTop {
+    let titulo: String
+    let detalle: String
+    let foto: String
+}
+
 struct TarjetaTopCompartir: View {
     let nombre: String
     let subtitulo: String
-    let filas: [(String, String)]
+    let filas: [FilaTop]
+    var fotos: [String: UIImage] = [:]
+    var redondas = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -518,19 +559,26 @@ struct TarjetaTopCompartir: View {
 
             VStack(alignment: .leading, spacing: 14) {
                 ForEach(Array(filas.enumerated()), id: \.offset) { i, fila in
-                    HStack(alignment: .firstTextBaseline, spacing: 14) {
+                    HStack(alignment: .center, spacing: 12) {
                         Text("\(i + 1)")
-                            .font(.system(size: 30, weight: .heavy))
+                            .font(.system(size: 26, weight: .heavy))
                             .foregroundColor(.white)
-                            .frame(width: 34, alignment: .leading)
+                            .frame(width: 26, alignment: .leading)
+
+                        foto(fila.foto)
+                            .frame(width: 54, height: 54)
+                            .clipShape(
+                                RoundedRectangle(cornerRadius: redondas ? 27 : 8)
+                            )
+                            .shadow(color: .black.opacity(0.5), radius: 4, y: 2)
 
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(fila.0)
-                                .font(.system(size: 20, weight: .bold))
+                            Text(fila.titulo)
+                                .font(.system(size: 18, weight: .bold))
                                 .foregroundColor(.white)
                                 .lineLimit(1)
-                            Text(fila.1)
-                                .font(.system(size: 14, weight: .medium))
+                            Text(fila.detalle)
+                                .font(.system(size: 13, weight: .medium))
                                 .foregroundColor(.white.opacity(0.75))
                                 .lineLimit(1)
                         }
@@ -554,6 +602,23 @@ struct TarjetaTopCompartir: View {
                 endPoint: .bottomTrailing
             )
         )
+    }
+
+    @ViewBuilder
+    private func foto(_ url: String) -> some View {
+        if let img = fotos[url] {
+            Image(uiImage: img)
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+        } else if url.hasPrefix(PortadaColor.prefijo) {
+            PortadaColores(clave: url)
+        } else {
+            ZStack {
+                Color(white: 0.2)
+                Image(systemName: "music.note")
+                    .foregroundColor(.green)
+            }
+        }
     }
 }
 
