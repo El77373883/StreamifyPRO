@@ -668,6 +668,23 @@ class Reproductor: ObservableObject {
         cola.remove(atOffsets: absolutos)
     }
 
+    /// Tocar una canción en una lista: si ya es la que suena, pausa/reanuda.
+    func tocar(_ cancion: Cancion, de canciones: [Cancion]) {
+        if cancionActual?.clave == cancion.clave {
+            alternarPlayPausa()
+        } else {
+            reproducir(cancion, de: canciones)
+        }
+    }
+
+    func tocar(_ cancion: Cancion) {
+        if cancionActual?.clave == cancion.clave {
+            alternarPlayPausa()
+        } else {
+            reproducir(cancion)
+        }
+    }
+
     func reproducir(_ cancion: Cancion, de canciones: [Cancion]) {
         cola = canciones
 
