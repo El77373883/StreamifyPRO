@@ -1,6 +1,46 @@
 {
   "canciones": [
     {
+      "id": "titodoublep-entretuyyo",
+      "titulo": "ENTRE TU Y YO",
+      "artista": "Tito Double P",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3211-mxkfbzh1e648df.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ENTRE-TU-Y-YO---Tito-Double-P-Video-Oficial-mxkfbrtv2e8d0c.mp3"
+    },
+    {
+      "id": "titodoublep-porsusbesos",
+      "titulo": "Por Sus Besos",
+      "artista": "Tito Double P",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3212-mxkfe6nca9d6ba.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Por-Sus-Besos---Tito-Double-P-Video-Oficial-mxkfe9mle8c6cb.mp3"
+    },
+    {
+      "id": "titodoublep-francia",
+      "titulo": "FRANCIA",
+      "artista": "Tito Double P",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3210-mxkf85744e99d4.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FRANCIA---Tito-Double-P-Lyric-Video-mxkf98z468f958.mp3"
+    },
+    {
+      "id": "titodoublep-ellokeron",
+      "titulo": "El Lokeron",
+      "artista": "Tito Double P",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3209-mxkf4svwe81d9f.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Lokeron-Video-Oficial---Tito-Double-P-mxkf5xqu5dea93.mp3"
+    },
+    {
+      "id": "titodoublep-tattoo",
+      "titulo": "Tattoo",
+      "artista": "Tito Double P",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3208-mxkezop62c8255.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tattoo---Tito-Double-P-Video-Oficial-mxkezw8d0e3c8c.mp3"
+    },
+    {
       "id": "regulomolina-oscarmaydon-netonvega-canasteo",
       "titulo": "Canasteo",
       "artista": "Regulo Molina X Oscar Maydon X Neton Vega",
@@ -445,7 +485,7 @@
       "titulo": "FUNK ABNORMAL (Slowed)",
       "artista": "",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3204-mxkepm7sad27e2.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FUNK-ABNORMAL-SLOWED-mxijob3oe131cb.mp3"
     },
     {
@@ -453,7 +493,7 @@
       "titulo": "right here",
       "artista": "Lil Peep X Horse Head",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3194-mxkeab3sb8bf95.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---right-here-feat-Horse-Head-Official-Audio-mxijoj3y14f25d.mp3"
     },
     {
@@ -477,7 +517,7 @@
       "titulo": "ash kaashh",
       "artista": "1nonly X lilbubblegum",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3193-mxkeabb741a247.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1nonly-x-lilbubblegum---ash-kaashh-prod-nategoyard-mxijp2jhb0890a.mp3"
     },
     {
@@ -485,7 +525,7 @@
       "titulo": "Arms Around You",
       "artista": "XXXTENTACION X Lil Pump X Maluma X Swae Lee",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3196-mxkeaai2ef14ee.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION-Lil-Pump---Arms-Around-You-feat-Maluma-Swae-Lee-mxijoltcd8dc20.mp3"
     },
     {
@@ -493,7 +533,7 @@
       "titulo": "Por Mi México (Remix)",
       "artista": "Lefty SM X Santa Fe Klan X Dharius X C-Kan",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3195-mxkeaala2029e8.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Por-Mi-Mexico-Remix---Lefty-SM-Santa-Fe-Klan-Dharius-C-Kan-M-mxijp2xq101b98.mp3"
     },
     {
@@ -509,7 +549,7 @@
       "titulo": "Serpiente Veneno",
       "artista": "Kidd Keo X Ele A El Dominio",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3205-mxkeqj3afea7d6.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Serpiente-Veneno-feat-Ele-A-El-Dominio-Official-V-mxijpfql83f9d7.mp3"
     },
     {
@@ -517,7 +557,7 @@
       "titulo": "The Brightside",
       "artista": "Lil Peep",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3207-mxketlvm4fbb8e.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---The-Brightside-mxijq1ai50b487.mp3"
     },
     {
@@ -525,7 +565,7 @@
       "titulo": "Tío Rico",
       "artista": "Millonario X Aleman",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3206-mxkerk0s909d9e.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MILLONARIO-FT-ALEMAN---TIO-RICO-TRAPYNOLLORES-mxijrvo75338c4.mp3"
     },
     {
@@ -629,7 +669,7 @@
       "titulo": "Boss",
       "artista": "Lil Pump",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3202-mxkemo3k969d30.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Boss-Official-Music-Video-mxij7jrh6c0d55.mp3"
     },
     {
@@ -645,7 +685,7 @@
       "titulo": "Tan Mal",
       "artista": "Duki X Lucho SSJ X Salastkbron",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3117-mxjhaf1oa52ac7.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Lucho-SSJ-Salastkbron---Tan-Mal-mxij7udz0d7b56.mp3"
     },
     {
@@ -685,7 +725,7 @@
       "titulo": "UN X100TO",
       "artista": "Grupo Frontera X Bad Bunny",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3200-mxkei4ql4e9fbf.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Frontera-x-Bad-Bunny---UN-X100TO-Video-Oficial-mxij8qlj68550f.mp3"
     },
     {
@@ -709,7 +749,7 @@
       "titulo": "Don Dimadon",
       "artista": "Oscar Maydon X Remp X Victor Mendivil",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3197-mxkedr1pe76cdc.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Oscar-Maydon-x-Remp-x-Victor-Mendivil---Don-Dimadon-Official-mxij9c0i648e68.mp3"
     },
     {
@@ -725,7 +765,7 @@
       "titulo": "CHAMBEA",
       "artista": "Bad Bunny",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3198-mxkef9492ec28c.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---CHAMBEA-Video-Oficial-mxij9gfb52fcfb.mp3"
     },
     {
@@ -749,7 +789,7 @@
       "titulo": "D Rose",
       "artista": "Lil Pump",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3203-mxkenwyra1cab2.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---D-Rose-Official-Music-Video-mxij9vgxfccd80.mp3"
     },
     {
@@ -757,7 +797,7 @@
       "titulo": "GIVENCHY",
       "artista": "Duki",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3199-mxkegkd9fba36e.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---GIVENCHY-Video-Oficial-mxija5f35846be.mp3"
     },
     {
@@ -765,7 +805,7 @@
       "titulo": "Volver Al Futuro",
       "artista": "Oscar Maydon X Junior H",
       "album": "Sencillo",
-      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3201-mxkejtwwabdef7.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Oscar-Maydon-x-Junior-H---Volver-Al-Futuro-Official-Video-mxijag8y5cd10d.mp3"
     },
     {
