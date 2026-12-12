@@ -1,6 +1,38 @@
 {
   "canciones": [
     {
+      "id": "elrabbanito-codiciado-cheers",
+      "titulo": "Cheers",
+      "artista": "El Rabbanito X Codiciado",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3272-mxkseltv5b1501.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cheers---Video-Oficial---El-Rabbanito-y-Codiciado---DEL-Reco-mxksf3vzcbb698.mp3"
+    },
+    {
+      "id": "lamedusa",
+      "titulo": "La Medusa",
+      "artista": "",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3271-mxks6jbhcd3888.webp",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Medusa-mxksbylee5f432.mp3"
+    },
+    {
+      "id": "grupoaztteca-lacitafresita",
+      "titulo": "La Cita Fresita",
+      "artista": "Grupo Aztteca",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3269-mxks30aaa04516.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Cita-Fresita---Grupo-Aztteca-Lyric-Video-mxks4z53726f09.mp3"
+    },
+    {
+      "id": "grupoaztteca-luisrconriquez-oscarmaydon-lacitafresita2",
+      "titulo": "La Cita Fresita 2",
+      "artista": "Grupo Aztteca X Luis R Conriquez X Oscar Maydon",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3270-mxks301l7b80f8.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Aztteca-Luis-R-Conriquez-Oscar-Maydon---La-Cita-Fresit-mxks4ytp8a3d94.mp3"
+    },
+    {
       "id": "saidnorzagaray-cristianesparza-venybesame",
       "titulo": "Ven y Bésame",
       "artista": "Said Norzagaray X Cristian Esparza",
