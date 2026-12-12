@@ -2186,6 +2186,11 @@ struct PlanesStreamify: View {
     @AppStorage("streamify_calidad_alta")
     private var calidadAlta = false
 
+    @AppStorage(SuscripcionRegalo.claveVence)
+    private var venceRegalo: Double = 0
+
+    @State private var mostrarCanjear = false
+
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
@@ -2199,6 +2204,47 @@ struct PlanesStreamify: View {
 
                 Text("Tu plan actual: \(plan)")
                     .foregroundColor(.gray)
+
+                if plan != "Gratis", venceRegalo > 0 {
+                    Text("Activo hasta el \(SuscripcionRegalo.textoFecha(Date(timeIntervalSince1970: venceRegalo)))")
+                        .font(.subheadline.bold())
+                        .foregroundColor(.green)
+                }
+
+                Button {
+                    mostrarCanjear = true
+                } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: "gift.fill")
+                            .font(.title2)
+                            .foregroundColor(.black)
+                            .frame(width: 48, height: 48)
+                            .background(Color.green)
+                            .clipShape(Circle())
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Canjear código de regalo")
+                                .font(.headline)
+                                .foregroundColor(.white)
+                            Text("Activa Premium o Familiar con tu tarjeta")
+                                .font(.caption)
+                                .foregroundColor(.gray)
+                        }
+
+                        Spacer()
+
+                        Image(systemName: "chevron.right")
+                            .foregroundColor(.gray)
+                    }
+                    .padding()
+                    .background(Color(white: 0.13))
+                    .clipShape(RoundedRectangle(cornerRadius: 18))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 18)
+                            .stroke(Color.green.opacity(0.6), lineWidth: 1.5)
+                    }
+                }
+                .buttonStyle(.plain)
 
                 tarjetaPlan(
                     nombre: "Gratis",
@@ -2246,6 +2292,10 @@ struct PlanesStreamify: View {
         }
         .background(Color.black)
         .navigationTitle("Planes")
+        .onAppear { SuscripcionRegalo.revisarVencimiento() }
+        .sheet(isPresented: $mostrarCanjear) {
+            CanjearCodigoView()
+        }
     }
 
     private func tarjetaPlan(
@@ -2298,11 +2348,13 @@ struct PlanesStreamify: View {
                     .padding(.top, 4)
             } else {
                 Button {
-                    plan = nombre
-                    if nombre == "Premium" || nombre == "Familiar" {
-                        calidadAlta = true
-                    } else {
+                    if nombre == "Gratis" {
+                        plan = nombre
                         calidadAlta = false
+                        venceRegalo = 0
+                    } else {
+                        // Los planes de pago se activan con una tarjeta de regalo
+                        mostrarCanjear = true
                     }
                 } label: {
                     Text(nombre == "Gratis" ? "Cambiar a Gratis" : "Suscribirme a \(nombre)")
