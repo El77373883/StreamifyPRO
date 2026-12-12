@@ -1,6 +1,86 @@
 {
   "canciones": [
     {
+      "id": "natanaelcano-poramarteasi",
+      "titulo": "Por Amarte Así",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3286-mxktqpaj9a48c8.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/6-Natanael-Cano---Por-Amarte-Asi-Lyric-Video-mxktjthjb5ec24.mp3"
+    },
+    {
+      "id": "disfrutolomalo",
+      "titulo": "Disfruto Lo Malo",
+      "artista": "",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3285-mxktpo6be2d1dd.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Disfruto-Lo-Malo-mxktk1aqb382b6.mp3"
+    },
+    {
+      "id": "natanaelcano-blancanieves",
+      "titulo": "Blancanieves",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3284-mxkto4jcc6ca87.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Blancanieves-Official-Video-mxktl1r15dfa75.mp3"
+    },
+    {
+      "id": "natanaelcano-morritas",
+      "titulo": "Morritas",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3283-mxktjj5yaebe6f.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Morritas-Official-Video-mxktkifg04968a.mp3"
+    },
+    {
+      "id": "natanaelcano-diamantes",
+      "titulo": "Diamantes",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3282-mxktd6l76be2e5.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Diamantes-Official-Video-mxktcxwr77837a.mp3"
+    },
+    {
+      "id": "natanaelcano-masaltasquebajadas",
+      "titulo": "Más Altas Que Bajadas",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3277-mxkswnhz8117b8.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Mas-Altas-Que-Bajadas-mxktcy5w5a988d.mp3"
+    },
+    {
+      "id": "natanaelcano-arriba",
+      "titulo": "Arriba",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3281-mxkt8imeccb5d2.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Arriba-Official-Video-mxkt9hk5cd17fe.mp3"
+    },
+    {
+      "id": "natanaelcano-marazul",
+      "titulo": "Mar Azul",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3280-mxkt6dycf6efd7.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Mar-Azul-Official-Video-mxkt6i4x183759.mp3"
+    },
+    {
+      "id": "natanaelcano-omevoyotevas",
+      "titulo": "O Me Voy O Te Vas",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3279-mxkt47l7393728.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---O-Me-Voy-O-Te-Vas-Official-Video-mxkt4bbp432aa9.mp3"
+    },
+    {
+      "id": "gabitoballesteros-natanaelcano-presidente",
+      "titulo": "PRESIDENTE",
+      "artista": "Gabito Ballesteros X Natanael Cano X Luis R Conriquez X Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3278-mxkt1mk092fd73.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/PRESIDENTE-Video-Oficial---Gabito-Ballesteros-Natanael-Cano--mxkt1rax7a6f3c.mp3"
+    },
+    {
       "id": "natanaelcano-gabitoballesteros-cuernoazulado",
       "titulo": "Cuerno Azulado",
       "artista": "Natanael Cano X Gabito Ballesteros",
