@@ -1174,7 +1174,14 @@ struct ReproductorCompleto: View {
         .modifier(TraduccionLetra(mostrar: $mostrarTraduccion, texto: letraPlana))
         .sheet(isPresented: $mostrarTarjetaCancion) {
             if let cancion {
-                CompartirCancionView(cancion: cancion)
+                CompartirCancionView(
+                    cancion: cancion,
+                    inicioSugerido: reproductor.progreso * reproductor.duracion,
+                    duracionCancion: reproductor.duracion,
+                    alEscuchar: {
+                        if reproductor.reproduciendo { reproductor.pausar() }
+                    }
+                )
             }
         }
     }
