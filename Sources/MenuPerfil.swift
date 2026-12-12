@@ -52,7 +52,7 @@ struct BarraSuperiorInicio: View {
 // MARK: - MENÚ LATERAL (al tocar tu foto)
 
 enum DestinoMenu: String, Identifiable {
-    case perfil, plan, estadisticas, recientes, meGusta, configuracion, personalizacion
+    case perfil, plan, regalo, estadisticas, recientes, meGusta, configuracion, personalizacion
     var id: String { rawValue }
 }
 
@@ -147,6 +147,10 @@ struct MenuLateralView: View {
                     alElegir(.plan)
                 }
 
+                fila("Canjear código de regalo", icono: "gift.fill") {
+                    alElegir(.regalo)
+                }
+
                 fila("Personalización", icono: "paintbrush.pointed.fill", etiqueta: PlanStreamify(plan).esDePago ? nil : "Premium") {
                     alElegir(.personalizacion)
                 }
@@ -218,6 +222,8 @@ struct DestinoMenuView: View {
                     PerfilStreamify(nombre: $nombre, correo: $correo)
                 case .plan:
                     PlanesStreamify(plan: $plan)
+                case .regalo:
+                    CanjearCodigoView(propiaNavegacion: false)
                 case .estadisticas:
                     TuTopView(reproductor: reproductor)
                 case .recientes:
