@@ -1,6 +1,246 @@
 {
   "canciones": [
     {
+      "id": "janglack-enelinfierno",
+      "titulo": "En el Infierno",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3344-mxl2c8io18d0af.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/En-el-Infierno-mxl2d6sn69807d.mp3"
+    },
+    {
+      "id": "janglack-elquintero",
+      "titulo": "El Quintero",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3343-mxl2a358a5857a.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Quintero-mxl2apkadbef09.mp3"
+    },
+    {
+      "id": "janglack-eltatav2",
+      "titulo": "El Tata V2",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3342-mxl27zlsb49045.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Tata-V2-mxl28ci0317293.mp3"
+    },
+    {
+      "id": "janglack-eltartas",
+      "titulo": "El Tartas",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3341-mxl259ha93cad2.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Tartas-mxl261ms4f8f35.mp3"
+    },
+    {
+      "id": "janglack-eltata",
+      "titulo": "El Tata",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3340-mxl23bz85eb7ee.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Tata-mxl23eu6e2ce30.mp3"
+    },
+    {
+      "id": "janglack-elnegro",
+      "titulo": "El Negro",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3339-mxl1xsdz41d625.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Negro-mxl21llr36f9fc.mp3"
+    },
+    {
+      "id": "bryantmyers-anuelaa-gangaremix",
+      "titulo": "Gan-Ga (Remix)",
+      "artista": "Bryant Myers X Anuel AA",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3338-mxl0ok2v3b4209.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers-x-Anuel-AA---Gan-Ga-Remix-Official-Music-Video-mxl0puutb76a34.mp3"
+    },
+    {
+      "id": "bryantmyers-esclavaremix",
+      "titulo": "Esclava (Remix)",
+      "artista": "Bryant Myers X Anonimus X Anuel AA X Almighty",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3337-mxl0jo8h8f2839.webp",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Esclava-Remix-mxl0jqxtc6c5c0.mp3"
+    },
+    {
+      "id": "bryantmyers-comopanas",
+      "titulo": "Como Panas",
+      "artista": "Bryant Myers",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3336-mxl0fsi5d74e3d.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Como-Panas-Official-Lyric-Video-mxl0g5d2e55f91.mp3"
+    },
+    {
+      "id": "bryantmyers-burlao",
+      "titulo": "Burlao",
+      "artista": "Bryant Myers",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3335-mxl0dvzp58f5ab.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Burlao-Video-Oficial-mxl0dzki205799.mp3"
+    },
+    {
+      "id": "bryantmyers-badbunny-unratitomas",
+      "titulo": "Un Ratito Más",
+      "artista": "Bryant Myers X Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3334-mxl0c4ok3028b7.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Un-Ratito-Mas-ft-Bad-Bunny-Video-Oficial-mxl0c9ob4e5ce0.mp3"
+    },
+    {
+      "id": "bryantmyers-lowkey",
+      "titulo": "Lowkey",
+      "artista": "Bryant Myers",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3333-mxl098qu822296.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Lowkey-Official-Music-Video-mxl0a2n6e321e7.mp3"
+    },
+    {
+      "id": "losparna-yahirsaldivar-elaferrafter",
+      "titulo": "El Aferrafter",
+      "artista": "Los Parna X Yahir Saldivar X El Cash X MC Win",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3332-mxl07m7z2ed622.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Aferrafter---Los-Parna-Ft-Yahir-Saldivar-El-Cash-y-MC-Win-mxl07sap954e70.mp3"
+    },
+    {
+      "id": "yahirsaldivar-losparna-enunamancha",
+      "titulo": "En Una Mancha",
+      "artista": "Yahir Saldivar X Los Parna",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3331-mxl04hiy8fb14a.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/En-Una-Mancha---Yahir-Saldivar-Feat-Los-Parna-Video-Oficial-mxl04k9410e9a0.mp3"
+    },
+    {
+      "id": "lachimichanga",
+      "titulo": "La Chimichanga",
+      "artista": "",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3330-mxl00uk855bcf5.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LA-CHIMICHANGA-SC-9-VIDEO-OFICIAL-mxl010cj71fca5.mp3"
+    },
+    {
+      "id": "santafeklan-yahirsaldivar-alaorden",
+      "titulo": "A La Orden",
+      "artista": "Santa Fe Klan X Yahir Saldivar",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3329-mxkzyk83596407.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SANTA-FE-KLAN-YAHIR-SALDIVAR---A-LA-ORDEN-Video-Oficial-mxkzzvxi96e0f1.mp3"
+    },
+    {
+      "id": "lupillorivera-aleman-santafeklan-breal-snoopdogg-grandesligas",
+      "titulo": "Grandes Ligas",
+      "artista": "Lupillo Rivera X Aleman X Santa Fe Klan X B-Real X Snoop Dogg",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3328-mxkzx9sp16caf0.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lupillo-Rivera-Aleman-Santa-Fe-Klan-B-Real-Snoop-Dogg---Gran-mxkzxe00c78f8f.mp3"
+    },
+    {
+      "id": "fuerzaregida-pesopluma-igualitoamiapa",
+      "titulo": "Igualito A Mi Apá",
+      "artista": "Fuerza Regida X Peso Pluma",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3327-mxkzudfu5be2a0.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fuerza-Regida-X-Peso-Pluma---Igualito-A-Mi-Apa-Oficial-Video-mxkzuits6bc702.mp3"
+    },
+    {
+      "id": "yg-tyga-jonz-goloko",
+      "titulo": "Go Loko",
+      "artista": "YG X Tyga X Jon Z",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3326-mxkzo7slaffaff.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/YG---Go-Loko-ft-Tyga-Jon-Z-mxkzobm14d6ca3.mp3"
+    },
+    {
+      "id": "kiddtetoon-diegosmith-illuminati",
+      "titulo": "Illuminati",
+      "artista": "Kidd Tetoon X Diego Smith",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3325-mxkzlle2509199.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Illuminati---Kidd-Tetoon-feat-Diego-Smith-Video-Oficial-mxkzlpq3cd04cd.mp3"
+    },
+    {
+      "id": "ndkobi-ritorukai-belicogang",
+      "titulo": "Bélico Gang",
+      "artista": "ND Kobi X Ritorukai",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3324-mxkzhih73c199e.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Belico-Gang-feat-ndkobiakajustinbieber-rit0rukai542-Visualiz-mxkzhxduc4aad6.mp3"
+    },
+    {
+      "id": "ndkobi-youngaleexx-ritorukai-dimelowpro-alucin",
+      "titulo": "Alucin",
+      "artista": "ND Kobi X Young Aleexx X Ritorukai X Dimelow Pro",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3323-mxkzetv6ced84f.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ND-Kobi---Alucin-feat-Young-Aleexx-Ritorukai-Dimelow-Pro-mxkzf47teb9330.mp3"
+    },
+    {
+      "id": "tiagz-fuerzaregida-elalfa-tacataremix",
+      "titulo": "TACATA (Remix)",
+      "artista": "Tiagz X Fuerza Regida X El Alfa",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3322-mxkzbu9jaf0570.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tiagz-X-Fuerza-Regida-X-El-Alfa---TACATA-REMIX-Official-Vide-mxkzc4e37fe33f.mp3"
+    },
+    {
+      "id": "elalfa-pesopluma-plebada",
+      "titulo": "Plebada",
+      "artista": "El Alfa X Peso Pluma",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3321-mxkz9jcn3df53e.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EL-ALFA-X-Peso-Pluma---Plebada-Video-Oficial-mxkz9mms6a5353.mp3"
+    },
+    {
+      "id": "punto40-marcianeke-minimini",
+      "titulo": "Mini Mini",
+      "artista": "Punto40 X Marcianeke",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3320-mxkz5k14a1a56c.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Mini-Mini---Punto40-Marcianeke-Official-Video-mxkz6symf47d45.mp3"
+    },
+    {
+      "id": "superiority-towy-osquel-beltito-lean",
+      "titulo": "LEAN",
+      "artista": "Superiority X Towy X Osquel X Beltito X Sammy & Falsetto",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3318-mxkz3j1g922314.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LEAN---Superiority-x-Towy-x-Osquel-x-Beltito-x-Sammy-x-False-mxkz3o8ya0c58f.mp3"
+    },
+    {
+      "id": "postmalone-21savage-rockstar",
+      "titulo": "rockstar",
+      "artista": "Post Malone X 21 Savage",
+      "album": "beerbongs & bentleys",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3317-mxkz0vwve51aeb.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Post-Malone---rockstar-Official-Music-Video-ft-21-Savage-mxkz141p6def23.mp3"
+    },
+    {
+      "id": "titodoublep-netonvega-linda",
+      "titulo": "LINDA",
+      "artista": "Tito Double P X Neton Vega",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3316-mxkywr058cc688.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LINDA-Video-Oficial---Tito-Double-P-Neton-Vega-mxkyyd9h3a13e5.mp3"
+    },
+    {
+      "id": "mikywoodz-badbunny-estamosclear",
+      "titulo": "Estamos Clear",
+      "artista": "Miky Woodz X Bad Bunny",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3315-mxkyuea90fbb91.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Miky-Woodz-Bad-Bunny---Estamos-Clear-Video-Oficial-mxkyuk1f3870f5.mp3"
+    },
+    {
+      "id": "juniorh-natanaelcano-pasoenculiacan",
+      "titulo": "Paso En Culiacán",
+      "artista": "Junior H X Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3314-mxkyseqgc151cd.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Paso-En-Culiacan-mxkysksd5516c8.mp3"
+    },
+    {
       "id": "victormendivil-fes",
       "titulo": "FES",
       "artista": "Victor Mendivil",
