@@ -2401,6 +2401,34 @@ struct PlanesStreamify: View {
                         .foregroundColor(.green)
                 }
 
+                Link(destination: URL(string: "https://hypenmedia.duckdns.org/tienda")!) {
+                    HStack(spacing: 14) {
+                        Image(systemName: "cart.fill")
+                            .font(.title2)
+                            .foregroundColor(.black)
+                            .frame(width: 48, height: 48)
+                            .background(Color.white)
+                            .clipShape(Circle())
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Comprar tarjeta de regalo")
+                                .font(.headline)
+                                .foregroundColor(.white)
+                            Text("Paga con Mercado Pago y recibe tu código")
+                                .font(.caption)
+                                .foregroundColor(.gray)
+                        }
+
+                        Spacer()
+
+                        Image(systemName: "arrow.up.right")
+                            .foregroundColor(.gray)
+                    }
+                    .padding()
+                    .background(Color(white: 0.13))
+                    .clipShape(RoundedRectangle(cornerRadius: 18))
+                }
+
                 Button {
                     mostrarCanjear = true
                 } label: {
@@ -2451,7 +2479,7 @@ struct PlanesStreamify: View {
 
                 tarjetaPlan(
                     nombre: "Premium",
-                    precio: "$99 MXN / mes",
+                    precio: "$80 MXN / mes",
                     subtitulo: "Plan individual de pago sin límites ni anuncios",
                     icono: "crown.fill",
                     beneficios: [
@@ -2466,7 +2494,7 @@ struct PlanesStreamify: View {
 
                 tarjetaPlan(
                     nombre: "Familiar",
-                    precio: "$149 MXN / mes",
+                    precio: "$180 MXN / mes",
                     subtitulo: "Plan de pago para compartir en familia",
                     icono: "person.2.fill",
                     beneficios: [
