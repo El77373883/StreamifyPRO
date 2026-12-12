@@ -53,7 +53,7 @@ class Buscador: ObservableObject {
                 titulo: titulo,
                 artista: artista,
                 album: album,
-                urlPortada: urlPortada,
+                urlPortada: PortadaColor.para(url: urlPortada, titulo: titulo, artista: artista),
                 urlAudio: urlAudio,
                 urlVideo: urlVideo,
                 desfaseLetra: desfaseLetra
@@ -387,7 +387,9 @@ class Buscador: ObservableObject {
 
                 let imagen = imagenDelArtista(
                     nombre,
-                    imagenPredeterminada: cancion.urlPortada
+                    imagenPredeterminada: deEste.first(where: {
+                        !$0.urlPortada.hasPrefix(PortadaColor.prefijo)
+                    })?.urlPortada ?? "https://archive.org/download/img-2782_202612/IMG_2782.jpeg"
                 )
 
                 lista.append(
