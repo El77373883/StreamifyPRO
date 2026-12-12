@@ -11,6 +11,8 @@ struct CuentaRemota: Decodable {
     let plan: String
     let vence: Double      // milisegundos (0 = sin vencimiento)
     let creado: Double?
+    let conContrasena: Bool?
+    let conGoogle: Bool?
 }
 
 enum CuentaStreamify {
@@ -147,6 +149,39 @@ enum CuentaStreamify {
         return (.error("No se pudo entrar con Google"), "")
     }
 
+    // MARK: Cancelar plan y borrar cuenta
+
+    /// Regresa la cuenta a Gratis. Devuelve un mensaje si hubo error.
+    static func cancelarPlan() async -> String? {
+        switch await procesar(await pedir("POST", "/api/cuenta/cancelar-plan")) {
+        case .ok: return nil
+        case .error(let m): return m
+        case .sesionVencida:
+            await MainActor.run { cerrarSesionLocal() }
+            return "Tu sesión se venció. Vuelve a entrar."
+        }
+    }
+
+    /// Borra la cuenta para siempre. Devuelve un mensaje si hubo error.
+    static func borrarCuenta(contrasena: String) async -> String? {
+        let (resp, codigo) = await pedir("POST", "/api/cuenta/borrar", cuerpo: ["contrasena": contrasena])
+        guard let resp else { return "Sin conexión. Revisa tu internet e intenta otra vez." }
+        if resp.ok == true {
+            await MainActor.run {
+                cerrarSesionLocal()
+                let d = UserDefaults.standard
+                d.removeObject(forKey: "streamify_nombre")
+                d.removeObject(forKey: "streamify_correo")
+                d.removeObject(forKey: "streamify_avatar_url")
+                d.removeObject(forKey: "streamify_avatar_data")
+                d.removeObject(forKey: "streamify_con_contrasena")
+            }
+            return nil
+        }
+        if codigo == 401 { await MainActor.run { cerrarSesionLocal() } }
+        return resp.error ?? "No se pudo borrar la cuenta"
+    }
+
     static func cambiarNombre(_ nombre: String) async {
         guard conSesion else { return }
         _ = await procesar(await pedir("PUT", "/api/cuenta", cuerpo: ["nombre": nombre]))
@@ -192,6 +227,7 @@ enum CuentaStreamify {
         let d = UserDefaults.standard
         d.set(c.nombre, forKey: "streamify_nombre")
         d.set(c.correo, forKey: "streamify_correo")
+        d.set(c.conContrasena ?? true, forKey: "streamify_con_contrasena")
 
         let planAnterior = d.string(forKey: "streamify_plan") ?? "Gratis"
         let plan = ["Premium", "Familiar"].contains(c.plan) ? c.plan : "Gratis"
