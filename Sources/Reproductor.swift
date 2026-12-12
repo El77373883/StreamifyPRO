@@ -1066,6 +1066,18 @@ class Reproductor: ObservableObject {
         duracionInformada = 0
         refrescarInfoBloqueo()
 
+        if cancion.urlPortada.hasPrefix(PortadaColor.prefijo) {
+            let clave = cancion.urlPortada
+            Task { @MainActor [weak self] in
+                guard let self,
+                      self.cancionActual?.clave == cancion.clave,
+                      let imagen = PortadaColor.imagen(clave) else { return }
+                self.portadaBloqueo = MPMediaItemArtwork(boundsSize: imagen.size) { _ in imagen }
+                self.refrescarInfoBloqueo()
+            }
+            return
+        }
+
         guard let url = URL(string: cancion.urlPortada) else { return }
 
         URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
