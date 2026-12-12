@@ -2109,6 +2109,15 @@ struct PerfilStreamify: View {
     @Binding var correo: String
 
     @State private var confirmarSalir = false
+    @State private var confirmarCancelar = false
+    @State private var confirmarBorrar = false
+    @State private var contrasenaBorrar = ""
+    @State private var trabajando = false
+    @State private var mensajeError = ""
+
+    @AppStorage("streamify_plan") private var plan = "Gratis"
+    @AppStorage(SuscripcionRegalo.claveVence) private var venceRegalo: Double = 0
+    @AppStorage("streamify_con_contrasena") private var conContrasena = true
 
     @AppStorage("streamify_avatar_url")
     private var avatarURL = ""
@@ -2160,15 +2169,93 @@ struct PerfilStreamify: View {
                     .foregroundColor(.secondary)
             }
 
+            Section("Tu plan") {
+                HStack {
+                    Text("Plan actual")
+                    Spacer()
+                    Text(plan).foregroundColor(.green).bold()
+                }
+
+                if plan != "Gratis" {
+                    if venceRegalo > 0 {
+                        HStack {
+                            Text("Vence")
+                            Spacer()
+                            Text(SuscripcionRegalo.textoFecha(Date(timeIntervalSince1970: venceRegalo)))
+                                .foregroundColor(.secondary)
+                        }
+                    }
+
+                    Button(role: .destructive) {
+                        confirmarCancelar = true
+                    } label: {
+                        if trabajando {
+                            ProgressView()
+                        } else {
+                            Label("Cancelar plan", systemImage: "xmark.circle")
+                        }
+                    }
+                    .disabled(trabajando)
+                }
+            }
+
             Section {
                 Button(role: .destructive) {
                     confirmarSalir = true
                 } label: {
                     Label("Cerrar sesión", systemImage: "rectangle.portrait.and.arrow.right")
                 }
+
+                Button(role: .destructive) {
+                    contrasenaBorrar = ""
+                    confirmarBorrar = true
+                } label: {
+                    Label("Borrar mi cuenta", systemImage: "trash")
+                }
+                .disabled(trabajando)
+            } footer: {
+                if !mensajeError.isEmpty {
+                    Text(mensajeError).foregroundColor(.red)
+                }
             }
         }
         .navigationTitle("Editar perfil")
+        .confirmationDialog(
+            "¿Cancelar tu plan \(plan)?",
+            isPresented: $confirmarCancelar,
+            titleVisibility: .visible
+        ) {
+            Button("Sí, cancelar mi plan", role: .destructive) {
+                trabajando = true
+                mensajeError = ""
+                Task { @MainActor in
+                    mensajeError = await CuentaStreamify.cancelarPlan() ?? ""
+                    trabajando = false
+                }
+            }
+            Button("No, conservarlo", role: .cancel) { }
+        } message: {
+            Text("Regresarás al plan Gratis ahora mismo y perderás los días que te quedan. No se puede deshacer.")
+        }
+        .alert("¿Borrar tu cuenta?", isPresented: $confirmarBorrar) {
+            if conContrasena {
+                SecureField("Tu contraseña", text: $contrasenaBorrar)
+            }
+            Button("Borrar para siempre", role: .destructive) {
+                trabajando = true
+                mensajeError = ""
+                let pass = contrasenaBorrar
+                Task { @MainActor in
+                    mensajeError = await CuentaStreamify.borrarCuenta(contrasena: pass) ?? ""
+                    trabajando = false
+                }
+            }
+            Button("Cancelar", role: .cancel) { }
+        } message: {
+            Text(conContrasena
+                 ? "Se borran tu cuenta, tu plan y tus datos. No se puede deshacer. Escribe tu contraseña para confirmar."
+                 : "Se borran tu cuenta, tu plan y tus datos. No se puede deshacer.")
+        }
         .onDisappear {
             let n = nombre.trimmingCharacters(in: .whitespaces)
             if !n.isEmpty { Task { await CuentaStreamify.cambiarNombre(n) } }
