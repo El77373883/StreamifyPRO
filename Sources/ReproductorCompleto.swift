@@ -271,6 +271,7 @@ struct ReproductorCompleto: View {
     @State private var mostrarSelectorPlaylist = false
     @State private var mostrarCola = false
     @State private var mostrarTraduccion = false
+    @State private var mostrarTarjetaCancion = false
     @State private var mostrarPersonalizacion = false
 
     // Personalización Premium del título
@@ -581,7 +582,7 @@ struct ReproductorCompleto: View {
                                 Image(systemName: "square.and.arrow.up")
                                     .font(.title3)
                                     .frame(width: 30)
-                                Text("Compartir")
+                                Text("Compartir enlace")
                                 Spacer()
                             }
                             .foregroundColor(.white)
@@ -590,6 +591,11 @@ struct ReproductorCompleto: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                    }
+
+                    // Compartir como tarjeta (imagen para historias / WhatsApp)
+                    filaOpcion("Compartir como tarjeta", icono: "photo.on.rectangle.angled", color: .green) {
+                        despuesDeCerrarOpciones { mostrarTarjetaCancion = true }
                     }
 
                     // Letra: traducir (iOS 17.4 o más nuevo) y pantalla completa
@@ -1166,6 +1172,11 @@ struct ReproductorCompleto: View {
             PersonalizacionPremiumView(reproductor: reproductor)
         }
         .modifier(TraduccionLetra(mostrar: $mostrarTraduccion, texto: letraPlana))
+        .sheet(isPresented: $mostrarTarjetaCancion) {
+            if let cancion {
+                CompartirCancionView(cancion: cancion)
+            }
+        }
     }
 
     // MARK: HOJA DE ARTISTAS (al tocar el título o los nombres)
