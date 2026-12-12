@@ -1,6 +1,14 @@
 {
   "canciones": [
     {
+      "id": "1nonly-freddiedredd-grailed",
+      "titulo": "GRAILED",
+      "artista": "1nonly X Freddie Dredd",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3254-mxkpi6io71f6bf.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1nonly---GRAILED-feat-Freddie-Dredd-Official-Music-Video-mxkpi9snff8899.mp3"
+    },
+    {
       "id": "yovngchimi-babyfather20",
       "titulo": "BABY FATHER 2.0",
       "artista": "YOVNGCHIMI X Myke Towers X Arcángel X Ñengo Flow",
