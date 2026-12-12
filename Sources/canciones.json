@@ -1,6 +1,158 @@
 {
   "canciones": [
     {
+      "id": "victormendivil-fes",
+      "titulo": "FES",
+      "artista": "Victor Mendivil",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3309-mxkwqssiab30be.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil---FES-Visualizer-mxkwrfv696ae58.mp3"
+    },
+    {
+      "id": "omarcamacho-reyquinto-parka",
+      "titulo": "Parka",
+      "artista": "Omar Camacho X Rey Quinto",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3308-mxkwn6jg4c98f3.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho-Rey-Quinto---Parka-Lyric-Video-mxkwpxgld612ff.mp3"
+    },
+    {
+      "id": "omarcamacho-kingofwatches",
+      "titulo": "King of Watches",
+      "artista": "Omar Camacho",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3308-mxkwn6jg4c98f3.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho---King-of-Watches-Lyric-Video-mxkwo4xrf26a13.mp3"
+    },
+    {
+      "id": "omarcamacho-dreamerhats",
+      "titulo": "Dreamer Hats",
+      "artista": "Omar Camacho",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3307-mxkwltqdaeecd6.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho---Dreamer-Hats-Video-Oficial-mxkwlw983952fe.mp3"
+    },
+    {
+      "id": "thatmexicanot-paulwall-drodi-johnnydang",
+      "titulo": "Johnny Dang",
+      "artista": "That Mexican OT X Paul Wall X Drodi",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3306-mxkwkakk67d9ab.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/That-Mexican-OT---Johnny-Dang-feat-Paul-Wall-Drodi-Official--mxkwke66a85272.mp3"
+    },
+    {
+      "id": "santafeklan-calibre50-betosierra-cuidandoelterritorio",
+      "titulo": "Cuidando El Territorio",
+      "artista": "Santa Fe Klan X Calibre 50 X Beto Sierra",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3305-mxkwgniy49946c.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Santa-Fe-Klan-x-Calibre-50-x-Beto-Sierra---Cuidando-El-Terri-mxkwgq59a2a02b.mp3"
+    },
+    {
+      "id": "grupomarcaregistrada-ceromiedo",
+      "titulo": "Cero Miedo",
+      "artista": "Grupo Marca Registrada",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3304-mxkwek2da8fe14.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Cero-Miedo-Official-Video-mxkwewqs09f36f.mp3"
+    },
+    {
+      "id": "grupomarcaregistrada-eldoctor",
+      "titulo": "El Doctor",
+      "artista": "Grupo Marca Registrada",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3303-mxkwc4bje99b40.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marca-Registrada---El-Doctor-Corridos-2022-mxkwctgzbbf224.mp3"
+    },
+    {
+      "id": "grupomarcaregistrada-alexfavela-joaquinmedina-elovrga",
+      "titulo": "ELOVRGA",
+      "artista": "Grupo Marca Registrada X Alex Favela X Joaquín Medina",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3301-mxkw9e5j7cb38c.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada-x-Alex-Favela-x-Joaquin-Medina---Elov-mxkw9ih2f02ee2.mp3"
+    },
+    {
+      "id": "grupomarcaregistrada-solomedejaste",
+      "titulo": "Solo Me Dejaste",
+      "artista": "Grupo Marca Registrada",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3300-mxkw6oji0a253a.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Solo-Me-Dejaste-Official-Video-mxkw83l06326dc.mp3"
+    },
+    {
+      "id": "grupomarcaregistrada-elcomerciante-envivo",
+      "titulo": "El Comerciante (En Vivo)",
+      "artista": "Grupo Marca Registrada",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3299-mxkw4emv2d8ef2.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marca-Registrada---El-Comerciante-Live-mxkw58wwd0a6ad.mp3"
+    },
+    {
+      "id": "grupomarcaregistrada-sifuerafacil",
+      "titulo": "Si Fuera Fácil",
+      "artista": "Grupo Marca Registrada",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3298-mxkw2ls60c0f5e.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Si-Fuera-Facil-Official-Video-mxkw2quzb5f28a.mp3"
+    },
+    {
+      "id": "grupomarcaregistrada-hoytodocambio",
+      "titulo": "Hoy Todo Cambió",
+      "artista": "Grupo Marca Registrada",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3297-mxkvzqscbf0337.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Hoy-Todo-Cambio-Official-Video-mxkw0hqo726d5a.mp3"
+    },
+    {
+      "id": "grupomarcaregistrada-intro",
+      "titulo": "Intro (THE GOAT)",
+      "artista": "Grupo Marca Registrada",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3296-mxkvy5955fee66.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Intro-THE-GOAT-Official-Audio-mxkvy9r1326838.mp3"
+    },
+    {
+      "id": "elrabbanito-laformula",
+      "titulo": "La Fórmula",
+      "artista": "El Rabbanito",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3295-mxkvvha2e79d51.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Formula---Video-Oficial---El-Rabbanito---DEL-Records-2026-mxkvvsbp4c6b0f.mp3"
+    },
+    {
+      "id": "elrabbanito-dandyhats",
+      "titulo": "Dandy Hats",
+      "artista": "El Rabbanito",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3294-mxkvsxyu45f692.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dandy-Hats---Video-Oficial---El-Rabbanito---DEL-Records-2026-mxkvuhbteed223.mp3"
+    },
+    {
+      "id": "elrabbanito-elbrilla",
+      "titulo": "El Brilla",
+      "artista": "El Rabbanito",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3272-mxkseltv5b1501.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Brilla---Visualizer---El-Rabbanito---DEL-Records-2026-mxkvredo901d39.mp3"
+    },
+    {
+      "id": "grupoferoz-elfish",
+      "titulo": "El Fish",
+      "artista": "Grupo Feroz",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3293-mxkvnwzi346349.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Fish-mxkvo8ztbe4bc6.mp3"
+    },
+    {
+      "id": "lostucanesdetijuana-lachona",
+      "titulo": "La Chona",
+      "artista": "Los Tucanes De Tijuana",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3292-mxkvk8h77d0945.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Chona---Los-Tucanes-De-Tijuana-Clasicos-de-Los-Tucanes-mxkvkl6teb3982.mp3"
+    },
+    {
       "id": "travisscott-stargazing",
       "titulo": "STARGAZING",
       "artista": "Travis Scott",
