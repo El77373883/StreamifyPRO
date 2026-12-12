@@ -2019,10 +2019,17 @@ struct CuentaView: View {
                 }
                 .preferredColorScheme(.dark)
             }
-            .alert("Streamify", isPresented: $mostrarAviso) {
-                Button("Entendido", role: .cancel) { }
+            .confirmationDialog(
+                "¿Cerrar sesión?",
+                isPresented: $mostrarAviso,
+                titleVisibility: .visible
+            ) {
+                Button("Cerrar sesión", role: .destructive) {
+                    CuentaStreamify.cerrarSesion()
+                }
+                Button("Cancelar", role: .cancel) { }
             } message: {
-                Text("Esta versión todavía no tiene un sistema de inicio de sesión conectado.")
+                Text("Tu plan se queda guardado en tu cuenta. Vuelve a entrar con tu correo o con Google cuando quieras.")
             }
         }
     }
@@ -2352,7 +2359,7 @@ struct PrivacidadStreamify: View {
                     systemImage: "lock.fill"
                 )
 
-                Text("La autenticación y la administración de datos en la nube todavía no están implementadas.")
+                Text("Tu cuenta se guarda en el servidor de Streamify con contraseña cifrada. Puedes cancelar tu plan o borrar tu cuenta en Editar perfil.")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
