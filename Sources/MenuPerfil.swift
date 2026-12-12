@@ -264,9 +264,9 @@ struct RecientesView: View {
             } else {
                 ForEach(reproductor.recientes) { cancion in
                     Button {
-                        reproductor.reproducir(cancion, de: reproductor.recientes)
+                        reproductor.tocar(cancion, de: reproductor.recientes)
                     } label: {
-                        FilaCancion(cancion: cancion)
+                        FilaCancion(cancion: cancion, reproductor: reproductor)
                     }
                 }
             }
