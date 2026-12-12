@@ -72,15 +72,19 @@ struct InicioStreamify: View {
     @AppStorage("streamify_registrado")
     private var registrado = false
 
+    @AppStorage(CuentaStreamify.claveToken)
+    private var token = ""
+
     var body: some View {
         Group {
-            if registrado {
+            if registrado && !token.isEmpty {
                 MainView()
             } else {
                 RegistroStreamify()
             }
         }
         .animation(.easeInOut, value: registrado)
+        .animation(.easeInOut, value: token)
     }
 }
 
@@ -102,7 +106,15 @@ struct RegistroStreamify: View {
     @AppStorage("streamify_terminos_aceptados")
     private var terminosAceptados = false
 
+    @AppStorage("streamify_correo")
+    private var correoGuardado = ""
+
     @State private var nombre = ""
+    @State private var correo = ""
+    @State private var contrasena = ""
+    @State private var verContrasena = false
+    @State private var modoEntrar = false
+    @State private var cargando = false
     @State private var avatarElegido = 1
     @State private var aceptarTerminos = false
     @State private var mostrarTerminos = false
@@ -153,13 +165,74 @@ struct RegistroStreamify: View {
                     // BIENVENIDA
 
                     VStack(spacing: 8) {
-                        Text("¡Bienvenido a Streamify!")
+                        Text(modoEntrar ? "¡Qué bueno verte!" : "¡Bienvenido a Streamify!")
                             .font(.system(size: 27, weight: .bold))
                             .multilineTextAlignment(.center)
 
-                        Text("Crea tu perfil y comienza a disfrutar.")
+                        Text(modoEntrar
+                             ? "Entra con tu correo y contraseña."
+                             : "Crea tu cuenta y comienza a disfrutar.")
                             .foregroundColor(.gray)
                     }
+
+                    // CREAR CUENTA / ENTRAR
+
+                    Picker("", selection: $modoEntrar) {
+                        Text("Crear cuenta").tag(false)
+                        Text("Ya tengo cuenta").tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .onChange(of: modoEntrar) { _ in error = "" }
+
+                    // CORREO Y CONTRASEÑA
+
+                    VStack(spacing: 12) {
+                        HStack {
+                            Image(systemName: "envelope.fill")
+                                .foregroundColor(.green)
+                                .frame(width: 22)
+
+                            TextField("Correo electrónico", text: $correo)
+                                .keyboardType(.emailAddress)
+                                .textContentType(.username)
+                                .textInputAutocapitalization(.never)
+                                .autocorrectionDisabled()
+                                .foregroundColor(.white)
+                        }
+                        .padding()
+                        .background(Color(white: 0.13))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+
+                        HStack {
+                            Image(systemName: "lock.fill")
+                                .foregroundColor(.green)
+                                .frame(width: 22)
+
+                            Group {
+                                if verContrasena {
+                                    TextField("Contraseña (mínimo 6)", text: $contrasena)
+                                } else {
+                                    SecureField("Contraseña (mínimo 6)", text: $contrasena)
+                                }
+                            }
+                            .textContentType(modoEntrar ? .password : .newPassword)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .foregroundColor(.white)
+
+                            Button {
+                                verContrasena.toggle()
+                            } label: {
+                                Image(systemName: verContrasena ? "eye.slash.fill" : "eye.fill")
+                                    .foregroundColor(.gray)
+                            }
+                        }
+                        .padding()
+                        .background(Color(white: 0.13))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+
+                    if !modoEntrar {
 
                     // NOMBRE
 
@@ -313,6 +386,8 @@ struct RegistroStreamify: View {
                     }
                     .tint(.green)
 
+                    } // fin solo para crear cuenta
+
                     if !error.isEmpty {
                         Text(error)
                             .foregroundColor(.red)
@@ -324,16 +399,23 @@ struct RegistroStreamify: View {
                     Button {
                         crearCuenta()
                     } label: {
-                        Text("CREAR MI CUENTA")
-                            .font(.headline.bold())
-                            .foregroundColor(.black)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.green)
-                            .clipShape(Capsule())
+                        ZStack {
+                            if cargando {
+                                ProgressView().tint(.black)
+                            } else {
+                                Text(modoEntrar ? "ENTRAR" : "CREAR MI CUENTA")
+                                    .font(.headline.bold())
+                            }
+                        }
+                        .foregroundColor(.black)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.green)
+                        .clipShape(Capsule())
                     }
+                    .disabled(cargando)
 
-                    Text("Tu perfil se guardará en este iPhone.")
+                    Text("Tu cuenta y tu plan se guardan en Streamify: entra desde cualquier iPhone con tu correo.")
                         .font(.caption)
                         .foregroundColor(.gray)
                         .padding(.bottom, 25)
@@ -345,30 +427,76 @@ struct RegistroStreamify: View {
             TerminosStreamify()
                 .preferredColorScheme(.dark)
         }
+        .onAppear(perform: rellenarDatos)
     }
 
     private func crearCuenta() {
         let nombreLimpio = nombre.trimmingCharacters(in: .whitespacesAndNewlines)
+        let correoLimpio = correo.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        error = ""
 
-        guard !nombreLimpio.isEmpty else {
-            error = "Escribe tu nombre para continuar."
+        guard correoLimpio.contains("@"), correoLimpio.contains(".") else {
+            error = "Escribe un correo válido."
             return
         }
 
-        guard aceptarTerminos else {
-            error = "Debes aceptar los términos y condiciones."
+        guard contrasena.count >= 6 else {
+            error = "La contraseña debe tener al menos 6 caracteres."
             return
         }
 
-        if avatarData.isEmpty {
-            avatarURL = avataresStreamify.first {
-                $0.id == avatarElegido
-            }?.url ?? avataresStreamify[0].url
+        if !modoEntrar {
+            guard !nombreLimpio.isEmpty else {
+                error = "Escribe tu nombre para continuar."
+                return
+            }
+
+            guard aceptarTerminos else {
+                error = "Debes aceptar los términos y condiciones."
+                return
+            }
+
+            if avatarData.isEmpty {
+                avatarURL = avataresStreamify.first {
+                    $0.id == avatarElegido
+                }?.url ?? avataresStreamify[0].url
+            }
         }
 
-        nombreGuardado = nombreLimpio
-        terminosAceptados = true
-        registrado = true
+        cargando = true
+        let pass = contrasena
+        let entrar = modoEntrar
+
+        Task {
+            let r: CuentaStreamify.Resultado
+            if entrar {
+                r = await CuentaStreamify.entrar(correo: correoLimpio, contrasena: pass)
+            } else {
+                r = await CuentaStreamify.registrar(nombre: nombreLimpio, correo: correoLimpio, contrasena: pass)
+            }
+
+            await MainActor.run {
+                cargando = false
+                switch r {
+                case .ok:
+                    if avatarData.isEmpty && avatarURL.isEmpty {
+                        avatarURL = avataresStreamify[0].url
+                    }
+                    terminosAceptados = true
+                    registrado = true
+                case .error(let mensaje):
+                    error = mensaje
+                case .sesionVencida:
+                    error = "Correo o contraseña incorrectos"
+                }
+            }
+        }
+    }
+
+    /// Si ya tenías perfil en este iPhone (antes de las cuentas), se rellena tu nombre
+    private func rellenarDatos() {
+        if nombre.isEmpty { nombre = nombreGuardado }
+        if correo.isEmpty { correo = correoGuardado }
     }
 }
 
@@ -391,7 +519,7 @@ struct TerminosStreamify: View {
                              "Streamify permite explorar y reproducir contenido musical disponible mediante las fuentes integradas en la aplicación. El usuario se compromete a utilizarla de forma responsable y legal.")
 
                     apartado("2. Cuenta y perfil",
-                             "El nombre y la imagen elegidos se guardan localmente en el dispositivo. Esta versión no cuenta con sincronización entre dispositivos ni autenticación mediante servidores.")
+                             "Tu cuenta (nombre, correo y plan) se guarda de forma segura en el servidor de Streamify para que puedas entrar desde cualquier dispositivo. Tu contraseña se guarda cifrada. Tu foto de perfil se queda en tu dispositivo.")
 
                     apartado("3. Fotografías",
                              "El usuario es responsable de contar con autorización para utilizar las fotografías que seleccione como imagen de perfil.")
@@ -400,7 +528,7 @@ struct TerminosStreamify: View {
                              "Los derechos de las canciones, grabaciones, portadas y demás contenidos pertenecen a sus respectivos titulares. Streamify no transfiere la propiedad de dichos contenidos.")
 
                     apartado("5. Privacidad",
-                             "La información del perfil de esta versión se almacena en el dispositivo. El comportamiento de servicios externos depende de sus propios proveedores y políticas.")
+                             "Solo guardamos tu nombre, correo y plan para que tu cuenta funcione. No vendemos ni compartimos tus datos. El comportamiento de servicios externos depende de sus propios proveedores y políticas.")
 
                     apartado("6. Disponibilidad",
                              "La aplicación puede cambiar, actualizarse o dejar de ofrecer determinadas funciones. No se garantiza la disponibilidad permanente de fuentes externas.")
