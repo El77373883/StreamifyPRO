@@ -2108,6 +2108,8 @@ struct PerfilStreamify: View {
     @Binding var nombre: String
     @Binding var correo: String
 
+    @State private var confirmarSalir = false
+
     @AppStorage("streamify_avatar_url")
     private var avatarURL = ""
 
@@ -2132,10 +2134,18 @@ struct PerfilStreamify: View {
                 .padding(.vertical, 10)
 
                 TextField("Nombre de usuario", text: $nombre)
+                    .onSubmit {
+                        let n = nombre
+                        Task { await CuentaStreamify.cambiarNombre(n) }
+                    }
 
-                TextField("Correo electrónico", text: $correo)
-                    .keyboardType(.emailAddress)
-                    .textInputAutocapitalization(.never)
+                HStack {
+                    Text("Correo")
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Text(correo.isEmpty ? "—" : correo)
+                        .foregroundColor(.secondary)
+                }
             }
 
             Section("Tu fotografía") {
@@ -2145,12 +2155,35 @@ struct PerfilStreamify: View {
             }
 
             Section {
-                Text("Tus cambios se guardan automáticamente en este dispositivo.")
+                Text("Tu nombre, correo y plan se guardan en tu cuenta de Streamify.")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
+
+            Section {
+                Button(role: .destructive) {
+                    confirmarSalir = true
+                } label: {
+                    Label("Cerrar sesión", systemImage: "rectangle.portrait.and.arrow.right")
+                }
+            }
         }
         .navigationTitle("Editar perfil")
+        .onDisappear {
+            let n = nombre.trimmingCharacters(in: .whitespaces)
+            if !n.isEmpty { Task { await CuentaStreamify.cambiarNombre(n) } }
+        }
+        .confirmationDialog(
+            "¿Cerrar sesión?",
+            isPresented: $confirmarSalir,
+            titleVisibility: .visible
+        ) {
+            Button("Cerrar sesión", role: .destructive) {
+                CuentaStreamify.cerrarSesion()
+            }
+        } message: {
+            Text("Tu plan se queda guardado en tu cuenta. Vuelve a entrar con tu correo cuando quieras.")
+        }
     }
 }
 
@@ -2410,23 +2443,26 @@ struct PlanesStreamify: View {
                     .frame(maxWidth: .infinity)
                     .padding(.top, 4)
             } else {
+                if nombre == "Gratis" {
+                    // El plan de pago se acaba solo cuando vence
+                    Text("Tu plan regresa a Gratis cuando se vence")
+                        .font(.caption)
+                        .foregroundColor(.gray)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 4)
+                } else {
                 Button {
-                    if nombre == "Gratis" {
-                        plan = nombre
-                        calidadAlta = false
-                        venceRegalo = 0
-                    } else {
-                        // Los planes de pago se activan con una tarjeta de regalo
-                        mostrarCanjear = true
-                    }
+                    // Los planes de pago se activan con una tarjeta de regalo
+                    mostrarCanjear = true
                 } label: {
-                    Text(nombre == "Gratis" ? "Cambiar a Gratis" : "Suscribirme a \(nombre)")
+                    Text("Suscribirme a \(nombre)")
                         .font(.headline)
                         .foregroundColor(.black)
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(Color.green)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
                 }
             }
         }
