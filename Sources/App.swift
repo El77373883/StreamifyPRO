@@ -21,11 +21,15 @@ struct StreamifyApp: App {
                 }
             }
             .preferredColorScheme(.dark)
-            .onAppear { SuscripcionRegalo.revisarVencimiento() }
+            .onAppear {
+                SuscripcionRegalo.revisarVencimiento()
+                CuentaStreamify.sincronizar()
+            }
             .onReceive(
                 NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)
             ) { _ in
                 SuscripcionRegalo.revisarVencimiento()
+                CuentaStreamify.sincronizar()
             }
         }
     }
