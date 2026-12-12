@@ -429,9 +429,9 @@ struct InicioView: View {
                         } else {
                             ForEach(reproductor.favoritos) { cancion in
                                 Button {
-                                    reproductor.reproducir(cancion, de: reproductor.favoritos)
+                                    reproductor.tocar(cancion, de: reproductor.favoritos)
                                 } label: {
-                                    FilaCancion(cancion: cancion)
+                                    FilaCancion(cancion: cancion, reproductor: reproductor)
                                         .padding(.horizontal)
                                 }
                                 .buttonStyle(.plain)
@@ -709,9 +709,9 @@ struct FavoritosView: View {
                 Section("\(reproductor.favoritos.count) canciones") {
                     ForEach(reproductor.favoritos) { cancion in
                         Button {
-                            reproductor.reproducir(cancion, de: reproductor.favoritos)
+                            reproductor.tocar(cancion, de: reproductor.favoritos)
                         } label: {
-                            FilaCancion(cancion: cancion)
+                            FilaCancion(cancion: cancion, reproductor: reproductor)
                         }
                     }
                     .onDelete { indices in
@@ -867,7 +867,7 @@ struct BuscarView: View {
 
                             ForEach(cancionesMostrar) { cancion in
                                 Button {
-                                    reproductor.reproducir(
+                                    reproductor.tocar(
                                         cancion,
                                         de: cancionesMostrar
                                     )
@@ -882,7 +882,9 @@ struct BuscarView: View {
                                         VStack(alignment: .leading, spacing: 5) {
                                             Text(cancion.titulo)
                                                 .font(.headline)
-                                                .foregroundColor(.white)
+                                                .foregroundColor(
+                                                    reproductor.cancionActual?.clave == cancion.clave ? .green : .white
+                                                )
                                                 .lineLimit(1)
 
                                             TextoVerificado(cancion.artista)
@@ -893,9 +895,8 @@ struct BuscarView: View {
 
                                         Spacer()
 
-                                        Image(systemName: "play.circle.fill")
+                                        EstadoFila(cancion: cancion, reproductor: reproductor)
                                             .font(.title)
-                                            .foregroundColor(.green)
                                     }
                                     .padding(.horizontal)
                                 }
@@ -915,7 +916,7 @@ struct BuscarView: View {
 
                             ForEach(buscador.relacionadas) { cancion in
                                 Button {
-                                    reproductor.reproducir(
+                                    reproductor.tocar(
                                         cancion,
                                         de: buscador.relacionadas
                                     )
@@ -930,7 +931,9 @@ struct BuscarView: View {
                                         VStack(alignment: .leading, spacing: 5) {
                                             Text(cancion.titulo)
                                                 .font(.headline)
-                                                .foregroundColor(.white)
+                                                .foregroundColor(
+                                                    reproductor.cancionActual?.clave == cancion.clave ? .green : .white
+                                                )
                                                 .lineLimit(1)
 
                                             TextoVerificado(cancion.artista)
@@ -941,9 +944,8 @@ struct BuscarView: View {
 
                                         Spacer()
 
-                                        Image(systemName: "play.circle.fill")
+                                        EstadoFila(cancion: cancion, reproductor: reproductor)
                                             .font(.title)
-                                            .foregroundColor(.green)
                                     }
                                     .padding(.horizontal)
                                 }
@@ -1148,7 +1150,7 @@ struct PerfilArtistaView: View {
                     id: \.element.id
                 ) { indice, cancion in
                     Button {
-                        reproductor.reproducir(
+                        reproductor.tocar(
                             cancion,
                             de: buscador.cancionesArtista
                         )
@@ -1177,8 +1179,7 @@ struct PerfilArtistaView: View {
 
                             Spacer()
 
-                            Image(systemName: "play.circle.fill")
-                                .foregroundColor(.green)
+                            EstadoFila(cancion: cancion, reproductor: reproductor)
                                 .font(.title2)
                         }
                         .padding(.horizontal)
@@ -1265,9 +1266,9 @@ struct BibliotecaView: View {
                 if !buscando, let cancion = reproductor.cancionActual {
                     Section("Escuchando") {
                         Button {
-                            reproductor.reproducir(cancion)
+                            reproductor.tocar(cancion)
                         } label: {
-                            FilaCancion(cancion: cancion)
+                            FilaCancion(cancion: cancion, reproductor: reproductor)
                         }
                     }
                 }
@@ -1320,12 +1321,12 @@ struct BibliotecaView: View {
                     } else {
                         ForEach(descargasFiltradas) { cancion in
                             Button {
-                                reproductor.reproducir(
+                                reproductor.tocar(
                                     cancion,
                                     de: descargasFiltradas
                                 )
                             } label: {
-                                FilaCancion(cancion: cancion)
+                                FilaCancion(cancion: cancion, reproductor: reproductor)
                             }
                         }
                     }
@@ -1341,12 +1342,12 @@ struct BibliotecaView: View {
                     } else {
                         ForEach(recientesFiltradas) { cancion in
                             Button {
-                                reproductor.reproducir(
+                                reproductor.tocar(
                                     cancion,
                                     de: recientesFiltradas
                                 )
                             } label: {
-                                FilaCancion(cancion: cancion)
+                                FilaCancion(cancion: cancion, reproductor: reproductor)
                             }
                         }
                     }
@@ -1559,9 +1560,9 @@ struct PlaylistDetalleView: View {
                     } else {
                         ForEach(playlist.canciones) { cancion in
                             Button {
-                                reproductor.reproducir(cancion, de: playlist.canciones)
+                                reproductor.tocar(cancion, de: playlist.canciones)
                             } label: {
-                                FilaCancion(cancion: cancion)
+                                FilaCancion(cancion: cancion, reproductor: reproductor)
                             }
                         }
                         .onDelete { indices in
@@ -1626,7 +1627,7 @@ struct ColaView: View {
             List {
                 if let actual = reproductor.cancionActual {
                     Section("Sonando ahora") {
-                        FilaCancion(cancion: actual)
+                        FilaCancion(cancion: actual, reproductor: reproductor)
                     }
                 }
 
@@ -1638,9 +1639,9 @@ struct ColaView: View {
                     } else {
                         ForEach(Array(siguientes.enumerated()), id: \.offset) { _, cancion in
                             Button {
-                                reproductor.reproducir(cancion)
+                                reproductor.tocar(cancion)
                             } label: {
-                                FilaCancion(cancion: cancion)
+                                FilaCancion(cancion: cancion, reproductor: reproductor)
                             }
                         }
                         .onDelete { indices in
@@ -1730,6 +1731,11 @@ struct BotonDescarga: View {
 
 struct FilaCancion: View {
     let cancion: Cancion
+    var reproductor: Reproductor? = nil
+
+    private var esActual: Bool {
+        reproductor?.cancionActual?.clave == cancion.clave
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -1740,7 +1746,7 @@ struct FilaCancion: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(cancion.titulo)
                     .font(.headline)
-                    .foregroundColor(.white)
+                    .foregroundColor(esActual ? .green : .white)
                     .lineLimit(1)
 
                 TextoVerificado(cancion.artista)
@@ -1751,9 +1757,66 @@ struct FilaCancion: View {
 
             Spacer()
 
-            Image(systemName: "play.circle.fill")
+            if let reproductor {
+                EstadoFila(cancion: cancion, reproductor: reproductor)
+                    .font(.title2)
+            } else {
+                Image(systemName: "play.circle.fill")
+                    .foregroundColor(.green)
+                    .font(.title2)
+            }
+        }
+    }
+}
+
+// MARK: - ESTADO DE LA FILA (play / pausa + barritas que se mueven)
+
+struct EstadoFila: View {
+    let cancion: Cancion
+    @ObservedObject var reproductor: Reproductor
+
+    var body: some View {
+        let esActual = reproductor.cancionActual?.clave == cancion.clave
+        let sonando = esActual && reproductor.reproduciendo
+
+        HStack(spacing: 10) {
+            if esActual {
+                BarrasSonando(activo: sonando)
+                    .frame(width: 20, height: 18)
+                    .transition(.scale.combined(with: .opacity))
+            }
+
+            Image(systemName: sonando ? "pause.circle.fill" : "play.circle.fill")
                 .foregroundColor(.green)
-                .font(.title2)
+        }
+        .animation(.easeInOut(duration: 0.2), value: esActual)
+        .animation(.easeInOut(duration: 0.2), value: sonando)
+    }
+}
+
+/// Barritas de ecualizador que se mueven mientras suena la canción
+struct BarrasSonando: View {
+    var activo: Bool
+    var color: Color = .green
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: !activo)) { contexto in
+            let t = contexto.date.timeIntervalSinceReferenceDate
+            GeometryReader { geo in
+                HStack(alignment: .bottom, spacing: geo.size.width * 0.12) {
+                    ForEach(0..<4) { i in
+                        let velocidad = [5.1, 7.3, 6.2, 8.4][i]
+                        let fase = [0.0, 1.3, 2.6, 0.7][i]
+                        let nivel = activo
+                            ? 0.25 + 0.75 * abs(sin(t * velocidad / 2 + fase))
+                            : 0.2
+                        Capsule()
+                            .fill(color)
+                            .frame(height: geo.size.height * nivel)
+                    }
+                }
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .bottom)
+            }
         }
     }
 }
@@ -1872,12 +1935,12 @@ struct CuentaView: View {
                         } else {
                             ForEach(reproductor.favoritos) { cancion in
                                 Button {
-                                    reproductor.reproducir(
+                                    reproductor.tocar(
                                         cancion,
                                         de: reproductor.favoritos
                                     )
                                 } label: {
-                                    FilaCancion(cancion: cancion)
+                                    FilaCancion(cancion: cancion, reproductor: reproductor)
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -1897,12 +1960,12 @@ struct CuentaView: View {
                         } else {
                             ForEach(reproductor.descargas) { cancion in
                                 Button {
-                                    reproductor.reproducir(
+                                    reproductor.tocar(
                                         cancion,
                                         de: reproductor.descargas
                                     )
                                 } label: {
-                                    FilaCancion(cancion: cancion)
+                                    FilaCancion(cancion: cancion, reproductor: reproductor)
                                 }
                                 .buttonStyle(.plain)
                             }
