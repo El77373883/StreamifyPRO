@@ -1,6 +1,54 @@
 {
   "canciones": [
     {
+      "id": "travisscott-stargazing",
+      "titulo": "STARGAZING",
+      "artista": "Travis Scott",
+      "album": "ASTROWORLD",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3289-mxkud7avf85a4f.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott---STARGAZING-Audio-mxkukt9w624cfd.mp3"
+    },
+    {
+      "id": "jackboys-travisscott-dontoliver-whattodo",
+      "titulo": "WHAT TO DO?",
+      "artista": "JACKBOYS X Travis Scott X Don Toliver",
+      "album": "JACKBOYS",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3291-mxkuh46sd839b2.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/JACKBOYS-Travis-Scott---WHAT-TO-DO-Audio-ft-Don-Toliver-mxkuhedhcc25aa.mp3"
+    },
+    {
+      "id": "travisscott-youngthug-mia-franchise",
+      "titulo": "FRANCHISE",
+      "artista": "Travis Scott X Young Thug X M.I.A.",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3290-mxkuf7an48fcc5.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott-feat-Young-Thug-M-I-A---FRANCHISE-Official-Musi-mxkufbld960894.mp3"
+    },
+    {
+      "id": "travisscott-drake-sickomode",
+      "titulo": "SICKO MODE",
+      "artista": "Travis Scott X Drake",
+      "album": "ASTROWORLD",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3289-mxkud7avf85a4f.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott---SICKO-MODE-ft-Drake-mxkudane98a694.mp3"
+    },
+    {
+      "id": "travisscott-playboicarti-fein",
+      "titulo": "FE!N",
+      "artista": "Travis Scott X Playboi Carti",
+      "album": "UTOPIA",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3288-mxkua2sq9f6bda.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott---FE-N-ft-Playboi-Carti-mxkuawf2913cc1.mp3"
+    },
+    {
+      "id": "natanaelcano-lafactura",
+      "titulo": "La Factura",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3286-mxktqpaj9a48c8.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/4-Natanael-Cano---La-Factura-Lyric-Video-mxktjo0vd3cbb7.mp3"
+    },
+    {
       "id": "natanaelcano-poramarteasi",
       "titulo": "Por Amarte Así",
       "artista": "Natanael Cano",
