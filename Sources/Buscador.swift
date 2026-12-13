@@ -7,6 +7,9 @@ class Buscador: ObservableObject {
     @Published var resultados: [Cancion] = []
     @Published var artistas: [Artista] = []
     @Published var recomendaciones: [Cancion] = []
+
+    /// Canciones que se agregaron desde la última vez que abriste la app
+    @Published var nuevas: [Cancion] = []
     @Published var relacionadas: [Cancion] = []
 
     @Published var cancionesArtista: [Cancion] = []
@@ -307,7 +310,11 @@ class Buscador: ObservableObject {
         }
 
         cancionesCatalogo = canciones
-        AvisosNuevas.marcarVistas(cancionesOriginales)
+        let recienAgregadas = AvisosNuevas.marcarVistas(cancionesOriginales)
+        if !recienAgregadas.isEmpty {
+            let claves = Set(recienAgregadas.map { $0.clave })
+            nuevas = canciones.filter { claves.contains($0.clave) }
+        }
         catalogoCargado = true
         cargandoCatalogo = false
 
