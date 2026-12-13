@@ -272,6 +272,7 @@ struct ReproductorCompleto: View {
     @State private var mostrarCola = false
     @State private var mostrarTraduccion = false
     @State private var mostrarTarjetaCancion = false
+    @State private var mostrarCompartirLetra = false
     @State private var mostrarPersonalizacion = false
 
     // Personalización Premium del título
@@ -475,7 +476,8 @@ struct ReproductorCompleto: View {
     // MARK: - MENÚ DE LOS 3 PUNTOS (como Spotify)
 
     private var textoTemporizador: String {
-        guard let fin = reproductor.finTemporizador else { return "Temporizador" }
+        if reproductor.pararAlTerminar { return "Temporizador: al terminar la canción" }
+        guard let fin = reproductor.finTemporizador else { return "Temporizador para dormir" }
         let minutos = max(1, Int(ceil(fin.timeIntervalSinceNow / 60)))
         return "Temporizador: \(minutos) min"
     }
@@ -598,6 +600,13 @@ struct ReproductorCompleto: View {
                         despuesDeCerrarOpciones { mostrarTarjetaCancion = true }
                     }
 
+                    // Compartir una frase de la letra como imagen
+                    if !letraPlana.isEmpty {
+                        filaOpcion("Compartir letra", icono: "text.quote", color: .green) {
+                            despuesDeCerrarOpciones { mostrarCompartirLetra = true }
+                        }
+                    }
+
                     // Letra: traducir (iOS 17.4 o más nuevo) y pantalla completa
                     if !letraPlana.isEmpty {
                         if #available(iOS 17.4, *) {
@@ -670,12 +679,15 @@ struct ReproductorCompleto: View {
 
                     // Temporizador para dormir
                     Menu {
-                        ForEach([15, 30, 45, 60, 90], id: \.self) { m in
+                        Button("Al terminar esta canción") {
+                            reproductor.pararAlTerminarCancion()
+                        }
+                        ForEach([5, 15, 30, 45, 60, 90], id: \.self) { m in
                             Button("\(m) minutos") {
                                 reproductor.programarTemporizador(minutos: m)
                             }
                         }
-                        if reproductor.finTemporizador != nil {
+                        if reproductor.finTemporizador != nil || reproductor.pararAlTerminar {
                             Button("Cancelar temporizador", role: .destructive) {
                                 reproductor.programarTemporizador(minutos: nil)
                             }
@@ -684,7 +696,7 @@ struct ReproductorCompleto: View {
                         HStack(spacing: 18) {
                             Image(systemName: "moon.zzz")
                                 .font(.title3)
-                                .foregroundColor(reproductor.finTemporizador == nil ? .white : .green)
+                                .foregroundColor(reproductor.finTemporizador == nil && !reproductor.pararAlTerminar ? .white : .green)
                                 .frame(width: 30)
                             Text(textoTemporizador)
                                 .foregroundColor(.white)
@@ -1172,6 +1184,11 @@ struct ReproductorCompleto: View {
             PersonalizacionPremiumView(reproductor: reproductor)
         }
         .modifier(TraduccionLetra(mostrar: $mostrarTraduccion, texto: letraPlana))
+        .sheet(isPresented: $mostrarCompartirLetra) {
+            if let cancion {
+                CompartirLetraView(cancion: cancion, lineas: letraPlana.components(separatedBy: "\n"))
+            }
+        }
         .sheet(isPresented: $mostrarTarjetaCancion) {
             if let cancion {
                 CompartirCancionView(
