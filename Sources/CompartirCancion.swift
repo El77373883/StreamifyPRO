@@ -484,7 +484,7 @@ enum GeneradorVideoTarjeta {
         return final
     }
 
-    private static func pixelBuffer(de imagen: CGImage, pool: CVPixelBufferPool?) -> CVPixelBuffer? {
+    static func pixelBuffer(de imagen: CGImage, pool: CVPixelBufferPool?) -> CVPixelBuffer? {
         var buffer: CVPixelBuffer?
         if let pool {
             CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)
@@ -506,7 +506,7 @@ enum GeneradorVideoTarjeta {
     }
 
     /// Si la canción está descargada usa el archivo; si no, la baja un momento.
-    private static func archivoLocal(_ url: URL) async throws -> URL {
+    static func archivoLocal(_ url: URL) async throws -> URL {
         if url.isFileURL {
             let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
             let enDescargas = docs.appendingPathComponent("StreamifyMusic").appendingPathComponent(url.lastPathComponent)
@@ -522,7 +522,7 @@ enum GeneradorVideoTarjeta {
         return destino
     }
 
-    private static func mezclar(video: URL, audio: URL, inicio: Double, segundos: Double, salida: URL) async throws {
+    static func mezclar(video: URL, audio: URL, inicio: Double, segundos: Double, salida: URL) async throws {
         let assetVideo = AVURLAsset(url: video)
         let assetAudio = AVURLAsset(url: audio)
         let comp = AVMutableComposition()
