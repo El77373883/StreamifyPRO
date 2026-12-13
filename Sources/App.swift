@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import UserNotifications
 
 @main
 struct StreamifyApp: App {
@@ -8,6 +9,7 @@ struct StreamifyApp: App {
     init() {
         // Revisa en segundo plano si hay canciones nuevas
         AvisosNuevas.registrar()
+        UNUserNotificationCenter.current().delegate = DelegadoAvisos.compartido
     }
 
     var body: some Scene {
