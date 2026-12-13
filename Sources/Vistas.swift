@@ -222,28 +222,8 @@ struct PortadaCancion: View {
     }
 
     private var portadaRed: some View {
-        AsyncImage(url: URL(string: url)) { phase in
-            switch phase {
-            case .success(let image):
-                image.resizable().aspectRatio(contentMode: .fill)
-            case .empty:
-                ZStack {
-                    Color(white: 0.15)
-                    ProgressView().tint(.green)
-                }
-            case .failure:
-                ZStack {
-                    Color(white: 0.15)
-                    Image(systemName: "music.note")
-                        .font(.largeTitle)
-                        .foregroundColor(.green)
-                }
-            @unknown default:
-                Color.gray
-            }
-        }
-        .aspectRatio(contentMode: .fill)
-        .clipped()
+        // Guarda la portada en el iPhone para que se vea sin internet
+        PortadaCacheada(url: url)
     }
 }
 
@@ -323,6 +303,7 @@ struct MainView: View {
         .tint(PlanStreamify(planActual).esDePago ? TemaApp.color(colorTema) : .green)
         .onAppear {
             let r = reproductor
+            r.precargarDescargas()
             buscador.alCargarCatalogo = { [weak r] catalogo in
                 r?.actualizarMetadatos(con: catalogo)
             }
