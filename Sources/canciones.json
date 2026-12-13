@@ -6,7 +6,8 @@
       "artista": "FloyyMenor X Cris MJ",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FloyyMenor-Cris-MJ---Gata-Only-mxl7pyxfb0f66c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FloyyMenor-Cris-MJ---Gata-Only-mxl7pyxfb0f66c.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "postmalone-congratulations",
@@ -14,7 +15,8 @@
       "artista": "Post Malone X Quavo",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Post-Malone---Congratulations-Official-Music-Video-ft-Quavo-mxl7pvg1b1f0c6.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Post-Malone---Congratulations-Official-Music-Video-ft-Quavo-mxl7pvg1b1f0c6.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "suburban-cradles",
@@ -22,7 +24,8 @@
       "artista": "Sub Urban",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Sub-Urban---Cradles-Official-Music-Video-mxl7put2f6fbee.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Sub-Urban---Cradles-Official-Music-Video-mxl7put2f6fbee.mp3",
+      "genero": "Pop"
     },
     {
       "id": "carteldesanta-shortyparty",
@@ -30,15 +33,17 @@
       "artista": "Cartel de Santa X La Kelly",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cartel-de-Santa-La-Kelly---Shorty-Party-Video-Oficial-mxl7prkx5eb63b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cartel-de-Santa-La-Kelly---Shorty-Party-Video-Oficial-mxl7prkx5eb63b.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "lilnas-oldtownroad",
       "titulo": "Old Town Road",
-      "artista": "Lil Nas X X Billy Ray Cyrus",
+      "artista": "Lil Nas X",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Nas-X---Old-Town-Road-Official-Movie-ft-Billy-Ray-Cyrus-mxl7po7696032f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Nas-X---Old-Town-Road-Official-Movie-ft-Billy-Ray-Cyrus-mxl7po7696032f.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "raesremmurd-blackbeatles",
@@ -46,7 +51,8 @@
       "artista": "Rae Sremmurd X Gucci Mane",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Black-Beatles-mxl7pptm65eed8.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Black-Beatles-mxl7pptm65eed8.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "luisrconriquez-sintantoroyo",
@@ -54,7 +60,8 @@
       "artista": "Luis R Conriquez X Tito Double P",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Luis-R-Conriquez-x-Tito-Double-P---Sin-Tanto-Royo-Video-Ofic-mxl7pq99ef5d58.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Luis-R-Conriquez-x-Tito-Double-P---Sin-Tanto-Royo-Video-Ofic-mxl7pq99ef5d58.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "desiigner-panda",
@@ -62,7 +69,8 @@
       "artista": "Desiigner",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Desiigner---Panda-mxl7pszaee989e.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Desiigner---Panda-mxl7pszaee989e.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "21savage-bankaccount",
@@ -70,7 +78,8 @@
       "artista": "21 Savage",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/21-Savage---Bank-Account-Official-Audio-mxl7pluac78988.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/21-Savage---Bank-Account-Official-Audio-mxl7pluac78988.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "eladiocarrion-hablaclaro",
@@ -78,7 +87,8 @@
       "artista": "Eladio Carrión X Morad",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Eladio-Carrion-Morad---Habla-Claro-Video-Oficial-mxl7pp5hc9ef30.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Eladio-Carrion-Morad---Habla-Claro-Video-Oficial-mxl7pp5hc9ef30.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "playboicarti-magnolia",
@@ -86,7 +96,8 @@
       "artista": "Playboi Carti",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Playboi-Carti---Magnolia-Official-Video-mxl7pjjsb56a3d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Playboi-Carti---Magnolia-Official-Video-mxl7pjjsb56a3d.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "davidguetta-bad",
@@ -94,7 +105,8 @@
       "artista": "David Guetta X Showtek X Vassy",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/David-Guetta-Showtek---Bad-ft-Vassy-Lyrics-Video-mxl7pkvz4ab554.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/David-Guetta-Showtek---Bad-ft-Vassy-Lyrics-Video-mxl7pkvz4ab554.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "ovi-diadepago",
@@ -102,7 +114,8 @@
       "artista": "Ovi X Duki",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi---Dia-De-Pago-ft-Duki-Official-Video-mxl7pmqvb56772.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi---Dia-De-Pago-ft-Duki-Official-Video-mxl7pmqvb56772.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "uicideboy-paris",
@@ -110,7 +123,8 @@
       "artista": "$uicideboy$",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/UICIDEBOY---PARIS-mxl7pl7p01206a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/UICIDEBOY---PARIS-mxl7pl7p01206a.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "pouya-1000rounds",
@@ -118,7 +132,8 @@
       "artista": "Pouya X Ghostemane",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pouya-x-Ghostemane---1000-Rounds-Music-Video-mxl7pjuec52cff.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pouya-x-Ghostemane---1000-Rounds-Music-Video-mxl7pjuec52cff.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "kevvo-105fremix",
@@ -126,7 +141,8 @@
       "artista": "Kevvo X Chencho Corleone X Farruko X Myke Towers X Arcángel",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/105F-RMX---Kevvo-FT-Chencho-Corleone-Farruko-Myke-Towers-Arc-mxl7p78k70089d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/105F-RMX---Kevvo-FT-Chencho-Corleone-Farruko-Myke-Towers-Arc-mxl7p78k70089d.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "bigxthaplug-texas",
@@ -134,7 +150,8 @@
       "artista": "BigXthaPlug",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BigXthaPlug---Texas-Official-Music-Video-mxl7pinf0966ad.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BigXthaPlug---Texas-Official-Music-Video-mxl7pinf0966ad.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "litkillah-flexin",
@@ -142,7 +159,8 @@
       "artista": "LIT killah X Bizarrap",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LIT-killah-x-Bizarrap---Flexin-Official-Video-mxl7ped598d44f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LIT-killah-x-Bizarrap---Flexin-Official-Video-mxl7ped598d44f.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "future-maskoff",
@@ -150,7 +168,8 @@
       "artista": "Future",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Future---Mask-Off-Official-Music-Video-mxl7pcgx570b54.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Future---Mask-Off-Official-Music-Video-mxl7pcgx570b54.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "otgenasis-coco",
@@ -158,7 +177,8 @@
       "artista": "O.T. Genasis",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/O-T-Genasis---CoCo-Official-Music-Video-mxl7pef0a0c7d4.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/O-T-Genasis---CoCo-Official-Music-Video-mxl7pef0a0c7d4.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "bobbyshmurda-hotngga",
@@ -166,7 +186,8 @@
       "artista": "Bobby Shmurda",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bobby-Shmurda---Hot-N-gga-Official-Music-Video-mxl7pdvx481375.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bobby-Shmurda---Hot-N-gga-Official-Music-Video-mxl7pdvx481375.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "6ix9ine-yaya",
@@ -174,7 +195,8 @@
       "artista": "6ix9ine",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/6IX9INE--YAYA-Official-Music-Video-mxl7pdv8d91a7d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/6IX9INE--YAYA-Official-Music-Video-mxl7pdv8d91a7d.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "dimitrivegaslikemike-tremor",
@@ -182,7 +204,8 @@
       "artista": "Dimitri Vegas & Like Mike X Martin Garrix",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dimitri-Vegas-Martin-Garrix-Like-Mike---Tremor-Official-Musi-mxl7pbam39ab7d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dimitri-Vegas-Martin-Garrix-Like-Mike---Tremor-Official-Musi-mxl7pbam39ab7d.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "jasonderulo-wiggle",
@@ -190,7 +213,8 @@
       "artista": "Jason Derulo X Snoop Dogg",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Jason-Derulo---Wiggle-feat-Snoop-Dogg-Official-Music-Video-mxl7ozlz033fef.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Jason-Derulo---Wiggle-feat-Snoop-Dogg-Official-Music-Video-mxl7ozlz033fef.mp3",
+      "genero": "Pop"
     },
     {
       "id": "kendricklamar-humble",
@@ -198,7 +222,8 @@
       "artista": "Kendrick Lamar",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kendrick-Lamar---HUMBLE-mxl7pb22b88241.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kendrick-Lamar---HUMBLE-mxl7pb22b88241.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "migos-stirfry",
@@ -206,7 +231,8 @@
       "artista": "Migos",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Migos---Stir-Fry-Official-Video-mxl7oz3hffe29d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Migos---Stir-Fry-Official-Video-mxl7oz3hffe29d.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "3ballmty-intentalo",
@@ -214,7 +240,8 @@
       "artista": "3BallMTY X El Bebeto X América Sierra",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/3BallMTY---Intentalo-ft-El-Bebeto-America-Sierra-mxl7p6mgeb61fc.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/3BallMTY---Intentalo-ft-El-Bebeto-America-Sierra-mxl7p6mgeb61fc.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "tyga-taste",
@@ -222,7 +249,8 @@
       "artista": "Tyga X Offset",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tyga---Taste-Official-Video-ft-Offset-mxl7p78lc24ec6.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tyga---Taste-Official-Video-ft-Offset-mxl7p78lc24ec6.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "richvagos-cypher",
@@ -230,7 +258,8 @@
       "artista": "Rich Vagos X Alzada",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cypher---Rich-Vagos-x-ALZADA-mxl7p31ubea234.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cypher---Rich-Vagos-x-ALZADA-mxl7p31ubea234.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "postmalone-sunflower",
@@ -238,7 +267,8 @@
       "artista": "Post Malone X Swae Lee",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Post-Malone-Swae-Lee---Sunflower-Spider-Man-Into-the-Spider--mxl7p4g4ec4553.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Post-Malone-Swae-Lee---Sunflower-Spider-Man-Into-the-Spider--mxl7p4g4ec4553.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "blackeyedpeas-ritmobadboysforlife",
@@ -246,7 +276,8 @@
       "artista": "Black Eyed Peas X J Balvin",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Black-Eyed-Peas-J-Balvin---RITMO-Bad-Boys-For-Life-Official--mxl7p0rua10b0b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Black-Eyed-Peas-J-Balvin---RITMO-Bad-Boys-For-Life-Official--mxl7p0rua10b0b.mp3",
+      "genero": "Pop"
     },
     {
       "id": "paulolondra-plana",
@@ -254,7 +285,8 @@
       "artista": "Paulo Londra",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Paulo-Londra---Plan-A-Official-Video-mxl7oz8q07e228.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Paulo-Londra---Plan-A-Official-Video-mxl7oz8q07e228.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "natanaelcano-amortumbado",
@@ -262,7 +294,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Amor-Tumbado-mxl7oz3fd1a3cd.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Amor-Tumbado-mxl7oz3fd1a3cd.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "lilwayne-suckerforpain",
@@ -270,7 +303,8 @@
       "artista": "Lil Wayne X Wiz Khalifa X Imagine Dragons X Logic X Ty Dolla $ign X X Ambassadors",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Wayne-Wiz-Khalifa-Imagine-Dragons-w-Logic-Ty-Dolla-ign-f-mxl7oyu14e97f8.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Wayne-Wiz-Khalifa-Imagine-Dragons-w-Logic-Ty-Dolla-ign-f-mxl7oyu14e97f8.mp3",
+      "genero": "Pop"
     },
     {
       "id": "21savage-redrum",
@@ -278,7 +312,8 @@
       "artista": "21 Savage",
       "album": "american dream",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3374-mxl68a7b7553c8.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/21-Savage---redrum-Official-Audio-mxl6bl52ca09e4.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/21-Savage---redrum-Official-Audio-mxl6bl52ca09e4.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "childishgambino-thisisamerica",
@@ -286,7 +321,8 @@
       "artista": "Childish Gambino",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3373-mxl65bi3188548.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Childish-Gambino---This-Is-America-Official-Video-mxl65h8sac66a3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Childish-Gambino---This-Is-America-Official-Video-mxl65h8sac66a3.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "farruko-pepas",
@@ -294,7 +330,8 @@
       "artista": "Farruko",
       "album": "La 167",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3372-mxl5y8so516ee7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Farruko---Pepas-Official-Video-mxl61fv3500850.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Farruko---Pepas-Official-Video-mxl61fv3500850.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "nlechoppa-shottaflow",
@@ -302,7 +339,8 @@
       "artista": "NLE Choppa",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3370-mxl5vl28cbd941.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/NLE-Choppa---Shotta-Flow-Official-Music-Video-mxl5z2g3b554f3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/NLE-Choppa---Shotta-Flow-Official-Music-Video-mxl5z2g3b554f3.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "dababy-bop",
@@ -310,7 +348,8 @@
       "artista": "DaBaby",
       "album": "KIRK",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3369-mxl5d1wr55ccdf.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DaBaby---BOP-On-Broadway-Hip-Hop-Musical-mxl5dgva5e1aaa.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DaBaby---BOP-On-Broadway-Hip-Hop-Musical-mxl5dgva5e1aaa.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "dababy-roddyricch-rockstar",
@@ -318,7 +357,8 @@
       "artista": "DaBaby X Roddy Ricch",
       "album": "BLAME IT ON BABY",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3368-mxl54bdg4283b4.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DaBaby-ROCKSTAR-FT-RODDY-RICCH-Audio-mxl57yj81a1e3a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DaBaby-ROCKSTAR-FT-RODDY-RICCH-Audio-mxl57yj81a1e3a.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "drake-wizkid-kyla-onedance",
@@ -326,7 +366,8 @@
       "artista": "Drake X Wizkid X Kyla",
       "album": "Views",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3367-mxl4x3p2969f93.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---One-Dance-Lyrics-ft-Wizkid-Kyla-mxl4yv9u176d27.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---One-Dance-Lyrics-ft-Wizkid-Kyla-mxl4yv9u176d27.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "drake-lildurk-laughnowcrylater",
@@ -334,7 +375,8 @@
       "artista": "Drake X Lil Durk",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3366-mxl4vmto19c6b8.webp",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---Laugh-Now-Cry-Later-Official-Music-Video-ft-Lil-Durk-mxl4xaftf29a02.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---Laugh-Now-Cry-Later-Official-Music-Video-ft-Lil-Durk-mxl4xaftf29a02.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "future-drake-lifeisgood",
@@ -342,7 +384,8 @@
       "artista": "Future X Drake",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3365-mxl4sg9k9735c5.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Future---Life-Is-Good-Official-Music-Video-ft-Drake-mxl4swhh5abb82.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Future---Life-Is-Good-Official-Music-Video-ft-Drake-mxl4swhh5abb82.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "drake-godsplan",
@@ -350,7 +393,8 @@
       "artista": "Drake",
       "album": "Scorpion",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3364-mxl4opm4c44f43.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---God-s-Plan-mxl4qiwif84bf2.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---God-s-Plan-mxl4qiwif84bf2.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "drake-hotlinebling",
@@ -358,7 +402,8 @@
       "artista": "Drake",
       "album": "Views",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3362-mxl4mv31661989.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---Hotline-Bling-mxl4ou65333bad.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---Hotline-Bling-mxl4ou65333bad.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "martingarrix-animals",
@@ -366,7 +411,8 @@
       "artista": "Martin Garrix",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3361-mxl4iuldd710b1.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martin-Garrix---Animals-Official-Video-mxl4jvtga20af9.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martin-Garrix---Animals-Official-Video-mxl4jvtga20af9.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "marshmello-bastille-happier",
@@ -374,7 +420,8 @@
       "artista": "Marshmello X Bastille",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3360-mxl4gj6tf1e72e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marshmello-ft-Bastille---Happier-Official-Music-Video-mxl4gmmmc747fe.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marshmello-ft-Bastille---Happier-Official-Music-Video-mxl4gmmmc747fe.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "skrillex-sirah-bangarang",
@@ -382,7 +429,8 @@
       "artista": "Skrillex X Sirah",
       "album": "Bangarang",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3359-mxl4a7el4ae5c4.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SKRILLEX---Bangarang-feat-Sirah-Official-Music-Video-mxl4e863838f53.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SKRILLEX---Bangarang-feat-Sirah-Official-Music-Video-mxl4e863838f53.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "marshmello-alone",
@@ -390,7 +438,8 @@
       "artista": "Marshmello",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3358-mxl45dedc4cce0.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marshmello---Alone-Official-Music-Video-mxl487esf5fb5e.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marshmello---Alone-Official-Music-Video-mxl487esf5fb5e.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "katyperry-juicyj-darkhorse",
@@ -398,7 +447,8 @@
       "artista": "Katy Perry X Juicy J",
       "album": "PRISM",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3357-mxl425i4f3c596.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Katy-Perry---Dark-Horse-ft-Juicy-J-mxl41nvd46010c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Katy-Perry---Dark-Horse-ft-Juicy-J-mxl41nvd46010c.mp3",
+      "genero": "Pop"
     },
     {
       "id": "djsnake-liljon-turndownforwhat",
@@ -406,7 +456,8 @@
       "artista": "DJ Snake X Lil Jon",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3356-mxl40qsy118507.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DJ-Snake-Lil-Jon---Turn-Down-for-What-mxl3zl2cb961e6.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DJ-Snake-Lil-Jon---Turn-Down-for-What-mxl3zl2cb961e6.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "majorlazer-djsnake-mo-leanon",
@@ -414,7 +465,8 @@
       "artista": "Major Lazer X DJ Snake X MØ",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3355-mxl3yey13ebdc2.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Major-Lazer-DJ-Snake---Lean-On-feat-M-Official-4K-Music-Vide-mxl3y9cgcdd13c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Major-Lazer-DJ-Snake---Lean-On-feat-M-Official-4K-Music-Vide-mxl3y9cgcdd13c.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "deorro-elviscrespo-bailar",
@@ -422,7 +474,8 @@
       "artista": "Deorro X Elvis Crespo",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3354-mxl3t2k6684872.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Deorro---Bailar-feat-Elvis-Crespo-Cover-Art-mxl3tqqu517477.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Deorro---Bailar-feat-Elvis-Crespo-Cover-Art-mxl3tqqu517477.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "efectosr-miguelcornejo-infiltrados",
@@ -430,7 +483,8 @@
       "artista": "Efecto SR X Miguel Cornejo",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3353-mxl3m4iw624df8.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Infiltrados-Video-Official---Efecto-SR-Miguel-Cornejo-Victor-mxl3mhuj7b10bb.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Infiltrados-Video-Official---Efecto-SR-Miguel-Cornejo-Victor-mxl3mhuj7b10bb.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-elmusico",
@@ -438,7 +492,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3351-mxl3i1vdc48b53.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Musico-mxl3khpd37d672.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Musico-mxl3khpd37d672.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-opnuevoleon",
@@ -446,7 +501,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3350-mxl3fc3gd80eae.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Op-Nuevo-Leon-mxl3h4wlb79eb3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Op-Nuevo-Leon-mxl3h4wlb79eb3.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-chiricuazo",
@@ -454,7 +510,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3349-mxl36sracaf525.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/CHIRICUAZO-mxl3dh1o1d758f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/CHIRICUAZO-mxl3dh1o1d758f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-lobos",
@@ -462,7 +519,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3349-mxl36sracaf525.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LOBOS-mxl3b0nn355a1b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LOBOS-mxl3b0nn355a1b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-lacachorriza",
@@ -470,7 +528,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3349-mxl36sracaf525.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LA-CACHORRIZA-mxl3889j6c4b1f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LA-CACHORRIZA-mxl3889j6c4b1f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-elinfiernov2",
@@ -478,7 +537,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3347-mxl340l03633f7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EL-INFERNO-V2---OFFICIAL-VIDEO---JAN-GLACK-mxl3506vc261ae.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EL-INFERNO-V2---OFFICIAL-VIDEO---JAN-GLACK-mxl3506vc261ae.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-elinfiernovuno",
@@ -486,7 +546,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3346-mxl2x8u783a518.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/JanGlack---El-Infierno-Vuno-Audio-Oficial-mxl2yz3777825f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/JanGlack---El-Infierno-Vuno-Audio-Oficial-mxl2yz3777825f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-enelinfierno",
@@ -494,7 +555,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3344-mxl2c8io18d0af.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/En-el-Infierno-mxl2d6sn69807d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/En-el-Infierno-mxl2d6sn69807d.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-elquintero",
@@ -502,7 +564,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3343-mxl2a358a5857a.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Quintero-mxl2apkadbef09.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Quintero-mxl2apkadbef09.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-eltatav2",
@@ -510,7 +573,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3342-mxl27zlsb49045.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Tata-V2-mxl28ci0317293.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Tata-V2-mxl28ci0317293.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-eltartas",
@@ -518,7 +582,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3341-mxl259ha93cad2.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Tartas-mxl261ms4f8f35.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Tartas-mxl261ms4f8f35.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-eltata",
@@ -526,7 +591,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3340-mxl23bz85eb7ee.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Tata-mxl23eu6e2ce30.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Tata-mxl23eu6e2ce30.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "janglack-elnegro",
@@ -534,7 +600,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3339-mxl1xsdz41d625.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Negro-mxl21llr36f9fc.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Negro-mxl21llr36f9fc.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "bryantmyers-anuelaa-gangaremix",
@@ -542,7 +609,8 @@
       "artista": "Bryant Myers X Anuel AA",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3338-mxl0ok2v3b4209.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers-x-Anuel-AA---Gan-Ga-Remix-Official-Music-Video-mxl0puutb76a34.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers-x-Anuel-AA---Gan-Ga-Remix-Official-Music-Video-mxl0puutb76a34.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "bryantmyers-esclavaremix",
@@ -550,7 +618,8 @@
       "artista": "Bryant Myers X Anonimus X Anuel AA X Almighty",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3337-mxl0jo8h8f2839.webp",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Esclava-Remix-mxl0jqxtc6c5c0.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Esclava-Remix-mxl0jqxtc6c5c0.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "bryantmyers-comopanas",
@@ -558,7 +627,8 @@
       "artista": "Bryant Myers",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3336-mxl0fsi5d74e3d.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Como-Panas-Official-Lyric-Video-mxl0g5d2e55f91.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Como-Panas-Official-Lyric-Video-mxl0g5d2e55f91.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "bryantmyers-burlao",
@@ -566,7 +636,8 @@
       "artista": "Bryant Myers",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3335-mxl0dvzp58f5ab.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Burlao-Video-Oficial-mxl0dzki205799.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Burlao-Video-Oficial-mxl0dzki205799.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "bryantmyers-badbunny-unratitomas",
@@ -574,7 +645,8 @@
       "artista": "Bryant Myers X Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3334-mxl0c4ok3028b7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Un-Ratito-Mas-ft-Bad-Bunny-Video-Oficial-mxl0c9ob4e5ce0.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Un-Ratito-Mas-ft-Bad-Bunny-Video-Oficial-mxl0c9ob4e5ce0.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "bryantmyers-lowkey",
@@ -582,7 +654,8 @@
       "artista": "Bryant Myers",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3333-mxl098qu822296.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Lowkey-Official-Music-Video-mxl0a2n6e321e7.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bryant-Myers---Lowkey-Official-Music-Video-mxl0a2n6e321e7.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "losparna-yahirsaldivar-elaferrafter",
@@ -590,7 +663,8 @@
       "artista": "Los Parna X Yahir Saldivar X El Cash X MC Win",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3332-mxl07m7z2ed622.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Aferrafter---Los-Parna-Ft-Yahir-Saldivar-El-Cash-y-MC-Win-mxl07sap954e70.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Aferrafter---Los-Parna-Ft-Yahir-Saldivar-El-Cash-y-MC-Win-mxl07sap954e70.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "yahirsaldivar-losparna-enunamancha",
@@ -598,7 +672,8 @@
       "artista": "Yahir Saldivar X Los Parna",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3331-mxl04hiy8fb14a.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/En-Una-Mancha---Yahir-Saldivar-Feat-Los-Parna-Video-Oficial-mxl04k9410e9a0.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/En-Una-Mancha---Yahir-Saldivar-Feat-Los-Parna-Video-Oficial-mxl04k9410e9a0.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "lachimichanga",
@@ -614,7 +689,8 @@
       "artista": "Santa Fe Klan X Yahir Saldivar",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3329-mxkzyk83596407.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SANTA-FE-KLAN-YAHIR-SALDIVAR---A-LA-ORDEN-Video-Oficial-mxkzzvxi96e0f1.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SANTA-FE-KLAN-YAHIR-SALDIVAR---A-LA-ORDEN-Video-Oficial-mxkzzvxi96e0f1.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "lupillorivera-aleman-santafeklan-breal-snoopdogg-grandesligas",
@@ -622,7 +698,8 @@
       "artista": "Lupillo Rivera X Aleman X Santa Fe Klan X B-Real X Snoop Dogg",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3328-mxkzx9sp16caf0.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lupillo-Rivera-Aleman-Santa-Fe-Klan-B-Real-Snoop-Dogg---Gran-mxkzxe00c78f8f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lupillo-Rivera-Aleman-Santa-Fe-Klan-B-Real-Snoop-Dogg---Gran-mxkzxe00c78f8f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "fuerzaregida-pesopluma-igualitoamiapa",
@@ -630,7 +707,8 @@
       "artista": "Fuerza Regida X Peso Pluma",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3327-mxkzudfu5be2a0.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fuerza-Regida-X-Peso-Pluma---Igualito-A-Mi-Apa-Oficial-Video-mxkzuits6bc702.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fuerza-Regida-X-Peso-Pluma---Igualito-A-Mi-Apa-Oficial-Video-mxkzuits6bc702.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "yg-tyga-jonz-goloko",
@@ -638,7 +716,8 @@
       "artista": "YG X Tyga X Jon Z",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3326-mxkzo7slaffaff.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/YG---Go-Loko-ft-Tyga-Jon-Z-mxkzobm14d6ca3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/YG---Go-Loko-ft-Tyga-Jon-Z-mxkzobm14d6ca3.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "kiddtetoon-diegosmith-illuminati",
@@ -646,7 +725,8 @@
       "artista": "Kidd Tetoon X Diego Smith",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3325-mxkzlle2509199.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Illuminati---Kidd-Tetoon-feat-Diego-Smith-Video-Oficial-mxkzlpq3cd04cd.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Illuminati---Kidd-Tetoon-feat-Diego-Smith-Video-Oficial-mxkzlpq3cd04cd.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "ndkobi-ritorukai-belicogang",
@@ -654,7 +734,8 @@
       "artista": "ND Kobi X Ritorukai",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3324-mxkzhih73c199e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Belico-Gang-feat-ndkobiakajustinbieber-rit0rukai542-Visualiz-mxkzhxduc4aad6.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Belico-Gang-feat-ndkobiakajustinbieber-rit0rukai542-Visualiz-mxkzhxduc4aad6.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "ndkobi-youngaleexx-ritorukai-dimelowpro-alucin",
@@ -662,7 +743,8 @@
       "artista": "ND Kobi X Young Aleexx X Ritorukai X Dimelow Pro",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3323-mxkzetv6ced84f.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ND-Kobi---Alucin-feat-Young-Aleexx-Ritorukai-Dimelow-Pro-mxkzf47teb9330.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ND-Kobi---Alucin-feat-Young-Aleexx-Ritorukai-Dimelow-Pro-mxkzf47teb9330.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "tiagz-fuerzaregida-elalfa-tacataremix",
@@ -670,7 +752,8 @@
       "artista": "Tiagz X Fuerza Regida X El Alfa",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3322-mxkzbu9jaf0570.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tiagz-X-Fuerza-Regida-X-El-Alfa---TACATA-REMIX-Official-Vide-mxkzc4e37fe33f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tiagz-X-Fuerza-Regida-X-El-Alfa---TACATA-REMIX-Official-Vide-mxkzc4e37fe33f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "elalfa-pesopluma-plebada",
@@ -678,7 +761,8 @@
       "artista": "El Alfa X Peso Pluma",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3321-mxkz9jcn3df53e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EL-ALFA-X-Peso-Pluma---Plebada-Video-Oficial-mxkz9mms6a5353.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EL-ALFA-X-Peso-Pluma---Plebada-Video-Oficial-mxkz9mms6a5353.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "punto40-marcianeke-minimini",
@@ -686,7 +770,8 @@
       "artista": "Punto40 X Marcianeke",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3320-mxkz5k14a1a56c.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Mini-Mini---Punto40-Marcianeke-Official-Video-mxkz6symf47d45.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Mini-Mini---Punto40-Marcianeke-Official-Video-mxkz6symf47d45.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "superiority-towy-osquel-beltito-lean",
@@ -694,7 +779,8 @@
       "artista": "Superiority X Towy X Osquel X Beltito X Sammy & Falsetto",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3318-mxkz3j1g922314.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LEAN---Superiority-x-Towy-x-Osquel-x-Beltito-x-Sammy-x-False-mxkz3o8ya0c58f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LEAN---Superiority-x-Towy-x-Osquel-x-Beltito-x-Sammy-x-False-mxkz3o8ya0c58f.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "postmalone-21savage-rockstar",
@@ -702,7 +788,8 @@
       "artista": "Post Malone X 21 Savage",
       "album": "beerbongs & bentleys",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3317-mxkz0vwve51aeb.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Post-Malone---rockstar-Official-Music-Video-ft-21-Savage-mxkz141p6def23.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Post-Malone---rockstar-Official-Music-Video-ft-21-Savage-mxkz141p6def23.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "titodoublep-netonvega-linda",
@@ -710,7 +797,8 @@
       "artista": "Tito Double P X Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3316-mxkywr058cc688.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LINDA-Video-Oficial---Tito-Double-P-Neton-Vega-mxkyyd9h3a13e5.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LINDA-Video-Oficial---Tito-Double-P-Neton-Vega-mxkyyd9h3a13e5.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "mikywoodz-badbunny-estamosclear",
@@ -718,7 +806,8 @@
       "artista": "Miky Woodz X Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3315-mxkyuea90fbb91.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Miky-Woodz-Bad-Bunny---Estamos-Clear-Video-Oficial-mxkyuk1f3870f5.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Miky-Woodz-Bad-Bunny---Estamos-Clear-Video-Oficial-mxkyuk1f3870f5.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "juniorh-natanaelcano-pasoenculiacan",
@@ -726,7 +815,8 @@
       "artista": "Junior H X Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3314-mxkyseqgc151cd.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Paso-En-Culiacan-mxkysksd5516c8.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Paso-En-Culiacan-mxkysksd5516c8.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "victormendivil-fes",
@@ -734,7 +824,8 @@
       "artista": "Victor Mendivil",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3309-mxkwqssiab30be.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil---FES-Visualizer-mxkwrfv696ae58.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil---FES-Visualizer-mxkwrfv696ae58.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "omarcamacho-reyquinto-parka",
@@ -742,7 +833,8 @@
       "artista": "Omar Camacho X Rey Quinto",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3308-mxkwn6jg4c98f3.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho-Rey-Quinto---Parka-Lyric-Video-mxkwpxgld612ff.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho-Rey-Quinto---Parka-Lyric-Video-mxkwpxgld612ff.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "omarcamacho-kingofwatches",
@@ -750,7 +842,8 @@
       "artista": "Omar Camacho",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3308-mxkwn6jg4c98f3.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho---King-of-Watches-Lyric-Video-mxkwo4xrf26a13.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho---King-of-Watches-Lyric-Video-mxkwo4xrf26a13.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "omarcamacho-dreamerhats",
@@ -758,7 +851,8 @@
       "artista": "Omar Camacho",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3307-mxkwltqdaeecd6.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho---Dreamer-Hats-Video-Oficial-mxkwlw983952fe.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho---Dreamer-Hats-Video-Oficial-mxkwlw983952fe.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "thatmexicanot-paulwall-drodi-johnnydang",
@@ -766,7 +860,8 @@
       "artista": "That Mexican OT X Paul Wall X Drodi",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3306-mxkwkakk67d9ab.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/That-Mexican-OT---Johnny-Dang-feat-Paul-Wall-Drodi-Official--mxkwke66a85272.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/That-Mexican-OT---Johnny-Dang-feat-Paul-Wall-Drodi-Official--mxkwke66a85272.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "santafeklan-calibre50-betosierra-cuidandoelterritorio",
@@ -774,7 +869,8 @@
       "artista": "Santa Fe Klan X Calibre 50 X Beto Sierra",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3305-mxkwgniy49946c.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Santa-Fe-Klan-x-Calibre-50-x-Beto-Sierra---Cuidando-El-Terri-mxkwgq59a2a02b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Santa-Fe-Klan-x-Calibre-50-x-Beto-Sierra---Cuidando-El-Terri-mxkwgq59a2a02b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupomarcaregistrada-ceromiedo",
@@ -782,7 +878,8 @@
       "artista": "Grupo Marca Registrada",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3304-mxkwek2da8fe14.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Cero-Miedo-Official-Video-mxkwewqs09f36f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Cero-Miedo-Official-Video-mxkwewqs09f36f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupomarcaregistrada-eldoctor",
@@ -790,7 +887,8 @@
       "artista": "Grupo Marca Registrada",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3303-mxkwc4bje99b40.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marca-Registrada---El-Doctor-Corridos-2022-mxkwctgzbbf224.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marca-Registrada---El-Doctor-Corridos-2022-mxkwctgzbbf224.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupomarcaregistrada-alexfavela-joaquinmedina-elovrga",
@@ -798,7 +896,8 @@
       "artista": "Grupo Marca Registrada X Alex Favela X Joaquín Medina",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3301-mxkw9e5j7cb38c.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada-x-Alex-Favela-x-Joaquin-Medina---Elov-mxkw9ih2f02ee2.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada-x-Alex-Favela-x-Joaquin-Medina---Elov-mxkw9ih2f02ee2.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupomarcaregistrada-solomedejaste",
@@ -806,7 +905,8 @@
       "artista": "Grupo Marca Registrada",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3300-mxkw6oji0a253a.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Solo-Me-Dejaste-Official-Video-mxkw83l06326dc.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Solo-Me-Dejaste-Official-Video-mxkw83l06326dc.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupomarcaregistrada-elcomerciante-envivo",
@@ -814,7 +914,8 @@
       "artista": "Grupo Marca Registrada",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3299-mxkw4emv2d8ef2.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marca-Registrada---El-Comerciante-Live-mxkw58wwd0a6ad.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marca-Registrada---El-Comerciante-Live-mxkw58wwd0a6ad.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupomarcaregistrada-sifuerafacil",
@@ -822,7 +923,8 @@
       "artista": "Grupo Marca Registrada",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3298-mxkw2ls60c0f5e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Si-Fuera-Facil-Official-Video-mxkw2quzb5f28a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Si-Fuera-Facil-Official-Video-mxkw2quzb5f28a.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupomarcaregistrada-hoytodocambio",
@@ -830,7 +932,8 @@
       "artista": "Grupo Marca Registrada",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3297-mxkvzqscbf0337.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Hoy-Todo-Cambio-Official-Video-mxkw0hqo726d5a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Hoy-Todo-Cambio-Official-Video-mxkw0hqo726d5a.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupomarcaregistrada-intro",
@@ -838,7 +941,8 @@
       "artista": "Grupo Marca Registrada",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3296-mxkvy5955fee66.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Intro-THE-GOAT-Official-Audio-mxkvy9r1326838.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Marca-Registrada---Intro-THE-GOAT-Official-Audio-mxkvy9r1326838.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "elrabbanito-laformula",
@@ -846,7 +950,8 @@
       "artista": "El Rabbanito",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3295-mxkvvha2e79d51.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Formula---Video-Oficial---El-Rabbanito---DEL-Records-2026-mxkvvsbp4c6b0f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Formula---Video-Oficial---El-Rabbanito---DEL-Records-2026-mxkvvsbp4c6b0f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "elrabbanito-dandyhats",
@@ -854,7 +959,8 @@
       "artista": "El Rabbanito",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3294-mxkvsxyu45f692.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dandy-Hats---Video-Oficial---El-Rabbanito---DEL-Records-2026-mxkvuhbteed223.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dandy-Hats---Video-Oficial---El-Rabbanito---DEL-Records-2026-mxkvuhbteed223.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "elrabbanito-elbrilla",
@@ -862,7 +968,8 @@
       "artista": "El Rabbanito",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3272-mxkseltv5b1501.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Brilla---Visualizer---El-Rabbanito---DEL-Records-2026-mxkvredo901d39.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Brilla---Visualizer---El-Rabbanito---DEL-Records-2026-mxkvredo901d39.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupoferoz-elfish",
@@ -870,7 +977,8 @@
       "artista": "Grupo Feroz",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3293-mxkvnwzi346349.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Fish-mxkvo8ztbe4bc6.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Fish-mxkvo8ztbe4bc6.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "lostucanesdetijuana-lachona",
@@ -878,7 +986,8 @@
       "artista": "Los Tucanes De Tijuana",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3292-mxkvk8h77d0945.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Chona---Los-Tucanes-De-Tijuana-Clasicos-de-Los-Tucanes-mxkvkl6teb3982.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Chona---Los-Tucanes-De-Tijuana-Clasicos-de-Los-Tucanes-mxkvkl6teb3982.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "travisscott-stargazing",
@@ -886,7 +995,8 @@
       "artista": "Travis Scott",
       "album": "ASTROWORLD",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3289-mxkud7avf85a4f.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott---STARGAZING-Audio-mxkukt9w624cfd.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott---STARGAZING-Audio-mxkukt9w624cfd.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "jackboys-travisscott-dontoliver-whattodo",
@@ -894,7 +1004,8 @@
       "artista": "JACKBOYS X Travis Scott X Don Toliver",
       "album": "JACKBOYS",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3291-mxkuh46sd839b2.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/JACKBOYS-Travis-Scott---WHAT-TO-DO-Audio-ft-Don-Toliver-mxkuhedhcc25aa.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/JACKBOYS-Travis-Scott---WHAT-TO-DO-Audio-ft-Don-Toliver-mxkuhedhcc25aa.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "travisscott-youngthug-mia-franchise",
@@ -902,7 +1013,8 @@
       "artista": "Travis Scott X Young Thug X M.I.A.",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3290-mxkuf7an48fcc5.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott-feat-Young-Thug-M-I-A---FRANCHISE-Official-Musi-mxkufbld960894.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott-feat-Young-Thug-M-I-A---FRANCHISE-Official-Musi-mxkufbld960894.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "travisscott-drake-sickomode",
@@ -910,7 +1022,8 @@
       "artista": "Travis Scott X Drake",
       "album": "ASTROWORLD",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3289-mxkud7avf85a4f.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott---SICKO-MODE-ft-Drake-mxkudane98a694.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott---SICKO-MODE-ft-Drake-mxkudane98a694.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "travisscott-playboicarti-fein",
@@ -918,7 +1031,8 @@
       "artista": "Travis Scott X Playboi Carti",
       "album": "UTOPIA",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3288-mxkua2sq9f6bda.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott---FE-N-ft-Playboi-Carti-mxkuawf2913cc1.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Travis-Scott---FE-N-ft-Playboi-Carti-mxkuawf2913cc1.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "natanaelcano-lafactura",
@@ -926,7 +1040,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3286-mxktqpaj9a48c8.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/4-Natanael-Cano---La-Factura-Lyric-Video-mxktjo0vd3cbb7.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/4-Natanael-Cano---La-Factura-Lyric-Video-mxktjo0vd3cbb7.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanaelcano-poramarteasi",
@@ -934,7 +1049,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3286-mxktqpaj9a48c8.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/6-Natanael-Cano---Por-Amarte-Asi-Lyric-Video-mxktjthjb5ec24.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/6-Natanael-Cano---Por-Amarte-Asi-Lyric-Video-mxktjthjb5ec24.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "disfrutolomalo",
@@ -950,7 +1066,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3284-mxkto4jcc6ca87.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Blancanieves-Official-Video-mxktl1r15dfa75.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Blancanieves-Official-Video-mxktl1r15dfa75.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanaelcano-morritas",
@@ -958,7 +1075,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3283-mxktjj5yaebe6f.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Morritas-Official-Video-mxktkifg04968a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Morritas-Official-Video-mxktkifg04968a.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanaelcano-diamantes",
@@ -966,7 +1084,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3282-mxktd6l76be2e5.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Diamantes-Official-Video-mxktcxwr77837a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Diamantes-Official-Video-mxktcxwr77837a.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanaelcano-masaltasquebajadas",
@@ -974,7 +1093,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3277-mxkswnhz8117b8.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Mas-Altas-Que-Bajadas-mxktcy5w5a988d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Mas-Altas-Que-Bajadas-mxktcy5w5a988d.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanaelcano-arriba",
@@ -982,7 +1102,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3281-mxkt8imeccb5d2.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Arriba-Official-Video-mxkt9hk5cd17fe.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Arriba-Official-Video-mxkt9hk5cd17fe.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanaelcano-marazul",
@@ -990,7 +1111,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3280-mxkt6dycf6efd7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Mar-Azul-Official-Video-mxkt6i4x183759.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---Mar-Azul-Official-Video-mxkt6i4x183759.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanaelcano-omevoyotevas",
@@ -998,7 +1120,8 @@
       "artista": "Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3279-mxkt47l7393728.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---O-Me-Voy-O-Te-Vas-Official-Video-mxkt4bbp432aa9.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano---O-Me-Voy-O-Te-Vas-Official-Video-mxkt4bbp432aa9.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "gabitoballesteros-natanaelcano-presidente",
@@ -1006,7 +1129,8 @@
       "artista": "Gabito Ballesteros X Natanael Cano X Luis R Conriquez X Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3278-mxkt1mk092fd73.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/PRESIDENTE-Video-Oficial---Gabito-Ballesteros-Natanael-Cano--mxkt1rax7a6f3c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/PRESIDENTE-Video-Oficial---Gabito-Ballesteros-Natanael-Cano--mxkt1rax7a6f3c.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanaelcano-gabitoballesteros-cuernoazulado",
@@ -1014,7 +1138,8 @@
       "artista": "Natanael Cano X Gabito Ballesteros",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3277-mxkswnhz8117b8.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano-ft-Gabito-Ballesteros---Cuerno-Azulado-La-canc-mxkswr688ecfb5.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano-ft-Gabito-Ballesteros---Cuerno-Azulado-La-canc-mxkswr688ecfb5.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupofirme-herenciadegrandes-amordeantes",
@@ -1022,7 +1147,8 @@
       "artista": "Grupo Firme X Herencia De Grandes",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3276-mxkst95ucde457.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Firme---Herencia-de-Grandes---Amor-De-Antes-Video-Ofic-mxksteuce7b11b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Firme---Herencia-de-Grandes---Amor-De-Antes-Video-Ofic-mxksteuce7b11b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "herenciadegrandes-noregreses",
@@ -1030,7 +1156,8 @@
       "artista": "Herencia De Grandes",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3275-mxksrcr3166faf.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Herencia-De-Grandes---No-Regreses-Official-Video-mxksrfwf935106.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Herencia-De-Grandes---No-Regreses-Official-Video-mxksrfwf935106.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "herenciadegrandes-fugadeljefe",
@@ -1038,7 +1165,8 @@
       "artista": "Herencia De Grandes",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3274-mxksnz745cc2ec.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fuga-Del-Jefe--Herencia-De-Grandes-Letra-mxkso3t1553067.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fuga-Del-Jefe--Herencia-De-Grandes-Letra-mxkso3t1553067.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "herenciadegrandes-yaborracho",
@@ -1046,7 +1174,8 @@
       "artista": "Herencia De Grandes",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3273-mxkslsrf8b93c3.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Herencia-De-Grandes---Ya-Borracho-Official-Video-mxkslw2a95a72f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Herencia-De-Grandes---Ya-Borracho-Official-Video-mxkslw2a95a72f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "elrabbanito-codiciado-cheers",
@@ -1054,7 +1183,8 @@
       "artista": "El Rabbanito X Codiciado",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3272-mxkseltv5b1501.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cheers---Video-Oficial---El-Rabbanito-y-Codiciado---DEL-Reco-mxksf3vzcbb698.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cheers---Video-Oficial---El-Rabbanito-y-Codiciado---DEL-Reco-mxksf3vzcbb698.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupoaztteca-lamedusa",
@@ -1062,7 +1192,8 @@
       "artista": "Grupo Aztteca",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3271-mxks6jbhcd3888.webp",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Medusa-mxksbylee5f432.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Medusa-mxksbylee5f432.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupoaztteca-lacitafresita",
@@ -1070,7 +1201,8 @@
       "artista": "Grupo Aztteca",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3269-mxks30aaa04516.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Cita-Fresita---Grupo-Aztteca-Lyric-Video-mxks4z53726f09.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Cita-Fresita---Grupo-Aztteca-Lyric-Video-mxks4z53726f09.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "grupoaztteca-luisrconriquez-oscarmaydon-lacitafresita2",
@@ -1078,7 +1210,8 @@
       "artista": "Grupo Aztteca X Luis R Conriquez X Oscar Maydon",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3270-mxks301l7b80f8.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Aztteca-Luis-R-Conriquez-Oscar-Maydon---La-Cita-Fresit-mxks4ytp8a3d94.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Aztteca-Luis-R-Conriquez-Oscar-Maydon---La-Cita-Fresit-mxks4ytp8a3d94.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "saidnorzagaray-cristianesparza-venybesame",
@@ -1086,7 +1219,8 @@
       "artista": "Said Norzagaray X Cristian Esparza",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3268-mxkrsncff668fd.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Said-Norzagaray-Cristian-Esparza---Ven-y-Besame-Video-Oficia-mxkrub496f1290.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Said-Norzagaray-Cristian-Esparza---Ven-y-Besame-Video-Oficia-mxkrub496f1290.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "tombochio-0a100",
@@ -1094,7 +1228,8 @@
       "artista": "Tombochio",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3267-mxkrpjln80d559.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tombochio---0-A-100-Official-Video-mxkrqky0426296.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tombochio---0-A-100-Official-Video-mxkrqky0426296.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "ilimitado-borrachodecochera",
@@ -1102,7 +1237,8 @@
       "artista": "Ilimitado",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3264-mxkrgaw79ff9e2.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Borracho-De-Cochera-mxkrglhc9f45e3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Borracho-De-Cochera-mxkrglhc9f45e3.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "ladiferencia-sinfindelucro",
@@ -1110,7 +1246,8 @@
       "artista": "La Diferencia",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3263-mxkrbpnz4bba86.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Sin-Fin-De-Lucro---Video-Oficial---LA-DIFERENCIA---DEL-Recor-mxkrgm28649186.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Sin-Fin-De-Lucro---Video-Oficial---LA-DIFERENCIA---DEL-Recor-mxkrgm28649186.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "elfantasma-calibre50-borrachodecochera",
@@ -1118,7 +1255,8 @@
       "artista": "El Fantasma X Calibre 50",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3266-mxkrgan32f967b.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Fantasma-Calibre-50---Borracho-De-Cochera-Video-Musical-mxkrhyeg75f855.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Fantasma-Calibre-50---Borracho-De-Cochera-Video-Musical-mxkrhyeg75f855.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "reyquinto-pesopluma-atravesao",
@@ -1126,7 +1264,8 @@
       "artista": "Rey Quinto X Peso Pluma",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3261-mxkr6b0e84b50f.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Rey-Quinto-Peso-Pluma---ATRAVESAO-Visualizer-mxkr6iiof38d81.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Rey-Quinto-Peso-Pluma---ATRAVESAO-Visualizer-mxkr6iiof38d81.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "juanfreer-legionrg-lossuenossetrabajan",
@@ -1134,7 +1273,8 @@
       "artista": "Juan Freer X Legion RG",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3262-mxkr986oe39074.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Juan-Freer-x-Legion-RG---Los-Suenos-Se-Trabajan-Video-Oficia-mxkr9qux25a7b3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Juan-Freer-x-Legion-RG---Los-Suenos-Se-Trabajan-Video-Oficia-mxkr9qux25a7b3.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "victorvalverde-jrtorres-elmayordelosranas",
@@ -1142,7 +1282,8 @@
       "artista": "Victor Valverde X JR Torres",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3260-mxkqxcoe78c767.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Valverde-x-JR-Torres---El-Mayor-de-Los-Ranas-Video-Of-mxkr3l2za2490b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Valverde-x-JR-Torres---El-Mayor-de-Los-Ranas-Video-Of-mxkr3l2za2490b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "t3relemento-gerardoortiz-aerolineacarrillo",
@@ -1150,7 +1291,8 @@
       "artista": "T3R Elemento X Gerardo Ortiz",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3259-mxkqtuvvf70236.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Aerolinea-Carrillo---Video-Oficial---T3R-Elemento-Ft-Gerardo-mxkqtxy085b98b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Aerolinea-Carrillo---Video-Oficial---T3R-Elemento-Ft-Gerardo-mxkqtxy085b98b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "claveespecial-mana",
@@ -1159,7 +1301,8 @@
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3258-mxkqr1lj8b8fb1.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Clave-Especial---MANA-Video-Oficial-mxkqqt2qcc3b9f.mp3",
-      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/mana-claveespecial.mp4"
+      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/mana-claveespecial.mp4",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "1nonly-freddiedredd-grailed",
@@ -1168,7 +1311,8 @@
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3254-mxkpi6io71f6bf.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1nonly---GRAILED-feat-Freddie-Dredd-Official-Music-Video-mxkpi9snff8899.mp3",
-      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/grailed-1nonly.mp4"
+      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/grailed-1nonly.mp4",
+      "genero": "Hip Hop"
     },
     {
       "id": "yovngchimi-babyfather20",
@@ -1176,7 +1320,8 @@
       "artista": "YOVNGCHIMI X Myke Towers X Arcángel X Ñengo Flow",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3216-mxkgksjd367a6a.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BABY-FATHER-2-0---YOVNGCHIMI-ft-Myke-Towers-Arcangel-Nengo-F-mxkglbks240623.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BABY-FATHER-2-0---YOVNGCHIMI-ft-Myke-Towers-Arcangel-Nengo-F-mxkglbks240623.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "slayter-yovngchimi-losgremlins",
@@ -1184,7 +1329,8 @@
       "artista": "SLAYTER X YOVNGCHIMI",
       "album": "malas decisiones",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3215-mxkgfngtf7557d.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SLAYTER-YOVNGCHIMI---los-gremlins-Video-Oficial-malas-decisi-mxkggabw028138.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SLAYTER-YOVNGCHIMI---los-gremlins-Video-Oficial-malas-decisi-mxkggabw028138.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "yovngchimi-fdoelinfaltable",
@@ -1192,7 +1338,8 @@
       "artista": "YOVNGCHIMI",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3214-mxkgbce419870e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/YOVNGCHIMI---FDO-EL-INFALTABLE-Official-Video-mxkgc7ty52e16c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/YOVNGCHIMI---FDO-EL-INFALTABLE-Official-Video-mxkgc7ty52e16c.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "titodoublep-entretuyyo",
@@ -1200,7 +1347,8 @@
       "artista": "Tito Double P",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3211-mxkfbzh1e648df.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ENTRE-TU-Y-YO---Tito-Double-P-Video-Oficial-mxkfbrtv2e8d0c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ENTRE-TU-Y-YO---Tito-Double-P-Video-Oficial-mxkfbrtv2e8d0c.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "titodoublep-porsusbesos",
@@ -1208,7 +1356,8 @@
       "artista": "Tito Double P",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3212-mxkfe6nca9d6ba.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Por-Sus-Besos---Tito-Double-P-Video-Oficial-mxkfe9mle8c6cb.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Por-Sus-Besos---Tito-Double-P-Video-Oficial-mxkfe9mle8c6cb.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "titodoublep-francia",
@@ -1216,7 +1365,8 @@
       "artista": "Tito Double P",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3210-mxkf85744e99d4.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FRANCIA---Tito-Double-P-Lyric-Video-mxkf98z468f958.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FRANCIA---Tito-Double-P-Lyric-Video-mxkf98z468f958.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "titodoublep-ellokeron",
@@ -1224,7 +1374,8 @@
       "artista": "Tito Double P",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3209-mxkf4svwe81d9f.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Lokeron-Video-Oficial---Tito-Double-P-mxkf5xqu5dea93.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Lokeron-Video-Oficial---Tito-Double-P-mxkf5xqu5dea93.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "titodoublep-tattoo",
@@ -1232,7 +1383,8 @@
       "artista": "Tito Double P",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3208-mxkezop62c8255.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tattoo---Tito-Double-P-Video-Oficial-mxkezw8d0e3c8c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tattoo---Tito-Double-P-Video-Oficial-mxkezw8d0e3c8c.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "regulomolina-oscarmaydon-netonvega-canasteo",
@@ -1240,7 +1392,8 @@
       "artista": "Regulo Molina X Oscar Maydon X Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3121-mxjiiv64586165.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Canasteo---Regulo-Molina-Oscar-Maydon-y-Neton-Vega-Video-ofi-mxjiki464478db.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Canasteo---Regulo-Molina-Oscar-Maydon-y-Neton-Vega-Video-ofi-mxjiki464478db.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "victormendivil-tutankamon",
@@ -1248,7 +1401,8 @@
       "artista": "Victor Mendivil",
       "album": "Tutankamón",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3119-mxjhnucx9c85bc.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1-Tutankamon---Victor-Mendivil-Visualizer-Oficial-mxjhnz9y7621a5.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1-Tutankamon---Victor-Mendivil-Visualizer-Oficial-mxjhnz9y7621a5.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "victormendivil-cairo",
@@ -1256,7 +1410,8 @@
       "artista": "Victor Mendivil",
       "album": "Tutankamón",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3119-mxjhnucx9c85bc.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/2-Cairo---Victor-Mendivil-Visualizer-oficial-mxjhwka2bf72eb.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/2-Cairo---Victor-Mendivil-Visualizer-oficial-mxjhwka2bf72eb.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "victormendivilxfenixflexin-pv",
@@ -1264,7 +1419,8 @@
       "artista": "Victor Mendivil X Fenix Flexin",
       "album": "Tutankamón",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3119-mxjhnucx9c85bc.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/5-P-V---Victor-Mendivil-x-Fenix-Flexin-Visualizer-Oficial-mxji1r49f23dd7.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/5-P-V---Victor-Mendivil-x-Fenix-Flexin-Visualizer-Oficial-mxji1r49f23dd7.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "victormendivil-rafagasalviento",
@@ -1272,7 +1428,8 @@
       "artista": "Victor Mendivil",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3120-mxjhs03fe9fe7d.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil---Rafagas-Al-Viento-Lyric-Video-mxjhsamxe7e530.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil---Rafagas-Al-Viento-Lyric-Video-mxjhsamxe7e530.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "xxxtentacion-hope",
@@ -1280,7 +1437,8 @@
       "artista": "XXXTENTACION",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3105-mxiknjigf66d9b.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Hope-mxijd53jdfbe48.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Hope-mxijd53jdfbe48.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "krushedslowed",
@@ -1288,7 +1446,8 @@
       "artista": "",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3106-mxikodz4152485.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/krushed-slowed-mxij8wrza32e12.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/krushed-slowed-mxij8wrza32e12.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "antrobearssuperslowed",
@@ -1296,7 +1455,8 @@
       "artista": "",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3107-mxikpkax9991b2.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ANTROBEARS-Super-Slowed-mxijdj03a438db.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ANTROBEARS-Super-Slowed-mxijdj03a438db.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "xxxtentacionxtrippieredd-fcklove",
@@ -1304,7 +1464,8 @@
       "artista": "XXXTENTACION X Trippie Redd",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3091-mxik6qiqe89b6e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/F-ck-love-XXXTENTACIONXXX-Ft-Trippie-Redd-mxije9x7dff453.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/F-ck-love-XXXTENTACIONXXX-Ft-Trippie-Redd-mxije9x7dff453.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "badbunny-tunometescabra",
@@ -1312,7 +1473,8 @@
       "artista": "Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3093-mxik8t6ke81784.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---TU-NO-METES-CABRA-Video-Oficial-mxijek8ia8d49c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---TU-NO-METES-CABRA-Video-Oficial-mxijek8ia8d49c.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "dukixneopistea-diablasoytufanatico",
@@ -1320,7 +1482,8 @@
       "artista": "Duki X Neo Pistea",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3108-mxikru4qa30d3d.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Neo-Pistea---Diabla-Soy-Tu-Fanatico-mxijekj481d3d2.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Neo-Pistea---Diabla-Soy-Tu-Fanatico-mxijekj481d3d2.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "lilpeep-16lines",
@@ -1328,7 +1491,8 @@
       "artista": "Lil Peep",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3096-mxikcw5h16bed0.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep----16-Lines-Official-Video-mxijf1o4e4c001.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep----16-Lines-Official-Video-mxijf1o4e4c001.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "kiddkeo-superstars",
@@ -1336,7 +1500,8 @@
       "artista": "Kidd Keo",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3109-mxikt4bl8dcf8a.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/KIDD-KEO---SUPERSTARS-mxijf1tgc53154.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/KIDD-KEO---SUPERSTARS-mxijf1tgc53154.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "victormendivilxoscarmaydon-mejoresjordans",
@@ -1344,7 +1509,8 @@
       "artista": "Victor Mendivil X Oscar Maydon",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3113-mxjh4qeuddabdd.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/VICTOR-MENDIVIL-X-OSCAR-MAYDON-MEJORES-JORDANS-ENGLISH-SUBTI-mxijf9k1b5d862.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/VICTOR-MENDIVIL-X-OSCAR-MAYDON-MEJORES-JORDANS-ENGLISH-SUBTI-mxijf9k1b5d862.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "lilpump-drugaddicts",
@@ -1352,7 +1518,8 @@
       "artista": "Lil Pump",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3099-mxikgjzxafa1b4.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Drug-Addicts-Official-Music-Video-mxijfhc3b3d269.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Drug-Addicts-Official-Music-Video-mxijfhc3b3d269.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "kevinamfxmillonario-ponte",
@@ -1360,7 +1527,8 @@
       "artista": "Kevin AMF X Millonario",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3115-mxjh6fgc16d396.webp",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kevin-AMF-Millonario---Ponte-Video-Oficial-mxijg08i8ab319.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kevin-AMF-Millonario---Ponte-Video-Oficial-mxijg08i8ab319.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "duki-madara",
@@ -1368,7 +1536,8 @@
       "artista": "Duki",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3117-mxjhaf1oa52ac7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Madara-mxijg2ald8a9b9.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Madara-mxijg2ald8a9b9.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "egovert-shakira",
@@ -1376,7 +1545,8 @@
       "artista": "Egovert",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3118-mxjhbb6oaeff4e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SHAKIRA-FT-EGOVERT-Prod-nategoyard-mxijg8ax4ea292.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SHAKIRA-FT-EGOVERT-Prod-nategoyard-mxijg8ax4ea292.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "ovixkikoelcrazy-claroquesi",
@@ -1384,7 +1554,8 @@
       "artista": "Ovi X Kiko El Crazy",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3133-mxjjlxef6902ce.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi-x-Kiko-El-Crazy---Claro-Que-Si-Official-Video-mxijgev126a3b8.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi-x-Kiko-El-Crazy---Claro-Que-Si-Official-Video-mxijgev126a3b8.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "victormendivilxoscarmaydon-mejoresjordans2",
@@ -1392,7 +1563,8 @@
       "artista": "Victor Mendivil X Oscar Maydon",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3114-mxjh4q6i666fbb.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil-x-Oscar-Maydon---Mejores-Jordans-2-Video-Ofi-mxijgkz4fe7154.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil-x-Oscar-Maydon---Mejores-Jordans-2-Video-Ofi-mxijgkz4fe7154.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "kiddkeo-traplife",
@@ -1400,7 +1572,8 @@
       "artista": "Kidd Keo",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3109-mxikt4bl8dcf8a.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/KIDD-KEO---TRAP-LIFE-mxijgm4v8af60a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/KIDD-KEO---TRAP-LIFE-mxijgm4v8af60a.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "liltecca-ransom",
@@ -1408,7 +1581,8 @@
       "artista": "Lil Tecca",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3132-mxjjk9hw59c91d.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Tecca---Ransom-Official-Music-Video-mxijgmwi51e74e.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Tecca---Ransom-Official-Music-Video-mxijgmwi51e74e.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "millonarioxlalote-lascuentas",
@@ -1416,7 +1590,8 @@
       "artista": "Millonario X Lalote",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3134-mxjjn0r3b93bf7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario-Lalote---Las-Cuentas-Video-Oficial-mxijgrry3b713c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario-Lalote---Las-Cuentas-Video-Oficial-mxijgrry3b713c.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "elmorenomexicano-laovejanegra",
@@ -1424,7 +1599,8 @@
       "artista": "El Moreno Mexicano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3123-mxjixezo4a7e18.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Oveja-Negra---El-Moreno-Mexicano-Official-Video-mxijgvd93100d0.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/La-Oveja-Negra---El-Moreno-Mexicano-Official-Video-mxijgvd93100d0.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "xxxtentacion-moonlight",
@@ -1432,7 +1608,8 @@
       "artista": "XXXTENTACION",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3105-mxiknjigf66d9b.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---MOONLIGHT-OFFICIAL-MUSIC-VIDEO-mxijh0hn6824f8.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---MOONLIGHT-OFFICIAL-MUSIC-VIDEO-mxijh0hn6824f8.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "badbunnyxgigoloylaexce-sextosentido",
@@ -1440,7 +1617,8 @@
       "artista": "Bad Bunny X Gigolo Y La Exce",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3131-mxjjhz8u14eb1b.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bad-Bunny-x-Gigolo-La-Exce---Sexto-Sentido-Video-Oficial-mxijhmozfaffb7.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bad-Bunny-x-Gigolo-La-Exce---Sexto-Sentido-Video-Oficial-mxijhmozfaffb7.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "badbunny-yonaguni",
@@ -1448,7 +1626,8 @@
       "artista": "Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3129-mxjjekb701b5b7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bad-Bunny---Yonaguni-Video-Oficial-mxijhscz86a8fd.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bad-Bunny---Yonaguni-Video-Oficial-mxijhscz86a8fd.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "lilpeep-savethatshit",
@@ -1456,7 +1635,8 @@
       "artista": "Lil Peep",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3127-mxjjc6g8481c1a.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---Save-That-Shit-Official-Video-mxiji6ika5144f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---Save-That-Shit-Official-Video-mxiji6ika5144f.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "millonario-ellalosabebien",
@@ -1464,7 +1644,8 @@
       "artista": "Millonario",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3128-mxjjdcwaa1c764.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario-Ella-Lo-Sabe-Bien-mxiji7kq415dfa.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario-Ella-Lo-Sabe-Bien-mxiji7kq415dfa.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "dukixkhea-shedontgiveafo",
@@ -1472,7 +1653,8 @@
       "artista": "Duki X Khea",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3130-mxjjg6fl5a5b57.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Duki---She-Don-t-Give-a-FO-ft-Khea-Prod-by-Omar-Varela-mxijie8w6fd5ae.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Duki---She-Don-t-Give-a-FO-ft-Khea-Prod-by-Omar-Varela-mxijie8w6fd5ae.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "lilpump-esskeetit",
@@ -1480,7 +1662,8 @@
       "artista": "Lil Pump",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3135-mxjjo37ta5d270.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---ESSKEETIT-Official-Music-Video-mxijigd4112a94.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---ESSKEETIT-Official-Music-Video-mxijigd4112a94.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "kodakblackxxxxtentacion-rollinpeace",
@@ -1488,7 +1671,8 @@
       "artista": "Kodak Black X XXXTENTACION",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3136-mxjjpidj81e6af.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kodak-Black---Roll-In-Peace-feat-XXXTentacion-Official-Music-mxijiyrj53ca36.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kodak-Black---Roll-In-Peace-feat-XXXTentacion-Official-Music-mxijiyrj53ca36.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "arcangelxbadbunny-meacostumbre",
@@ -1496,7 +1680,8 @@
       "artista": "Arcángel X Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3137-mxjjqx83b00295.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Arcangel-Bad-Bunny---Me-Acostumbre-Video-Oficial-mxijj5nx04acad.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Arcangel-Bad-Bunny---Me-Acostumbre-Video-Oficial-mxijj5nx04acad.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "santafeklanxdukixpesopluma-nosonklle",
@@ -1504,7 +1689,8 @@
       "artista": "Santa Fe Klan X Duki X Peso Pluma",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3090-mxik4og5fad86b.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SANTA-FE-KLAN-DUKI-PESO-PLUMA---NO-SON-KLLE-Video-Oficial-mxijjhme9cb6e0.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SANTA-FE-KLAN-DUKI-PESO-PLUMA---NO-SON-KLLE-Video-Oficial-mxijjhme9cb6e0.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "kiddkeoxyay-mavie",
@@ -1512,7 +1698,8 @@
       "artista": "Kidd Keo X Yay",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3138-mxjjruys070f8e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/kidd-Keo---Ma-Vie-feat-Yay-Bienvenidos-a-YONKILAND-Lyric-Vid-mxijjnzwbce670.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/kidd-Keo---Ma-Vie-feat-Yay-Bienvenidos-a-YONKILAND-Lyric-Vid-mxijjnzwbce670.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "lilpeepxliltracy-awfulthings",
@@ -1520,7 +1707,8 @@
       "artista": "Lil Peep X Lil Tracy",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3184-mxkdpple15f755.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---Awful-Things-feat-Lil-Tracy-Official-Video-mxijk5d0c5bb29.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---Awful-Things-feat-Lil-Tracy-Official-Video-mxijk5d0c5bb29.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "millonario-manejandobienrapido",
@@ -1528,7 +1716,8 @@
       "artista": "Millonario",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3185-mxkdppkxb5f3fa.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario---Manejando-bien-rapido-TRAPYNOLLORES-Video-No-Of-mxijkdkg01f2b3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario---Manejando-bien-rapido-TRAPYNOLLORES-Video-No-Of-mxijkdkg01f2b3.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "duki-goteo",
@@ -1536,7 +1725,8 @@
       "artista": "Duki",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3095-mxikbxi6847dd9.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Goteo-Video-Oficial-mxijkhr3e97ea3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Goteo-Video-Oficial-mxijkhr3e97ea3.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "lilpumpxanuelaa-illuminati",
@@ -1544,7 +1734,8 @@
       "artista": "Lil Pump X Anuel AA",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3139-mxjjsrvyd99f91.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump-Anuel-AA---ILLUMINATI-Official-Music-Video-mxijkmil94ccb6.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump-Anuel-AA---ILLUMINATI-Official-Music-Video-mxijkmil94ccb6.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "bunnygirl",
@@ -1552,7 +1743,8 @@
       "artista": "",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bunny-Girl-mxijko439b14c1.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bunny-Girl-mxijko439b14c1.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "badbunnyxjhaycortez-dakiti",
@@ -1560,7 +1752,8 @@
       "artista": "Bad Bunny X Jhay Cortez",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3094-mxik9uxn16346b.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY-x-JHAY-CORTEZ---DAKITI-Video-Oficial-mxijl0p2876a0e.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY-x-JHAY-CORTEZ---DAKITI-Video-Oficial-mxijl0p2876a0e.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "omarcamachoxoscarmaydon-laciudaddelsol",
@@ -1568,7 +1761,8 @@
       "artista": "Omar Camacho X Oscar Maydon",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3097-mxike7ia7f6612.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho-x-Oscar-Maydon---La-Ciudad-Del-Sol-mxijl69le46a5e.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Omar-Camacho-x-Oscar-Maydon---La-Ciudad-Del-Sol-mxijl69le46a5e.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "kiddkeo-comovas",
@@ -1576,7 +1770,8 @@
       "artista": "Kidd Keo",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3186-mxkdu61g66691b.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Como-vas-mxijlirg9955db.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Como-vas-mxijlirg9955db.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "marshmelloxlilpeep-spotlight",
@@ -1584,7 +1779,8 @@
       "artista": "Marshmello X Lil Peep",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3188-mxkdu5n5f45064.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marshmello-x-Lil-Peep---Spotlight-Official-Music-Video-mxijljgi45d689.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marshmello-x-Lil-Peep---Spotlight-Official-Music-Video-mxijljgi45d689.mp3",
+      "genero": "Electrónica"
     },
     {
       "id": "elmillonariobmxdaniflowmx-platano",
@@ -1592,7 +1788,8 @@
       "artista": "ElMillonarioBM X DaniFlowMX",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3187-mxkdu64y116e99.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ELMILLONARIOBM-ft-DaniFlowMX---Platano-Video-Oficial-mxijm5jn800ab9.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ELMILLONARIOBM-ft-DaniFlowMX---Platano-Video-Oficial-mxijm5jn800ab9.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "dukixasanxyesan-chicoestrella",
@@ -1600,7 +1797,8 @@
       "artista": "Duki X Asan X Yesan",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3098-mxikfbkm4e5ec1.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Chico-Estrella-Video-Oficial-ft-Asan-Yesan-mxijmfc5c021d4.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Chico-Estrella-Video-Oficial-ft-Asan-Yesan-mxijmfc5c021d4.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "lilpump-racksonracks",
@@ -1608,7 +1806,8 @@
       "artista": "Lil Pump",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3099-mxikgjzxafa1b4.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Racks-on-Racks-Official-Music-Video-mxijmqd709a508.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Racks-on-Racks-Official-Music-Video-mxijmqd709a508.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "arcangelxbadbunnyxdjluianxmamb-tunoviveasi",
@@ -1616,7 +1815,8 @@
       "artista": "Arcángel X Bad Bunny X DJ Luian X Mambo Kingz",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3100-mxikhjsn802ba9.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Arcangel-x-Bad-Bunny-X-Dj-Luian-X-Mambo-Kingz---Tu-No-Vive-A-mxijmvipde642a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Arcangel-x-Bad-Bunny-X-Dj-Luian-X-Mambo-Kingz---Tu-No-Vive-A-mxijmvipde642a.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "pixy-legacysloweddown",
@@ -1624,7 +1824,8 @@
       "artista": "PIXY",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3190-mxkdwo8l891aae.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/PIXY---LEGACY-Slowed-down-mxijmvrcea5303.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/PIXY---LEGACY-Slowed-down-mxijmvrcea5303.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "rusherkingxtiagopzkxkheaxlitki-ademasdemiremix",
@@ -1632,7 +1833,8 @@
       "artista": "Rusherking X Tiago PZK X Khea X LIT Killah X Duki X Maria Becerra",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3189-mxkdwoh11e7354.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Rusherking-Tiago-PZK-KHEA-LIT-Killah-Duki-Maria-Becerra---AD-mxijn19b5e341d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Rusherking-Tiago-PZK-KHEA-LIT-Killah-Duki-Maria-Becerra---AD-mxijn19b5e341d.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "dukixbizarrap-bzrpmusicsessions50",
@@ -1640,7 +1842,8 @@
       "artista": "Duki X Bizarrap",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3101-mxikiwq2337caf.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-BZRP-Music-Sessions-50-mxijndk4434f74.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-BZRP-Music-Sessions-50-mxijndk4434f74.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "kanyewestxlilpumpxadelegivens-iloveit",
@@ -1648,7 +1851,8 @@
       "artista": "Kanye West X Lil Pump X Adele Givens",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3099-mxikgjzxafa1b4.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kanye-West-Lil-Pump---I-Love-It-feat-Adele-Givens-Official-M-mxijnfip998b3e.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kanye-West-Lil-Pump---I-Love-It-feat-Adele-Givens-Official-M-mxijnfip998b3e.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "xxxtentacion-lookatme",
@@ -1656,7 +1860,8 @@
       "artista": "XXXTENTACION",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3105-mxiknjigf66d9b.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---Look-At-Me-Audio-mxijnmy8350233.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---Look-At-Me-Audio-mxijnmy8350233.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "badbunnyxozunaxfarrukoxarcange-diles",
@@ -1664,7 +1869,8 @@
       "artista": "Bad Bunny X Ozuna X Farruko X Arcángel X Ñengo Flow",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3102-mxikktcfcd822b.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Diles---Bad-Bunny-Ozuna-Farruko-Arcangel-Nengo-Flow-mxijo3xf82e3d1.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Diles---Bad-Bunny-Ozuna-Farruko-Arcangel-Nengo-Flow-mxijo3xf82e3d1.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "bandatierrasagradaxcolmillonor-elbuenoyelmalo",
@@ -1672,7 +1878,8 @@
       "artista": "Banda Tierra Sagrada X Colmillo Norteño",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3191-mxkdyzzr7d14dc.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Banda-Tierra-Sagrada-ft-Colmillo-Norteno---El-Bueno-y-el-mal-mxijoalg7c75bc.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Banda-Tierra-Sagrada-ft-Colmillo-Norteno---El-Bueno-y-el-mal-mxijoalg7c75bc.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "funkabnormalslowed",
@@ -1680,7 +1887,8 @@
       "artista": "",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3204-mxkepm7sad27e2.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FUNK-ABNORMAL-SLOWED-mxijob3oe131cb.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FUNK-ABNORMAL-SLOWED-mxijob3oe131cb.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "lilpeepxhorsehead-righthere",
@@ -1688,7 +1896,8 @@
       "artista": "Lil Peep X Horse Head",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3194-mxkeab3sb8bf95.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---right-here-feat-Horse-Head-Official-Audio-mxijoj3y14f25d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---right-here-feat-Horse-Head-Official-Audio-mxijoj3y14f25d.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "carteldesantaxelmillonariobm-burbujasdecristal",
@@ -1696,7 +1905,8 @@
       "artista": "Cartel de Santa X ElMillonarioBM",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3103-mxikln146800f1.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cartel-de-Santa-ELMILLONARIOBM---Burbujas-de-Cristal-Video-O-mxijokl335bc80.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cartel-de-Santa-ELMILLONARIOBM---Burbujas-de-Cristal-Video-O-mxijokl335bc80.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "dukixsalastkbronxluchossj-otravez",
@@ -1704,7 +1914,8 @@
       "artista": "Duki X Salastkbron X Lucho SSJ",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3104-mxikmilob612c1.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Salastkbron-Lucho-SSJ---Otra-Vez-mxijolh2e5470c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Salastkbron-Lucho-SSJ---Otra-Vez-mxijolh2e5470c.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "1nonlyxlilbubblegum-ashkaashh",
@@ -1713,7 +1924,8 @@
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3193-mxkeabb741a247.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1nonly-x-lilbubblegum---ash-kaashh-prod-nategoyard-mxijp2jhb0890a.mp3",
-      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/ashkaashh-1nonly.mp4"
+      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/ashkaashh-1nonly.mp4",
+      "genero": "Hip Hop"
     },
     {
       "id": "xxxtentacionxlilpumpxmalumaxsw-armsaroundyou",
@@ -1721,7 +1933,8 @@
       "artista": "XXXTENTACION X Lil Pump X Maluma X Swae Lee",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3196-mxkeaai2ef14ee.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION-Lil-Pump---Arms-Around-You-feat-Maluma-Swae-Lee-mxijoltcd8dc20.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION-Lil-Pump---Arms-Around-You-feat-Maluma-Swae-Lee-mxijoltcd8dc20.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "leftysmxsantafeklanxdhariusxck-pormimexicoremix",
@@ -1729,7 +1942,8 @@
       "artista": "Lefty SM X Santa Fe Klan X Dharius X C-Kan",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3195-mxkeaala2029e8.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Por-Mi-Mexico-Remix---Lefty-SM-Santa-Fe-Klan-Dharius-C-Kan-M-mxijp2xq101b98.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Por-Mi-Mexico-Remix---Lefty-SM-Santa-Fe-Klan-Dharius-C-Kan-M-mxijp2xq101b98.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanaelcanoxoscarmaydon-madonna",
@@ -1737,7 +1951,8 @@
       "artista": "Natanael Cano X Oscar Maydon",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano-Oscar-Maydon---Madonna-Lyric-Video-CantoYo-mxijpap747357b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano-Oscar-Maydon---Madonna-Lyric-Video-CantoYo-mxijpap747357b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "kiddkeoxeleaeldominio-serpienteveneno",
@@ -1745,7 +1960,8 @@
       "artista": "Kidd Keo X Ele A El Dominio",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3205-mxkeqj3afea7d6.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Serpiente-Veneno-feat-Ele-A-El-Dominio-Official-V-mxijpfql83f9d7.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Serpiente-Veneno-feat-Ele-A-El-Dominio-Official-V-mxijpfql83f9d7.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "lilpeep-thebrightside",
@@ -1753,7 +1969,8 @@
       "artista": "Lil Peep",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3207-mxketlvm4fbb8e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---The-Brightside-mxijq1ai50b487.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---The-Brightside-mxijq1ai50b487.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "millonarioxaleman-tiorico",
@@ -1761,7 +1978,8 @@
       "artista": "Millonario X Aleman",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3206-mxkerk0s909d9e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MILLONARIO-FT-ALEMAN---TIO-RICO-TRAPYNOLLORES-mxijrvo75338c4.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MILLONARIO-FT-ALEMAN---TIO-RICO-TRAPYNOLLORES-mxijrvo75338c4.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "duki-rockstar",
@@ -1769,7 +1987,8 @@
       "artista": "Duki",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Rockstar-Video-Oficial-mxijs7tn2cecda.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Rockstar-Video-Oficial-mxijs7tn2cecda.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "badbunny-dosmil16",
@@ -1777,7 +1996,8 @@
       "artista": "Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3112-mxjgwgj75af6ff.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bad-Bunny---Dos-Mil-16-360-Visualizer-Un-Verano-Sin-Ti-mxijsmxh143bad.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bad-Bunny---Dos-Mil-16-360-Visualizer-Un-Verano-Sin-Ti-mxijsmxh143bad.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "dukixmyketowers-nuevaera",
@@ -1785,7 +2005,8 @@
       "artista": "Duki X Myke Towers",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Myke-Towers---Nueva-Era-mxijt1ud9f952b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Myke-Towers---Nueva-Era-mxijt1ud9f952b.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "dukixcro-harakiri",
@@ -1793,7 +2014,8 @@
       "artista": "Duki X C.R.O",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3116-mxjh8nzub386d6.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Duki-C-R-O---hARAkiRi-Video-Oficial-mxijt3au0800db.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Duki-C-R-O---hARAkiRi-Video-Oficial-mxijt3au0800db.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "xxxtentacion-sad",
@@ -1801,7 +2023,8 @@
       "artista": "XXXTENTACION",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---SAD-mxijt5ty7af607.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---SAD-mxijt5ty7af607.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "badbunny-soypeor",
@@ -1809,7 +2032,8 @@
       "artista": "Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3110-mxjgslyg9398db.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---SOY-PEOR-Video-Oficial-mxijt93k0ef8e0.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---SOY-PEOR-Video-Oficial-mxijt93k0ef8e0.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "lilpump-butterflydoors",
@@ -1817,7 +2041,8 @@
       "artista": "Lil Pump",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3099-mxikgjzxafa1b4.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Butterfly-Doors-Official-Music-Video-mxij6ql3b1824c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Butterfly-Doors-Official-Music-Video-mxij6ql3b1824c.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "leonleidenxyungdupexsalmajeisx-gitana",
@@ -1825,7 +2050,8 @@
       "artista": "Leon Leiden X Yung Dupe X Salma Jeis X Pao Alvarado",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/GITANA---Leon-Leiden-Yung-Dupe-Salma-Jeis-Pao-Alvarado-Charl-mxij6qxu211005.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/GITANA---Leon-Leiden-Yung-Dupe-Salma-Jeis-Pao-Alvarado-Charl-mxij6qxu211005.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "rvssianxbadbunnyxfarrukoxnicky-situlodejas",
@@ -1833,7 +2059,8 @@
       "artista": "Rvssian X Bad Bunny X Farruko X Nicky Jam",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Rvssian---Si-Tu-Lo-Dejas-FT-Bad-Bunny-X-Farruko-X-Nicky-Jam--mxij6qxi2f183f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Rvssian---Si-Tu-Lo-Dejas-FT-Bad-Bunny-X-Farruko-X-Nicky-Jam--mxij6qxi2f183f.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "kiddkeo-olvidate",
@@ -1841,7 +2068,8 @@
       "artista": "Kidd Keo",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Olvidate-Official-Video-mxij6qzla00fe3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Olvidate-Official-Video-mxij6qzla00fe3.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "remikgonzalezxmillonario-uyuyuy",
@@ -1849,7 +2077,8 @@
       "artista": "Remik Gonzalez X Millonario",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Uy-Uy-Uy---Remik-Gonzalez-Millonario-2-Video-Oficial-mxij6qxq3ce52b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Uy-Uy-Uy---Remik-Gonzalez-Millonario-2-Video-Oficial-mxij6qxq3ce52b.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "liltecca-500lbs",
@@ -1857,7 +2086,8 @@
       "artista": "Lil Tecca",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Tecca---500lbs-Official-Video-mxij78bh872d61.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Tecca---500lbs-Official-Video-mxij78bh872d61.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "lilpump-boss",
@@ -1865,7 +2095,8 @@
       "artista": "Lil Pump",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3202-mxkemo3k969d30.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Boss-Official-Music-Video-mxij7jrh6c0d55.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Boss-Official-Music-Video-mxij7jrh6c0d55.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "lilpeepxliltracy-witchblades",
@@ -1873,7 +2104,8 @@
       "artista": "Lil Peep X Lil Tracy",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/lil-peep-x-lil-tracy---witchblades-Official-Video-mxij7t7kaf775e.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/lil-peep-x-lil-tracy---witchblades-Official-Video-mxij7t7kaf775e.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "dukixluchossjxsalastkbron-tanmal",
@@ -1881,7 +2113,8 @@
       "artista": "Duki X Lucho SSJ X Salastkbron",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3117-mxjhaf1oa52ac7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Lucho-SSJ-Salastkbron---Tan-Mal-mxij7udz0d7b56.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Lucho-SSJ-Salastkbron---Tan-Mal-mxij7udz0d7b56.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "jhaycortezxjbalvinxbadbunny-nomeconoceremix",
@@ -1889,7 +2122,8 @@
       "artista": "Jhay Cortez X J Balvin X Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3166-mxjoihtx2584be.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Jhay-Cortez-J-Balvin-Bad-Bunny---No-Me-Conoce-Remix-mxij7y3ufb5ce7.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Jhay-Cortez-J-Balvin-Bad-Bunny---No-Me-Conoce-Remix-mxij7y3ufb5ce7.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "luisrconriquezxnetonvega-sinoquieresno",
@@ -1897,7 +2131,8 @@
       "artista": "Luis R Conriquez X Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3124-mxjj0f0g8774f8.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Luis-R-Conriquez-Neton-Vega---Si-No-Quieres-No-Video-Oficial-mxij80zkfe285b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Luis-R-Conriquez-Neton-Vega---Si-No-Quieres-No-Video-Oficial-mxij80zkfe285b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "lilbubblegumx1nonlyxletoaxcisc-doubletap",
@@ -1905,7 +2140,8 @@
       "artista": "lilbubblegum X 1nonly X letoa X ciscaux",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/lilbubblegum-x-1nonly-x-letoa-x-ciscaux---double-tap-prod-up-mxij873e72ec44.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/lilbubblegum-x-1nonly-x-letoa-x-ciscaux---double-tap-prod-up-mxij873e72ec44.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "brytiagoxbadbunny-netflixxx",
@@ -1913,7 +2149,8 @@
       "artista": "Brytiago X Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Brytiago-x-Bad-Bunny---NETFLIXXX-Video-Oficial-mxij89nf6f4136.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Brytiago-x-Bad-Bunny---NETFLIXXX-Video-Oficial-mxij89nf6f4136.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "grupofronteraxbadbunny-unx100to",
@@ -1921,7 +2158,8 @@
       "artista": "Grupo Frontera X Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3200-mxkei4ql4e9fbf.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Frontera-x-Bad-Bunny---UN-X100TO-Video-Oficial-mxij8qlj68550f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Grupo-Frontera-x-Bad-Bunny---UN-X100TO-Video-Oficial-mxij8qlj68550f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "dukixpablochillexluchossj-sudaca",
@@ -1929,7 +2167,8 @@
       "artista": "Duki X Pablo Chill-E X Lucho SSJ",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Pablo-Chill-E-Lucho-SSJ---Sudaca-mxij94p8f7f092.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Pablo-Chill-E-Lucho-SSJ---Sudaca-mxij94p8f7f092.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "xxxtentacion-jocelynflores",
@@ -1937,7 +2176,8 @@
       "artista": "XXXTENTACION",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---Jocelyn-Flores-Audio-mxij99via84c69.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---Jocelyn-Flores-Audio-mxij99via84c69.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "oscarmaydonxrempxvictormendivi-dondimadon",
@@ -1945,7 +2185,8 @@
       "artista": "Oscar Maydon X Remp X Victor Mendivil",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3197-mxkedr1pe76cdc.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Oscar-Maydon-x-Remp-x-Victor-Mendivil---Don-Dimadon-Official-mxij9c0i648e68.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Oscar-Maydon-x-Remp-x-Victor-Mendivil---Don-Dimadon-Official-mxij9c0i648e68.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "xxxtentacion-bad",
@@ -1953,7 +2194,8 @@
       "artista": "XXXTENTACION",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---BAD-Official-Music-Video-mxij9ftu7c1eb4.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/XXXTENTACION---BAD-Official-Music-Video-mxij9ftu7c1eb4.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "badbunny-chambea",
@@ -1961,7 +2203,8 @@
       "artista": "Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3198-mxkef9492ec28c.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---CHAMBEA-Video-Oficial-mxij9gfb52fcfb.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---CHAMBEA-Video-Oficial-mxij9gfb52fcfb.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "kiddkeo-bandoboyzfree",
@@ -1969,7 +2212,8 @@
       "artista": "Kidd Keo",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Bando-Boyz-Free-Official-Video-mxij9jkxc103c2.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Bando-Boyz-Free-Official-Video-mxij9jkxc103c2.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "dukixpablochille-elmalo",
@@ -1977,7 +2221,8 @@
       "artista": "Duki X Pablo Chill-E",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Pablo-Chill-E---El-Malo-mxij9v7mf3238c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI-Pablo-Chill-E---El-Malo-mxij9v7mf3238c.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "lilpump-drose",
@@ -1985,7 +2230,8 @@
       "artista": "Lil Pump",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3203-mxkenwyra1cab2.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---D-Rose-Official-Music-Video-mxij9vgxfccd80.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---D-Rose-Official-Music-Video-mxij9vgxfccd80.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "duki-givenchy",
@@ -1993,7 +2239,8 @@
       "artista": "Duki",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3199-mxkegkd9fba36e.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---GIVENCHY-Video-Oficial-mxija5f35846be.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---GIVENCHY-Video-Oficial-mxija5f35846be.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "oscarmaydonxjuniorh-volveralfuturo",
@@ -2001,7 +2248,8 @@
       "artista": "Oscar Maydon X Junior H",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3201-mxkejtwwabdef7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Oscar-Maydon-x-Junior-H---Volver-Al-Futuro-Official-Video-mxijag8y5cd10d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Oscar-Maydon-x-Junior-H---Volver-Al-Futuro-Official-Video-mxijag8y5cd10d.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "kiddkeo-foreign",
@@ -2009,7 +2257,8 @@
       "artista": "Kidd Keo",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Foreign-mxijagkqd0a2d7.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo---Foreign-mxijagkqd0a2d7.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "1nonly-kiss",
@@ -2017,7 +2266,8 @@
       "artista": "1nonly",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3253-mxkp8org27d48c.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1nonly---kiss-prod-tydavid-okayjml-mxijawfi791510.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/1nonly---kiss-prod-tydavid-okayjml-mxijawfi791510.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "lilpeep-beamerboy",
@@ -2025,7 +2275,8 @@
       "artista": "Lil Peep",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---beamer-boy-Official-Video-mxijb25344a68d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---beamer-boy-Official-Video-mxijb25344a68d.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "millonario-rayasdepatron",
@@ -2033,7 +2284,8 @@
       "artista": "Millonario",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario-Rayas-de-Patron-mxijba2k3ba2f0.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Millonario-Rayas-de-Patron-mxijba2k3ba2f0.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "lilpeepxxxxtentacion-fallingdown",
@@ -2041,7 +2293,8 @@
       "artista": "Lil Peep X XXXTENTACION",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3096-mxikcw5h16bed0.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep-XXXTENTACION---Falling-Down-mxijbcoc5f1090.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep-XXXTENTACION---Falling-Down-mxijbcoc5f1090.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "lilpeepxrainybear-nuts",
@@ -2049,7 +2302,8 @@
       "artista": "Lil Peep X rainy bear",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---nuts-feat-rainy-bear-Official-Audio-mxijbdczd39b2a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---nuts-feat-rainy-bear-Official-Audio-mxijbdczd39b2a.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "lilpumpxlilwayne-belikeme",
@@ -2057,7 +2311,8 @@
       "artista": "Lil Pump X Lil Wayne",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Be-Like-Me-feat-Lil-Wayne-Official-Music-Video-mxijbl0p97e4d0.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Be-Like-Me-feat-Lil-Wayne-Official-Music-Video-mxijbl0p97e4d0.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "badbunnyxdrake-mia",
@@ -2065,7 +2320,8 @@
       "artista": "Bad Bunny X Drake",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3111-mxjgud6z03ef83.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY-x-DRAKE---MIA-Video-Oficial-mxijbmuk49324d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY-x-DRAKE---MIA-Video-Oficial-mxijbmuk49324d.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "kiddkeoxaleman-touchdown",
@@ -2073,7 +2329,8 @@
       "artista": "Kidd Keo X Aleman",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo-Ft-Aleman---TOUCHDOWN-mxijbn6vb42a02.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kidd-Keo-Ft-Aleman---TOUCHDOWN-mxijbn6vb42a02.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "luisrconriquez-muchachoalegre",
@@ -2081,7 +2338,8 @@
       "artista": "Luis R Conriquez",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Luis-R-Conriquez---Muchacho-Alegre-Video-Oficial-mxijbxjt02cfb1.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Luis-R-Conriquez---Muchacho-Alegre-Video-Oficial-mxijbxjt02cfb1.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "ghostemane-mercury",
@@ -2089,7 +2347,8 @@
       "artista": "Ghostemane",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/GHOSTEMANE---Mercury-mxijcwyl62c92e.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/GHOSTEMANE---Mercury-mxijcwyl62c92e.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "duki-simesobraraeltiempo",
@@ -2097,7 +2356,8 @@
       "artista": "Duki",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Si-Me-Sobrara-el-Tiempo-Video-Oficial-mxijcxwu7daa3a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DUKI---Si-Me-Sobrara-el-Tiempo-Video-Oficial-mxijcxwu7daa3a.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "eladiocarrionxnatanaelcanoxovi-eleuveremix",
@@ -2105,7 +2365,8 @@
       "artista": "Eladio Carrión X Natanael Cano X Ovi",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Eladio-Carrion-x-Natanael-Cano-x-Ovi---Ele-Uve-Remix-ft-Nori-mxijd0qy158a9c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Eladio-Carrion-x-Natanael-Cano-x-Ovi---Ele-Uve-Remix-ft-Nori-mxijd0qy158a9c.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "badbunnyxbryantmyers-pati",
@@ -2113,7 +2374,8 @@
       "artista": "Bad Bunny X Bryant Myers",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pa-Ti---Bad-Bunny-x-Bryant-Myers-Video-Oficial-mxijdc298b7cd3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pa-Ti---Bad-Bunny-x-Bryant-Myers-Video-Oficial-mxijdc298b7cd3.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "millonarioxwcoronaxcarteldesan-extasis",
@@ -2121,7 +2383,8 @@
       "artista": "Millonario X W Corona X Cartel de Santa",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EXTASIS-MILLONARIO-Y-W-CORONA-FEAT-CARTEL-DE-SANTA-Video-Ofi-mxijdlc54b1bca.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EXTASIS-MILLONARIO-Y-W-CORONA-FEAT-CARTEL-DE-SANTA-Video-Ofi-mxijdlc54b1bca.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "lilpeep-starshopping",
@@ -2129,7 +2392,8 @@
       "artista": "Lil Peep",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---Star-Shopping-Official-Audio-mxijdulk2f7eea.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Peep---Star-Shopping-Official-Audio-mxijdulk2f7eea.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "badbunny-monaco",
@@ -2137,7 +2401,8 @@
       "artista": "Bad Bunny",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---MONACO-Official-Video-nadie-sabe-lo-que-va-a-pas-mxije3bea381f9.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BAD-BUNNY---MONACO-Official-Video-nadie-sabe-lo-que-va-a-pas-mxije3bea381f9.mp3",
+      "genero": "Reggaetón"
     },
     {
       "id": "lilpump-guccigang",
@@ -2145,7 +2410,8 @@
       "artista": "Lil Pump",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Gucci-Gang-Official-Music-Video-mxije5047d9d25.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Pump---Gucci-Gang-Official-Music-Video-mxije5047d9d25.mp3",
+      "genero": "Hip Hop"
     },
     {
       "id": "juniorhxgaelvalenzuelaxpesoplu-drogaletal",
@@ -2153,7 +2419,8 @@
       "artista": "Junior H X Gael Valenzuela X Peso Pluma",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3031-mxh32hvv380c55.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela-x-Peso-Pluma---DROGA-LETAL-Offici-mxid2mk37b8c85.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela-x-Peso-Pluma---DROGA-LETAL-Offici-mxid2mk37b8c85.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "juniorh-elhijomayorenvivo",
@@ -2161,7 +2428,8 @@
       "artista": "Junior H",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-con-Banda---El-Hijo-Mayor-En-Vivo-mxid2kh3bc304f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-con-Banda---El-Hijo-Mayor-En-Vivo-mxid2kh3bc304f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "juniorh-lasnoches",
@@ -2169,7 +2437,8 @@
       "artista": "Junior H",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---LAS-NOCHES-Official-Visualizer-mxid21p56f1fb7.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---LAS-NOCHES-Official-Visualizer-mxid21p56f1fb7.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "juniorhxgaelvalenzuela-valledeombra",
@@ -2177,7 +2446,8 @@
       "artista": "Junior H X Gael Valenzuela",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela---VALLE-DE-OMBRA-Official-Video-mxid1kfrbbb29f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela---VALLE-DE-OMBRA-Official-Video-mxid1kfrbbb29f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "juniorh-mientrasduermes",
@@ -2185,7 +2455,8 @@
       "artista": "Junior H",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---MIENTRAS-DUERMES-Lyric-Video-CantoYo-mxid1kead64fb9.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---MIENTRAS-DUERMES-Lyric-Video-CantoYo-mxid1kead64fb9.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "juniorh-extssymodel",
@@ -2193,7 +2464,8 @@
       "artista": "Junior H",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---Extssy-Model-mxid1kie1bcc66.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---Extssy-Model-mxid1kie1bcc66.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "juniorhxjosemejia-suena",
@@ -2201,7 +2473,8 @@
       "artista": "Junior H X Jose Mejia",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-Ft-Jose-Mejia---Suena-Audio-Oficial-mxid1kl5ee73c9.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-Ft-Jose-Mejia---Suena-Audio-Oficial-mxid1kl5ee73c9.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "juniorh-1004km",
@@ -2209,7 +2482,8 @@
       "artista": "Junior H",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---1004-KM-Letra-Lyrics-mxid1kdmcf1bc2.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---1004-KM-Letra-Lyrics-mxid1kdmcf1bc2.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "juniorh-ylloro",
@@ -2217,7 +2491,8 @@
       "artista": "Junior H",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---Y-LLORO-Official-Video-mxid1k219e9c95.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---Y-LLORO-Official-Video-mxid1k219e9c95.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "junior-h-ella",
@@ -2225,7 +2500,8 @@
       "artista": "Junior H",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3089-mxic77yhbb5163.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---Ella-Official-Video-mxic9jjoeb26a3.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H---Ella-Official-Video-mxic9jjoeb26a3.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "lirvie-dj-eu4oria-dj-fz-da-zn-matra-montagem-fearless-ultra-slowed",
@@ -2233,7 +2509,8 @@
       "artista": "lirvie X DJ eu4oria X DJ FZ DA ZN X Matra!",
       "album": "MONTAGEM FEARLESS",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3074-mxi7qagha982bd.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MONTAGEM-FEARLESS-ULTRA-SLOWED-mxi7qd3zf8200d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MONTAGEM-FEARLESS-ULTRA-SLOWED-mxi7qd3zf8200d.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "otvphonk-zertal-montagem-desce-slowed",
@@ -2241,7 +2518,8 @@
       "artista": "OTVphonk X ZERTAL",
       "album": "MONTAGEM DESCE",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3073-mxi7mpd54377ec.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MONTAGEM-DESCE---Slowed-mxi7msuvcff04c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MONTAGEM-DESCE---Slowed-mxi7msuvcff04c.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "h6itam-n7san7os-mc-menor-do-alvorada-montagem-alquimia",
@@ -2249,7 +2527,8 @@
       "artista": "h6itam X n7san7os X Mc Menor Do Alvorada",
       "album": "MONTAGEM ALQUIMIA",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3071-mxi7g8hoa8b208.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MONTAGEM-ALQUIMIA-mxi7ikzfee4c1d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MONTAGEM-ALQUIMIA-mxi7ikzfee4c1d.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "alan-arrieta-marcos-villalobos-la-pantera",
@@ -2258,7 +2537,8 @@
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3060-mxi3mfgj911ffd.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Alan-Arrieta-Marcos-villalobos---La-Pantera-Video-Oficial-mxi3odqqdb934a.mp3",
-      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/copy_3314A739-7025-49C9-A101-A17671E2173F-mxi3wa6f7bc42f.mp4"
+      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/copy_3314A739-7025-49C9-A101-A17671E2173F-mxi3wa6f7bc42f.mp4",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "martinwhite-cachirula-santa-fe-klan-nemj-chingon-2",
@@ -2266,7 +2546,8 @@
       "artista": "Martinwhite X Cachirula X Santa Fe Klan X NEMJ",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3045-mxi1mhmfa6ef22.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-Cachirula-Santa-Fe-Klan-NEMJ---CHINGON-2-Video-O-mxi1od71df9365.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-Cachirula-Santa-Fe-Klan-NEMJ---CHINGON-2-Video-O-mxi1od71df9365.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "pesoplumaxnetonvega-lapatrulla",
@@ -2274,7 +2555,8 @@
       "artista": "Peso Pluma X Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3043-mxi1icp913daa4.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LA-PATRULLA-Video-Oficial---Peso-Pluma-Neton-Vega-mxh5kjh75bc201.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LA-PATRULLA-Video-Oficial---Peso-Pluma-Neton-Vega-mxh5kjh75bc201.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "tornillo-fluya",
@@ -2282,7 +2564,8 @@
       "artista": "Tornillo",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3041-mxi1dj3rad0a4a.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fluya---Tornillo-Video-Oficial-Estilo-Fino-mxh5k5tfa99a69.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fluya---Tornillo-Video-Oficial-Estilo-Fino-mxh5k5tfa99a69.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "martinwhitexkatteyes-pollypocket",
@@ -2290,7 +2573,8 @@
       "artista": "Martinwhite X Katteyes",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3042-mxi1gifd0f0bfd.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-Katteyes---POLLYPOCKET-Video-Oficial-mxh5k5tf1f614b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-Katteyes---POLLYPOCKET-Video-Oficial-mxh5k5tf1f614b.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "jasielnunezxpesopluma-enmimundo",
@@ -2298,7 +2582,8 @@
       "artista": "Jasiel Nuñez X Peso Pluma",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3046-mxi24dj560d1ee.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/En-Mi-Mundo---Jasiel-Nunez-Peso-Pluma-Lyric-Video-mxi2a3bm4f527a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/En-Mi-Mundo---Jasiel-Nunez-Peso-Pluma-Lyric-Video-mxi2a3bm4f527a.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "tornilloxdharius-infierno",
@@ -2306,7 +2591,8 @@
       "artista": "Tornillo X Dharius",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tornillo-Dharius---Infierno-Video-Oficial-mxh5k5ff61a2d1.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tornillo-Dharius---Infierno-Video-Oficial-mxh5k5ff61a2d1.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "netonvega-3",
@@ -2314,7 +2600,8 @@
       "artista": "Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3047-mxi2cxnccca035.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---3-Lyric-Video-mxh5l4z343939a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---3-Lyric-Video-mxh5l4z343939a.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "pesoplumaxtitodoublep-gavilanii",
@@ -2322,7 +2609,8 @@
       "artista": "Peso Pluma X Tito Double P",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3048-mxi2ebksbe6a3c.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/GAVILAN-II-Visualizer---Peso-Pluma-Tito-Double-P-mxh5kwxc507bfc.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/GAVILAN-II-Visualizer---Peso-Pluma-Tito-Double-P-mxh5kwxc507bfc.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "tornillo-nenaven",
@@ -2330,7 +2618,8 @@
       "artista": "Tornillo",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/TORNILLO---Nena-Ven-VIDEO-OFICIAL-mxh5k631f1fb2e.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/TORNILLO---Nena-Ven-VIDEO-OFICIAL-mxh5k631f1fb2e.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "martinwhitexsantiagoberrio-aybonita",
@@ -2338,7 +2627,8 @@
       "artista": "Martinwhite X Santiago Berrio",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-Santiago-Berrio---Ay-Bonita-Video-Oficial-mxh5kqy623e023.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-Santiago-Berrio---Ay-Bonita-Video-Oficial-mxh5kqy623e023.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "jasielnunez-madrid",
@@ -2346,7 +2636,8 @@
       "artista": "Jasiel Nuñez",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3049-mxi2hzm3c27007.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Madrid---Jasiel-Nunez-Video-Oficial-mxh5kkmn641b7b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Madrid---Jasiel-Nunez-Video-Oficial-mxh5kkmn641b7b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "dharius-estilomalandro",
@@ -2354,7 +2645,8 @@
       "artista": "Dharius",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---Estilo-Malandro-mxh5m4xi875655.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---Estilo-Malandro-mxh5m4xi875655.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "netonvegaxpesopluma-morena",
@@ -2362,7 +2654,8 @@
       "artista": "Neton Vega X Peso Pluma",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3047-mxi2cxnccca035.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega-Peso-Pluma---Morena-Video-Oficial-mxh5mg6bceff87.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega-Peso-Pluma---Morena-Video-Oficial-mxh5mg6bceff87.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "netonvega-riki",
@@ -2370,7 +2663,8 @@
       "artista": "Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3050-mxi2koc736cec0.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---RIKI-Video-Oficial-mxh5mfot5dda23.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---RIKI-Video-Oficial-mxh5mfot5dda23.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "dharius-ladurango",
@@ -2378,7 +2672,8 @@
       "artista": "Dharius",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3054-mxi2tihia55df3.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---La-Durango-mxh5mdw7401d9c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---La-Durango-mxh5mdw7401d9c.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "netonvega-nalguitayteta",
@@ -2386,7 +2681,8 @@
       "artista": "Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3055-mxi2uufge01e53.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---Nalguita-Y-Teta-Video-Oficial-mxh5lxnbd8a23a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---Nalguita-Y-Teta-Video-Oficial-mxh5lxnbd8a23a.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "jasielnunezxdannylux-corazonfrio",
@@ -2394,7 +2690,8 @@
       "artista": "Jasiel Nuñez X DannyLux",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3052-mxi2mh3p2cac02.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Corazon-Frio-Video-Oficial---Jasiel-Nunez-DannyLux-mxh5lvp6a5d4ad.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Corazon-Frio-Video-Oficial---Jasiel-Nunez-DannyLux-mxh5lvp6a5d4ad.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "netonvega-mm",
@@ -2402,7 +2699,8 @@
       "artista": "Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3047-mxi2cxnccca035.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---M-M-Lyric-Video-mxh5lwlw6dd51f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---M-M-Lyric-Video-mxh5lwlw6dd51f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "pesoplumaxtitodoublep-dano",
@@ -2410,7 +2708,8 @@
       "artista": "Peso Pluma X Tito Double P",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3051-mxi2lj7h1de5f5.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/dano---Peso-Pluma-Tito-Double-P-Lyric-Video-mxh5lx07fec6f4.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/dano---Peso-Pluma-Tito-Double-P-Lyric-Video-mxh5lx07fec6f4.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "netonvega-pati",
@@ -2418,7 +2717,8 @@
       "artista": "Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3047-mxi2cxnccca035.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Naton-Vega---Pa-Ti-Liryc-Video-mxh5lk5p86c31f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Naton-Vega---Pa-Ti-Liryc-Video-mxh5lk5p86c31f.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "pesoplumaxestevanplazola-hollywood",
@@ -2426,7 +2726,8 @@
       "artista": "Peso Pluma X Estevan Plazola",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3043-mxi1icp913daa4.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Hollywood---Peso-Pluma-Estevan-Plazola-Video-Oficial-mxh5k5yt2c43ba.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Hollywood---Peso-Pluma-Estevan-Plazola-Video-Oficial-mxh5k5yt2c43ba.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "martinwhitexnemj-chingon",
@@ -2434,7 +2735,8 @@
       "artista": "Martinwhite X NEMJ",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3044-mxi1mhvu84f33c.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-NEMJ---CHINGON-Video-Oficial-mxh5l88y9d8e22.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martinwhite-NEMJ---CHINGON-Video-Oficial-mxh5l88y9d8e22.mp3",
+      "genero": "Phonk"
     },
     {
       "id": "pesopluma-rubicon",
@@ -2442,7 +2744,8 @@
       "artista": "Peso Pluma",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3048-mxi2ebksbe6a3c.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/RUBICON-Lyric-Video---Peso-Pluma-mxh5k53l735f83.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/RUBICON-Lyric-Video---Peso-Pluma-mxh5k53l735f83.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "netonvega-loco",
@@ -2450,7 +2753,8 @@
       "artista": "Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3056-mxi2x7vdcf2fff.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---Loco-Video-Oficial-mxh5lb3j3e6e82.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---Loco-Video-Oficial-mxh5lb3j3e6e82.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "dharius-malafamabuenavidha",
@@ -2458,7 +2762,8 @@
       "artista": "Dharius",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---Mala-Fama-Buena-Vidha-Video-Oficial-mxh5mxpb5555a5.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---Mala-Fama-Buena-Vidha-Video-Oficial-mxh5mxpb5555a5.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "pesoplumaxnatanaelcano-prc",
@@ -2466,7 +2771,8 @@
       "artista": "Peso Pluma X Natanael Cano",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3053-mxi2sn6rb9b8cf.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Peso-Pluma-Natanael-Cano---PRC-Video-Oficial-mxh5n6ks7a0a40.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Peso-Pluma-Natanael-Cano---PRC-Video-Oficial-mxh5n6ks7a0a40.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "pesoplumaxjasielnunez-lagunas",
@@ -2474,7 +2780,8 @@
       "artista": "Peso Pluma X Jasiel Nuñez",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Peso-Pluma-Jasiel-Nunez---LAGUNAS-Video-Oficial-mxh5mt0q6fa0a5.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Peso-Pluma-Jasiel-Nunez---LAGUNAS-Video-Oficial-mxh5mt0q6fa0a5.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "dharius-laraja",
@@ -2482,7 +2789,8 @@
       "artista": "Dharius",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---La-Raja-Explicito-mxh5mlg2f5e57a.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius---La-Raja-Explicito-mxh5mlg2f5e57a.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "jasielnunez-nochesfrias",
@@ -2490,7 +2798,8 @@
       "artista": "Jasiel Nuñez",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Noches-Frias--Jasiel-Nunez-Lyric-Video-mxh5mprs32e9df.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Noches-Frias--Jasiel-Nunez-Lyric-Video-mxh5mprs32e9df.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "dhariusxleftysmxtirolokoxtoser-elbaison",
@@ -2498,7 +2807,8 @@
       "artista": "Dharius X Lefty SM X Tiro Loko X Toser One",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius-x-Lefty-SM-x-Tiro-Loko-x-Toser-One---El-Baison---Vid-mxh5mtvddecda4.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius-x-Lefty-SM-x-Tiro-Loko-x-Toser-One---El-Baison---Vid-mxh5mtvddecda4.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "netonvega-pvtaluna",
@@ -2506,7 +2816,8 @@
       "artista": "Neton Vega",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3057-mxi2yy5od42d94.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---Pvta-Luna-Video-Oficial-mxh5mdw49a43c8.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega---Pvta-Luna-Video-Oficial-mxh5mdw49a43c8.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "dharius-c-kan-tiro-loko-el-pasado-esta-olvidado",
@@ -2514,7 +2825,8 @@
       "artista": "Dharius X C-Kan X Tiro Loko",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius-C-Kan-Tiro-Loko---El-Pasado-Esta-Olvidado-mxh5mz583eb28f.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dharius-C-Kan-Tiro-Loko---El-Pasado-Esta-Olvidado-mxh5mz583eb28f.mp3",
+      "genero": "Trap Latino"
     },
     {
       "id": "peso-pluma-raul-vega-el-belicon",
@@ -2522,7 +2834,8 @@
       "artista": "Peso Pluma X Raul Vega",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Belicon---Peso-Pluma-Raul-Vega-Video-Oficial-mxh5nl5d810f3d.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Belicon---Peso-Pluma-Raul-Vega-Video-Oficial-mxh5nl5d810f3d.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "jasiel-nunez-formula-one",
@@ -2530,7 +2843,8 @@
       "artista": "Jasiel Nuñez",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3040-mxh468ie28d0e0.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Formula-One---Jasiel-Nunez-Lyric-Video-mxh45q5x443524.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Formula-One---Jasiel-Nunez-Lyric-Video-mxh45q5x443524.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "ovi-mojo-el-lambo",
@@ -2538,7 +2852,8 @@
       "artista": "Ovi",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3039-mxh4356e8e19cd.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Mojo-el-Lambo---OVI-Official-Video-mxh3kf8xc152f2.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Mojo-el-Lambo---OVI-Official-Video-mxh3kf8xc152f2.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "clave-especial-fuerza-regida-no-pasa-nada",
@@ -2546,7 +2861,8 @@
       "artista": "Clave Especial X Fuerza Regida",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3016-mxgv2mcb2bc8a4.png",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Clave-Especial-x-Fuerza-Regida---No-Pasa-Nada-Official-Video-mxh3kqqec6baf4.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Clave-Especial-x-Fuerza-Regida---No-Pasa-Nada-Official-Video-mxh3kqqec6baf4.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "ovi-no-creyeron",
@@ -2554,7 +2870,8 @@
       "artista": "Ovi",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3032-mxh3r0yb78f9f7.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi---No-Creyeron-Official-Video-mxh3kf7x208a61.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi---No-Creyeron-Official-Video-mxh3kf7x208a61.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "ovi-x-natanael-cano-x-robgz-yo-vengo-de-barrio",
@@ -2562,7 +2879,8 @@
       "artista": "Ovi X Natanael Cano X Robgz",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3034-mxh3vff6ef4c34.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi-x-Natanael-Cano-x-Robgz---Yo-Vengo-De-Barrio-Official-Vi-mxh3l48kf2d2ac.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi-x-Natanael-Cano-x-Robgz---Yo-Vengo-De-Barrio-Official-Vi-mxh3l48kf2d2ac.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "neton-vega-x-fuerza-regida-olimpo",
@@ -2570,7 +2888,8 @@
       "artista": "Neton Vega X Fuerza Regida",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3033-mxh3s4sv876794.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega-Fuerza-Regida---Olimpo-Video-Oficial-mxh3kf2kb18139.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Neton-Vega-Fuerza-Regida---Olimpo-Video-Oficial-mxh3kf2kb18139.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "hades66-x-ovi-x-lmr-si-mijo-si",
@@ -2579,7 +2898,8 @@
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3037-mxh41d8x307b2d.jpeg",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Hades66-Ovi-LMR---Si-Mijo-Si-EL-SEI66EIS-mxh3kefue8a2e3.mp3",
-      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/copy_7493271F-CDDA-408F-8128-5450A03F6D53-mxi3c7eldd764b.mp4"
+      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/copy_7493271F-CDDA-408F-8128-5450A03F6D53-mxi3c7eldd764b.mp4",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "fuerza-regida-ansiedad",
@@ -2587,7 +2907,8 @@
       "artista": "Fuerza Regida",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3035-mxh3xhx0df5bbd.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fuerza-Regida---ANSIEDAD-VIDEO-OFICIAL-mxh3l3gofd986c.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Fuerza-Regida---ANSIEDAD-VIDEO-OFICIAL-mxh3l3gofd986c.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "victor-mendivil-mira-como-vengo",
@@ -2595,7 +2916,8 @@
       "artista": "Victor Mendivil",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3036-mxh40ej25e22e1.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil---Mira-Como-Vengo-Visualizer-mxh3kosw412395.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Victor-Mendivil---Mira-Como-Vengo-Visualizer-mxh3kosw412395.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "ovi-x-hades66-hallandale",
@@ -2603,7 +2925,8 @@
       "artista": "Ovi X Hades66",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3038-mxh42a3q56eaf9.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/OVI-HADES-66-HALLANDALE-Official-Video-mxh3kf8w27dcba.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/OVI-HADES-66-HALLANDALE-Official-Video-mxh3kf8w27dcba.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "junior-h-x-gael-valenzuela-poledance",
@@ -2611,7 +2934,8 @@
       "artista": "Junior H X Gael Valenzuela",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3031-mxh32hvv380c55.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela---POLEDANCE-Official-Visualizer-mxh3kxvnc0adb9.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela---POLEDANCE-Official-Visualizer-mxh3kxvnc0adb9.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "junior-h-gael-valenzuela-demencia",
@@ -2619,7 +2943,8 @@
       "artista": "Junior H X Gael Valenzuela",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3031-mxh32hvv380c55.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-Gael-Valenzuela---DEMENCIA-Lyric-Video-CantoYo-mxh3517h6dc57b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-Gael-Valenzuela---DEMENCIA-Lyric-Video-CantoYo-mxh3517h6dc57b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "junior-h-gael-valenzuela-errore",
@@ -2627,7 +2952,8 @@
       "artista": "Junior H X Gael Valenzuela",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3031-mxh32hvv380c55.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela---ERRORE-Official-Video-mxh2srrwe976c1.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Junior-H-x-Gael-Valenzuela---ERRORE-Official-Video-mxh2srrwe976c1.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "natanael-cano-tito-double-p-victor-mendivil-ovi-olivia-la-flaka",
@@ -2635,7 +2961,8 @@
       "artista": "Natanael Cano X Tito Double P X Victor Mendivil X Ovi",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3021-mxgygowre4fd71.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano-x-Tito-Double-P-x-Victor-Mendivil-x-Ovi---OLIV-mxgy3oz5fc2f00.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Natanael-Cano-x-Tito-Double-P-x-Victor-Mendivil-x-Ovi---OLIV-mxgy3oz5fc2f00.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "jan-glack-el-casper",
@@ -2643,7 +2970,8 @@
       "artista": "Jan Glack",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3020-mxgx0ls618c731.jpeg",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EL-CASPER-mxgx8tco8de5c2.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EL-CASPER-mxgx8tco8de5c2.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "clave-especial-chuyin-caravana",
@@ -2652,7 +2980,8 @@
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3016-mxgv2mcb2bc8a4.png",
       "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Clave-Especial-X-Chuyin---CARAVANA-VIDEO-OFICIAL-mxgvlaai7e4be9.mp3",
-      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/copy_B2C5D27E-4C4C-4089-9924-9C4A53E8A6E5-mxh1zv05b4cf1b.mov"
+      "urlVideo": "https://hypenmedia.duckdns.org/f/videos/copy_B2C5D27E-4C4C-4089-9924-9C4A53E8A6E5-mxh1zv05b4cf1b.mov",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "clave-especial-ay-mija",
@@ -2660,7 +2989,8 @@
       "artista": "Clave Especial",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3016-mxgv2mcb2bc8a4.png",
-      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/AY-MIJA-mxgv2uy655944b.mp3"
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/AY-MIJA-mxgv2uy655944b.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "chuyin-doncellas-10-10",
@@ -2669,7 +2999,8 @@
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
       "urlAudio": "https://archive.org/download/doncellas-10-10_202612/DONCELLAS%2010%2010.mp3",
-      "urlVideo": "https://archive.org/download/copy_664723DB-0954-4AB5-A129-0A46DC3F5FE9/copy_664723DB-0954-4AB5-A129-0A46DC3F5FE9.mov"
+      "urlVideo": "https://archive.org/download/copy_664723DB-0954-4AB5-A129-0A46DC3F5FE9/copy_664723DB-0954-4AB5-A129-0A46DC3F5FE9.mov",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "chuyin-casaditas",
@@ -2677,7 +3008,8 @@
       "artista": "Chuyin",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/pues-ya-ni-pedo/CASADITAS.mp3"
+      "urlAudio": "https://archive.org/download/pues-ya-ni-pedo/CASADITAS.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "chuyin-pues-ya-ni-pedo",
@@ -2685,7 +3017,8 @@
       "artista": "Chuyin",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/pues-ya-ni-pedo/PUES%20YA%20NI%20PEDO.mp3"
+      "urlAudio": "https://archive.org/download/pues-ya-ni-pedo/PUES%20YA%20NI%20PEDO.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "CAPERUZA",
@@ -2694,7 +3027,8 @@
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2836_202612/IMG_2836.jpeg",
       "urlAudio": "https://archive.org/download/fuerza-regida-caperuza-video-oficial/Fuerza%20Regida%20-%20CAPERUZA%20%28VIDEO%20OFICIAL%29.mp3",
-      "urlVideo": "https://archive.org/download/copy_D64624E9-5C54-48A6-B905-63D53379167E/copy_D64624E9-5C54-48A6-B905-63D53379167E.mov"
+      "urlVideo": "https://archive.org/download/copy_D64624E9-5C54-48A6-B905-63D53379167E/copy_D64624E9-5C54-48A6-B905-63D53379167E.mov",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "rosones",
@@ -2703,7 +3037,8 @@
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2810_202612/IMG_2810.jpeg",
       "urlAudio": "https://archive.org/download/fuerza-regida-x-jorsshh-rosones-video-oficial/Fuerza%20Regida%20x%20Jorsshh%20-%20ROSONES%20%28VIDEO%20OFICIAL%29.mp3",
-      "urlVideo": "https://archive.org/download/copy_E29E3AD4-F5FF-4EDB-95F6-DFEB7BD6CED5/copy_E29E3AD4-F5FF-4EDB-95F6-DFEB7BD6CED5.mp4"
+      "urlVideo": "https://archive.org/download/copy_E29E3AD4-F5FF-4EDB-95F6-DFEB7BD6CED5/copy_E29E3AD4-F5FF-4EDB-95F6-DFEB7BD6CED5.mp4",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "jorsshh-chuyin-manoso",
@@ -2711,7 +3046,8 @@
       "artista": "Jorsshh X Chuyin",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/jorsshh-x-chuyin-manoso-official-video/Jorsshh%20X%20Chuyin%20-%20Man%CC%83oso%20%5BOfficial%20Video%5D.mp3"
+      "urlAudio": "https://archive.org/download/jorsshh-x-chuyin-manoso-official-video/Jorsshh%20X%20Chuyin%20-%20Man%CC%83oso%20%5BOfficial%20Video%5D.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "chuyin-fuerza-regida-jorsshh-calle-24-coquette-y-cocaine",
@@ -2719,7 +3055,8 @@
       "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/COQUETTE%20Y%20COCAINE.mp3"
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/COQUETTE%20Y%20COCAINE.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "chuyin-fuerza-regida-jorsshh-calle-24-pika-pika",
@@ -2727,7 +3064,8 @@
       "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/Chuyin%20x%20Fuerza%20Regida%20x%20Jorsshh%20x%20Calle%2024%20-%20PIKA%20PIKA%20%28VIDEO%20OFICIAL%29.mp3"
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/Chuyin%20x%20Fuerza%20Regida%20x%20Jorsshh%20x%20Calle%2024%20-%20PIKA%20PIKA%20%28VIDEO%20OFICIAL%29.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "chuyin-fuerza-regida-jorsshh-calle-24-olvidate-de-mi",
@@ -2735,7 +3073,8 @@
       "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/OLVI%CC%81DATE%20DE%20MI.mp3"
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/OLVI%CC%81DATE%20DE%20MI.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "chuyin-fuerza-regida-jorsshh-calle-24-otro-pa-ti",
@@ -2743,7 +3082,8 @@
       "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/OTRO%20PA%20TI.mp3"
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/OTRO%20PA%20TI.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "chuyin-fuerza-regida-jorsshh-calle-24-paniki",
@@ -2751,7 +3091,8 @@
       "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/PANIKI.mp3"
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/PANIKI.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "chuyin-fuerza-regida-jorsshh-calle-24-rehabilitado",
@@ -2759,7 +3100,8 @@
       "artista": "Chuyin X Fuerza Regida X Jorsshh X Calle 24",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3126-mxjjamsu36d136.jpeg",
-      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/REHABILITADO.mp3"
+      "urlAudio": "https://archive.org/download/chuyin-x-fuerza-regida-x-jorsshh-x-calle-24-pika-pika-video-oficial/REHABILITADO.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "clave-especial-doble-c",
@@ -2767,7 +3109,8 @@
       "artista": "Clave Especial",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3016-mxgv2mcb2bc8a4.png",
-      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20-%20Doble%20C%20%5BOfficial%20Video%5D.mp3"
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20-%20Doble%20C%20%5BOfficial%20Video%5D.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "clave-especial-kalashnikov",
@@ -2775,7 +3118,8 @@
       "artista": "Clave Especial",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2838_20261206/IMG_2838.jpeg",
-      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20-%20Kalashnikov%20%5BOfficial%20Video%5D.mp3"
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20-%20Kalashnikov%20%5BOfficial%20Video%5D.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "clave-especial-calle-24-la-neta",
@@ -2783,7 +3127,8 @@
       "artista": "Clave Especial X Calle 24",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3016-mxgv2mcb2bc8a4.png",
-      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20x%20Calle%2024%20-%20La%20Neta%20%5BOfficial%20Video%5D.mp3"
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20x%20Calle%2024%20-%20La%20Neta%20%5BOfficial%20Video%5D.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "clave-especial-fuerza-regida-como-capo",
@@ -2791,7 +3136,8 @@
       "artista": "Clave Especial X Fuerza Regida",
       "album": "Sencillo",
       "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3016-mxgv2mcb2bc8a4.png",
-      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20x%20Fuerza%20Regida%20-%20Como%20Capo%20%5BOfficial%20Video%5D.mp3"
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/Clave%20Especial%20x%20Fuerza%20Regida%20-%20Como%20Capo%20%5BOfficial%20Video%5D.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "calle-24-no-pierdo-la-vida",
@@ -2799,7 +3145,8 @@
       "artista": "Calle 24",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/NO%20PIERDO%20LA%20VIDA%20%28OFFICIAL%20LYRIC%20VIDEO%29%20-%20CALLE%2024.mp3"
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/NO%20PIERDO%20LA%20VIDA%20%28OFFICIAL%20LYRIC%20VIDEO%29%20-%20CALLE%2024.mp3",
+      "genero": "Regional Mexicano"
     },
     {
       "id": "clave-especial-calle-24-no-es-mi-culpa",
@@ -2807,7 +3154,8 @@
       "artista": "Chuyin",
       "album": "Sencillo",
       "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
-      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/No%20Es%20Mi%20Culpa.mp3"
+      "urlAudio": "https://archive.org/download/clave-especial-x-calle-24-la-neta-official-video_202612/No%20Es%20Mi%20Culpa.mp3",
+      "genero": "Regional Mexicano"
     }
   ]
 }
