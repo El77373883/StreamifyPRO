@@ -469,6 +469,46 @@ struct InicioView: View {
                     }
                     .padding(.horizontal)
 
+                    // CANCIONES NUEVAS (desde la última vez)
+                    if !buscador.nuevas.isEmpty {
+                        NavigationLink {
+                            GeneroDetalleView(
+                                genero: GeneroMusical(
+                                    nombre: "Lo nuevo",
+                                    icono: "sparkles",
+                                    colores: [Color(red: 1.0, green: 0.45, blue: 0.1), Color(red: 0.9, green: 0.1, blue: 0.45)]
+                                ),
+                                canciones: buscador.nuevas,
+                                reproductor: reproductor
+                            )
+                        } label: {
+                            HStack(spacing: 12) {
+                                Text("🔥").font(.system(size: 34))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(buscador.nuevas.count == 1
+                                         ? "1 canción nueva"
+                                         : "\(buscador.nuevas.count) canciones nuevas")
+                                        .font(.headline.bold())
+                                    Text(buscador.nuevas.prefix(3).map { $0.titulo }.joined(separator: ", "))
+                                        .font(.caption)
+                                        .foregroundColor(.white.opacity(0.8))
+                                        .lineLimit(1)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                            }
+                            .foregroundColor(.white)
+                            .padding()
+                            .background(
+                                LinearGradient(colors: [Color(red: 1.0, green: 0.45, blue: 0.1), Color(red: 0.9, green: 0.1, blue: 0.45)],
+                                               startPoint: .leading, endPoint: .trailing)
+                            )
+                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                            .padding(.horizontal)
+                        }
+                        .buttonStyle(.plain)
+                    }
+
                     // GÉNEROS
                     GenerosInicioView(reproductor: reproductor, buscador: buscador)
 
@@ -2319,6 +2359,17 @@ struct ConfiguracionStreamify: View {
                             AvisosNuevas.programar()
                         }
                     }
+
+                Button("🔔 Probar notificación") {
+                    AvisosNuevas.probar()
+                }
+                .disabled(!notificaciones)
+
+                Button("Abrir permisos de notificaciones") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
             }
 
             Section {
