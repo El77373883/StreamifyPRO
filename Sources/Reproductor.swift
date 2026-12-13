@@ -404,6 +404,7 @@ class Reproductor: ObservableObject {
             c.urlPortada = nueva.urlPortada
             c.urlVideo = nueva.urlVideo
             c.desfaseLetra = nueva.desfaseLetra
+            c.genero = nueva.genero
             if !conservarAudio {
                 c.urlAudio = nueva.urlAudio
             }
