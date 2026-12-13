@@ -1,6 +1,356 @@
 {
   "canciones": [
     {
+      "id": "6ix9ine-zaza",
+      "titulo": "ZAZA",
+      "artista": "6ix9ine",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/6IX9INE---ZAZA-Official-Music-Video-mxlsfn0k8ab60a.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "lilnasx-monterocallmebyyourname",
+      "titulo": "MONTERO (Call Me By Your Name)",
+      "artista": "Lil Nas X",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Nas-X---MONTERO-Call-Me-By-Your-Name-Official-Video-mxlsfnd1270e82.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "andrescastillo-vaqueroremix",
+      "titulo": "Vaquero (Remix)",
+      "artista": "Andrés Castillo X Bellakath X El Malilla X El Bogueto",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Vaquero-Remix---Andres-Castillo-Bellakath-El-Malilla-El-Bogu-mxlsfnbm36aafd.mp3",
+      "genero": "Reggaetón"
+    },
+    {
+      "id": "diplo-welcometotheparty",
+      "titulo": "Welcome To The Party",
+      "artista": "Diplo X French Montana X Lil Pump X Zhavia Ward",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Diplo-French-Montana-Lil-Pump-ft-Zhavia-Ward---Welcome-To-Th-mxlsfncx4759c9.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "arlenemc-mamazota",
+      "titulo": "MAMAZOTA",
+      "artista": "Arlene MC",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ARLENE-MC---MAMAZOTA-VIDEO-OFICIAL-MC-ENCIMA-DE-TI-mxlsfncz30051a.mp3",
+      "genero": "Reggaetón"
+    },
+    {
+      "id": "blackpink-howyoulikethat",
+      "titulo": "How You Like That",
+      "artista": "BLACKPINK",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BLACKPINK---How-You-Like-That-DANCE-PERFORMANCE-VIDEO-mxlsfnd69ad80b.mp3",
+      "genero": "Pop"
+    },
+    {
+      "id": "migos-walkittalkit",
+      "titulo": "Walk It Talk It",
+      "artista": "Migos X Drake",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Migos---Walk-It-Talk-It-ft-Drake-Official-Video-mxlsfn5h268830.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "pouya-void",
+      "titulo": "Void",
+      "artista": "Pouya",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pouya---Void-Official-Video-mxlsfnjg40ae31.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "redfoo-newthang",
+      "titulo": "New Thang",
+      "artista": "Redfoo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Redfoo---New-Thang-Official-Video-mxlsfxpv0895e0.mp3",
+      "genero": "Pop"
+    },
+    {
+      "id": "pouya-fivesix",
+      "titulo": "FIVE SIX",
+      "artista": "Pouya",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pouya---FIVE-SIX-Official-Video-mxlsg3iic3e329.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "icespice-deli",
+      "titulo": "Deli",
+      "artista": "Ice Spice",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ice-Spice---Deli-mxlsg6o0b069d8.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "lasantagrifa-amnesia",
+      "titulo": "Amnesia",
+      "artista": "La Santa Grifa X Yusak",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LA-SANTA-GRIFA-YUSAK-AMNESIA-VIDEO-OFICIAL-mxlsg9b9ec3b37.mp3",
+      "genero": "Trap Latino"
+    },
+    {
+      "id": "daaz-tirandoflowsesh6",
+      "titulo": "Tirando Flow Sesh 6",
+      "artista": "Daaz X Ibarra X Ritorukai",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tirando-Flow-Sesh-6-DAAZOficial-ibarraoficial5990-rit0rukai5-mxlsgglkb0c568.mp3",
+      "genero": "Trap Latino"
+    },
+    {
+      "id": "uicideboy-runninthruthe7thwithmywoadies",
+      "titulo": "RUNNIN THRU THE 7TH WITH MY WOADIES",
+      "artista": "$uicideboy$ X Pouya",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/UICIDEBOY-x-POUYA---RUNNIN-THRU-THE-7TH-WITH-MY-WOADIES-mxlsgjavb5bd85.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "liluzivert-xotourllif3",
+      "titulo": "XO Tour Llif3",
+      "artista": "Lil Uzi Vert",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Uzi-Vert---XO-Tour-Llif3-Official-Music-Video-mxlsgjf40eb325.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "shakira-daidai",
+      "titulo": "Dai Dai",
+      "artista": "Shakira X Burna Boy",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Shakira-Burna-Boy---Dai-Dai-Official-Video-mxlsiuxr985a1f.mp3",
+      "genero": "Pop"
+    },
+    {
+      "id": "purenegga-cnvsoundvol14",
+      "titulo": "Cnv Sound Vol. 14",
+      "artista": "Pure Negga",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/PURE-NEGGA---Cnv-Sound-Vol-14-KionStudio-Prod-Skillz-beatz-mxlsiuys075371.mp3",
+      "genero": "Reggaetón"
+    },
+    {
+      "id": "lgante-lganterkt",
+      "titulo": "L-Gante RKT",
+      "artista": "L-Gante X Papu DJ",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/L-GANTE-RKT---L-GANTE-FT-PAPU-DJ-Videoclip-Oficial-mxlsiyba1be581.mp3",
+      "genero": "Reggaetón"
+    },
+    {
+      "id": "phao-2phuthonkaizremix",
+      "titulo": "2 Phút Hơn (KAIZ Remix)",
+      "artista": "Phao X KAIZ",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Phao---2-Phut-Hon-KAIZ-Remix-mxlsicvd64ae74.mp3",
+      "genero": "Electrónica"
+    },
+    {
+      "id": "bellapoarch-buildabtch",
+      "titulo": "Build a B*tch",
+      "artista": "Bella Poarch",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bella-Poarch---Build-a-B-tch-Official-Music-Video-mxlsis2zee4326.mp3",
+      "genero": "Pop"
+    },
+    {
+      "id": "vicetone-coffindanceastronomia",
+      "titulo": "Coffin Dance (Astronomia)",
+      "artista": "Vicetone X Tony Igy",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Coffin-Dance-Official-Music-Video-HD-mxlsih3i426a41.mp3",
+      "genero": "Electrónica"
+    },
+    {
+      "id": "esdeekid-phantom",
+      "titulo": "Phantom",
+      "artista": "EsDeeKid X Rico Ace",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EsDeeKid-Rico-Ace---Phantom-mxlsik2tf5fc33.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "anitta-envolver",
+      "titulo": "Envolver",
+      "artista": "Anitta",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Anitta---Envolver-Official-Music-Video-mxlsif38daeaaa.mp3",
+      "genero": "Reggaetón"
+    },
+    {
+      "id": "6ix9ine-gummo",
+      "titulo": "GUMMO",
+      "artista": "6ix9ine",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/6IX9INE---GUMMO-OFFICIAL-MUSIC-VIDEO-mxlshyp0b094ee.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "pouya-stickout",
+      "titulo": "Stick Out",
+      "artista": "Pouya X Ghostemane",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pouya---Stick-Out-Ft-Ghostemane-Prod-MTM-mxlsigv5f9fe84.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "dobleone-mikryptonita",
+      "titulo": "Mi Kryptonita",
+      "artista": "Doble One",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/MI-KRYPTONITA---Doble-ONE-VIDEO-OFICIAL-mxlsi35911c15f.mp3",
+      "genero": "Trap Latino"
+    },
+    {
+      "id": "psy-gangnamstyle",
+      "titulo": "GANGNAM STYLE",
+      "artista": "PSY",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/PSY---GANGNAM-STYLE-M-V-mxlsho8dc8743e.mp3",
+      "genero": "Pop"
+    },
+    {
+      "id": "yailinlamasviral-bingbong",
+      "titulo": "Bing Bong",
+      "artista": "Yailin La Más Viral",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Yailin-La-Mas-Viral---Bing-Bong-Video-Oficial-mxlsi5y6a8e755.mp3",
+      "genero": "Reggaetón"
+    },
+    {
+      "id": "ghettokids-tratratraremix",
+      "titulo": "Tra Tra Tra (Remix)",
+      "artista": "Ghetto Kids X Guaynaa X Mad Fuentes",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tra-Tra-Tra-Remix---Ghetto-Kids-Guaynaa-Ft-Mad-Fuentes-mxlsi4g7e76c57.mp3",
+      "genero": "Reggaetón"
+    },
+    {
+      "id": "kevinamf-primos",
+      "titulo": "Primos",
+      "artista": "Kevin AMF X Yeri Mua X Uzielito Mix X DJ Kiire",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kevin-AMF-Yeri-Mua-Uzielito-Mix-ft-DJ-Kiire---Primos-Video-O-mxlshwc38625c0.mp3",
+      "genero": "Reggaetón"
+    },
+    {
+      "id": "lilloaded-6locc6a6y",
+      "titulo": "6locc 6a6y",
+      "artista": "Lil Loaded",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Loaded---6locc-6a6y-Official-Video-shotbydonzo-mxlshvph133d13.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "uicideboy-southsideuicide",
+      "titulo": "SOUTH SIDE $UICIDE",
+      "artista": "$uicideboy$ X Pouya",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/ROCK-LEE-x-GAARA-UICIDEBOY-x-POUYA---SOUTH-SIDE-UICIDE-mxlshivfa45bf8.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "olivertree-lifegoeson",
+      "titulo": "Life Goes On",
+      "artista": "Oliver Tree",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Oliver-Tree---Life-Goes-On-Music-Video-mxlshifkdee104.mp3",
+      "genero": "Pop"
+    },
+    {
+      "id": "danielysamanthavalenzuela-adondevayasire",
+      "titulo": "A Donde Vayas Iré",
+      "artista": "Daniel y Samantha Valenzuela",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/A-DONDE-VAYAS-IRE---DANIEL-Y-SAMANTHA-VALENZUELA-mxlsgti18809aa.mp3"
+    },
+    {
+      "id": "elbogueto-yolosenohaylocoquenocorone",
+      "titulo": "Yo Lo Sé / No Hay Loco Que No Corone",
+      "artista": "El Bogueto X Bellakath",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Bogueto-Bellakath---Yo-lo-se---No-Hay-Loco-Que-No-Corone--mxlshd5l1e97d1.mp3",
+      "genero": "Reggaetón"
+    },
+    {
+      "id": "brunomars-thelazysong",
+      "titulo": "The Lazy Song",
+      "artista": "Bruno Mars",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bruno-Mars---The-Lazy-Song-Official-Music-Video-mxlshaeee92f59.mp3",
+      "genero": "Pop"
+    },
+    {
+      "id": "pouya-scrubs",
+      "titulo": "Scrubs",
+      "artista": "Pouya X Shakewell",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pouya---Scrubs-feat-Shakewell-mxlsh4kaa3fc8d.mp3",
+      "genero": "Hip Hop"
+    },
+    {
+      "id": "vazquezsounds-rollinginthedeepcover",
+      "titulo": "Rolling In The Deep (Cover)",
+      "artista": "Vazquez Sounds",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Vazquez-Sounds-Adele---Rolling-In-The-Deep-Cover-mxlsgnj2349389.mp3",
+      "genero": "Pop"
+    },
+    {
+      "id": "snowthaproduct-sabado",
+      "titulo": "SÁBADO",
+      "artista": "Snow Tha Product",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Snow-Tha-Product---SABADO-mxlsglmt213cb4.mp3",
+      "genero": "Trap Latino"
+    },
+    {
       "id": "floyymenor-gataonly",
       "titulo": "Gata Only",
       "artista": "FloyyMenor X Cris MJ",
