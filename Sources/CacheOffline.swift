@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import CryptoKit
+import ImageIO
 
 // MARK: - GUARDADO SIN INTERNET
 // Guarda en el iPhone las portadas y letras para que se vean sin conexión.
@@ -30,7 +31,28 @@ final class ImagenesCache {
     private let dir = carpeta("StreamifyPortadas")
 
     private init() {
-        memoria.countLimit = 300
+        memoria.countLimit = 150
+        memoria.totalCostLimit = 60 * 1024 * 1024 // máx ~60 MB en memoria
+    }
+
+    /// Abre la imagen ya reducida (600 px) para no gastar memoria de más
+    private func reducida(_ data: Data) -> UIImage? {
+        guard let fuente = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        let opciones: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: 600
+        ]
+        guard let cg = CGImageSourceCreateThumbnailAtIndex(fuente, 0, opciones as CFDictionary) else {
+            return UIImage(data: data)
+        }
+        return UIImage(cgImage: cg)
+    }
+
+    private func guardarEnMemoria(_ img: UIImage, _ url: String) {
+        let costo = Int(img.size.width * img.size.height * img.scale * img.scale * 4)
+        memoria.setObject(img, forKey: url as NSString, cost: costo)
     }
 
     private func archivo(_ url: String) -> URL {
@@ -41,8 +63,8 @@ final class ImagenesCache {
     func guardada(_ url: String) -> UIImage? {
         if let img = memoria.object(forKey: url as NSString) { return img }
         guard let data = try? Data(contentsOf: archivo(url)),
-              let img = UIImage(data: data) else { return nil }
-        memoria.setObject(img, forKey: url as NSString)
+              let img = reducida(data) else { return nil }
+        guardarEnMemoria(img, url)
         return img
     }
 
@@ -51,9 +73,9 @@ final class ImagenesCache {
         if let img = guardada(url) { return img }
         guard let u = URL(string: url), u.scheme?.hasPrefix("http") == true,
               let respuesta = try? await URLSession.shared.data(from: u),
-              let img = UIImage(data: respuesta.0) else { return nil }
+              let img = reducida(respuesta.0) else { return nil }
         try? respuesta.0.write(to: archivo(url), options: .atomic)
-        memoria.setObject(img, forKey: url as NSString)
+        guardarEnMemoria(img, url)
         return img
     }
 }
