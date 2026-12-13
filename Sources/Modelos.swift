@@ -9,6 +9,7 @@ struct Cancion: Identifiable, Codable, Equatable {
     var urlAudio: String
     var urlVideo: String?
     var desfaseLetra: Double?
+    var genero: String?
 
     init(
         id: UUID = UUID(),
@@ -18,7 +19,8 @@ struct Cancion: Identifiable, Codable, Equatable {
         urlPortada: String,
         urlAudio: String,
         urlVideo: String? = nil,
-        desfaseLetra: Double? = nil
+        desfaseLetra: Double? = nil,
+        genero: String? = nil
     ) {
         self.id = id
         self.titulo = titulo
@@ -28,6 +30,7 @@ struct Cancion: Identifiable, Codable, Equatable {
         self.urlAudio = urlAudio
         self.urlVideo = urlVideo
         self.desfaseLetra = desfaseLetra
+        self.genero = genero
     }
 
     var clave: String {
