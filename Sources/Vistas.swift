@@ -306,12 +306,28 @@ struct MainView: View {
             r.precargarDescargas()
             AvisosNuevas.pedirPermiso()
             buscador.alCargarCatalogo = { [weak r] catalogo in
+                r?.catalogoRadio = catalogo
                 r?.actualizarMetadatos(con: catalogo)
             }
             buscador.cargarCancionesRemotas { [weak r] catalogo in
+                r?.catalogoRadio = catalogo
                 r?.actualizarMetadatos(con: catalogo)
             }
         }
+        .overlay(alignment: .top) {
+            if !reproductor.avisoRadio.isEmpty {
+                Text(reproductor.avisoRadio)
+                    .font(.subheadline.bold())
+                    .foregroundColor(.black)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Color.green)
+                    .clipShape(Capsule())
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(), value: reproductor.avisoRadio)
         .fullScreenCover(isPresented: $mostrarCompleto) {
             ReproductorCompleto(reproductor: reproductor)
                 .environmentObject(buscador)
@@ -508,6 +524,9 @@ struct InicioView: View {
                         }
                         .buttonStyle(.plain)
                     }
+
+                    // TOP STREAMIFY (lo más escuchado por todos)
+                    TopStreamifyView(reproductor: reproductor, buscador: buscador)
 
                     // GÉNEROS
                     GenerosInicioView(reproductor: reproductor, buscador: buscador)
@@ -2326,6 +2345,12 @@ struct ConfiguracionStreamify: View {
     @AppStorage("streamify_notificaciones")
     private var notificaciones = true
 
+    @AppStorage("streamify_radio")
+    private var radio = true
+
+    @AppStorage("streamify_crossfade")
+    private var crossfade: Double = 0
+
     private var esDePago: Bool {
         plan == "Premium" || plan == "Familiar"
     }
@@ -2348,6 +2373,21 @@ struct ConfiguracionStreamify: View {
                         .font(.caption)
                         .foregroundColor(.green)
                 }
+            }
+
+            Section {
+                Toggle("📻 Radio automática", isOn: $radio)
+
+                Picker("🎚️ Crossfade", selection: $crossfade) {
+                    Text("Apagado").tag(0.0)
+                    Text("3 segundos").tag(3.0)
+                    Text("6 segundos").tag(6.0)
+                    Text("10 segundos").tag(10.0)
+                }
+            } header: {
+                Text("Mezcla y radio")
+            } footer: {
+                Text("Radio: cuando se acaba tu lista, sigue con canciones parecidas. Crossfade: una canción se desvanece mientras entra la siguiente.")
             }
 
             Section("Reproducción y opciones") {
