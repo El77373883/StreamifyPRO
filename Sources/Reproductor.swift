@@ -181,6 +181,21 @@ class Reproductor: ObservableObject {
 
     // Temporizador para dormir
     @Published var finTemporizador: Date?
+    /// Pausar cuando termine la canción actual
+    @Published var pararAlTerminar = false
+
+    // Radio automática: canciones del catálogo para seguir cuando se acaba la cola
+    var catalogoRadio: [Cancion] = []
+    @Published var avisoRadio = ""
+
+    private var radioActiva: Bool {
+        UserDefaults.standard.object(forKey: "streamify_radio") as? Bool ?? true
+    }
+
+    /// Segundos de crossfade (0 = apagado)
+    private var segundosCrossfade: Double {
+        UserDefaults.standard.double(forKey: "streamify_crossfade")
+    }
     private var temporizadorApagado: Timer?
     private var observadorFinal: NSObjectProtocol?
 
@@ -541,7 +556,22 @@ class Reproductor: ObservableObject {
         }
     }
 
+    /// Avisa al servidor que se escuchó (para el Top Streamify)
+    private func contarEnTop(_ cancion: Cancion) {
+        guard let url = URL(string: "https://hypenmedia.duckdns.org/api/top/reproduccion") else { return }
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: [
+            "titulo": cancion.titulo,
+            "artista": cancion.artista,
+            "dispositivo": UIDevice.current.identifierForVendor?.uuidString ?? ""
+        ])
+        URLSession.shared.dataTask(with: req).resume()
+    }
+
     private func contarReproduccion(_ cancion: Cancion) {
+        contarEnTop(cancion)
         if let i = estadisticas.firstIndex(where: { $0.cancion.clave == cancion.clave }) {
             estadisticas[i].veces += 1
             estadisticas[i].ultimaVez = Date()
@@ -746,6 +776,7 @@ class Reproductor: ObservableObject {
         player?.pause()
 
         player = AVPlayer(url: url)
+        if segundosCrossfade > 0 { player?.volume = 0.05 }
         progreso = 0
         duracion = 1
 
@@ -765,9 +796,10 @@ class Reproductor: ObservableObject {
 
     // MARK: - SIGUIENTE Y ANTERIOR
 
-    func siguiente() {
+    func siguiente(automatico: Bool = false) {
         guard !cola.isEmpty else { return }
-        guard consumirNextGratis() else { return }
+        // Cuando la canción termina sola no se gasta un "next"
+        guard automatico || consumirNextGratis() else { return }
 
         if aleatorio && cola.count > 1 {
             var nuevoIndice = indiceActual
@@ -781,6 +813,14 @@ class Reproductor: ObservableObject {
             indiceActual += 1
         } else if repetirModo == 1 {
             indiceActual = 0
+        } else if let mas = cancionesRadio(), !mas.isEmpty {
+            // Radio automática: sigue con canciones parecidas
+            cola.append(contentsOf: mas)
+            indiceActual += 1
+            avisoRadio = "📻 Radio: siguiendo con canciones parecidas"
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+                self?.avisoRadio = ""
+            }
         } else {
             pausar()
             return
@@ -788,6 +828,32 @@ class Reproductor: ObservableObject {
 
         registrarAnuncioSiAplica()
         reproducir(cola[indiceActual])
+    }
+
+    // MARK: - RADIO AUTOMÁTICA
+
+    /// 10 canciones del mismo género o de los mismos artistas que no hayan sonado
+    private func cancionesRadio() -> [Cancion]? {
+        guard radioActiva, let actual = cancionActual, !catalogoRadio.isEmpty else { return nil }
+        let yaSonaron = Set(cola.map { $0.clave })
+        let artistas = Set(actual.artista.lowercased().components(separatedBy: " x ").map {
+            $0.trimmingCharacters(in: .whitespaces)
+        })
+
+        let candidatas = catalogoRadio.filter { !yaSonaron.contains($0.clave) }
+        let mismoArtista = candidatas.filter { c in
+            c.artista.lowercased().components(separatedBy: " x ")
+                .contains { artistas.contains($0.trimmingCharacters(in: .whitespaces)) }
+        }
+        let mismoGenero = candidatas.filter {
+            actual.genero != nil && $0.genero == actual.genero
+        }
+
+        var lista = Array(mismoArtista.shuffled().prefix(3))
+        let claves = Set(lista.map { $0.clave })
+        lista += mismoGenero.filter { !claves.contains($0.clave) }.shuffled().prefix(10 - lista.count)
+        if lista.isEmpty { lista = Array(candidatas.shuffled().prefix(10)) }
+        return lista.shuffled()
     }
 
     func anterior() {
@@ -834,11 +900,18 @@ class Reproductor: ObservableObject {
         ) { [weak self] _ in
             guard let self else { return }
 
+            if self.pararAlTerminar {
+                self.pararAlTerminar = false
+                self.player?.volume = 1
+                self.pausar()
+                return
+            }
+
             if self.repetirModo == 2 {
                 self.cambiarProgreso(a: 0)
                 self.reanudar()
             } else {
-                self.siguiente()
+                self.siguiente(automatico: true)
             }
         }
     }
@@ -1015,6 +1088,7 @@ class Reproductor: ObservableObject {
         temporizadorApagado?.invalidate()
         temporizadorApagado = nil
         finTemporizador = nil
+        pararAlTerminar = false
 
         guard let minutos, minutos > 0 else { return }
 
@@ -1031,6 +1105,12 @@ class Reproductor: ObservableObject {
                 self?.temporizadorApagado = nil
             }
         }
+    }
+
+    /// Pausa cuando se acabe la canción que está sonando
+    func pararAlTerminarCancion() {
+        programarTemporizador(minutos: nil)
+        pararAlTerminar = true
     }
 
     func pausar() {
@@ -1096,6 +1176,17 @@ class Reproductor: ObservableObject {
                dur.isFinite, dur > 0 {
                 self.duracion = dur
                 self.progreso = min(max(actual / dur, 0), 1)
+
+                // Crossfade: baja el volumen al final y lo sube al empezar
+                let fundido = self.segundosCrossfade
+                if fundido > 0 && dur > fundido * 3 {
+                    let alFinal = (dur - actual) / fundido
+                    let alInicio = actual / fundido
+                    let terminaSola = self.repetirModo != 2 && !self.pararAlTerminar
+                    player.volume = Float(max(0.05, min(1, min(alInicio, terminaSola ? alFinal : 1))))
+                } else if player.volume != 1 {
+                    player.volume = 1
+                }
 
                 // En cuanto se conoce la duración, se manda a la pantalla de bloqueo
                 if abs(dur - self.duracionInformada) > 0.5 {
