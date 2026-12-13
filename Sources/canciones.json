@@ -1,6 +1,190 @@
 {
   "canciones": [
     {
+      "id": "dababy-bop",
+      "titulo": "BOP",
+      "artista": "DaBaby",
+      "album": "KIRK",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3369-mxl5d1wr55ccdf.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DaBaby---BOP-On-Broadway-Hip-Hop-Musical-mxl5dgva5e1aaa.mp3"
+    },
+    {
+      "id": "dababy-roddyricch-rockstar",
+      "titulo": "ROCKSTAR",
+      "artista": "DaBaby X Roddy Ricch",
+      "album": "BLAME IT ON BABY",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3368-mxl54bdg4283b4.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DaBaby-ROCKSTAR-FT-RODDY-RICCH-Audio-mxl57yj81a1e3a.mp3"
+    },
+    {
+      "id": "drake-wizkid-kyla-onedance",
+      "titulo": "One Dance",
+      "artista": "Drake X Wizkid X Kyla",
+      "album": "Views",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3367-mxl4x3p2969f93.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---One-Dance-Lyrics-ft-Wizkid-Kyla-mxl4yv9u176d27.mp3"
+    },
+    {
+      "id": "drake-lildurk-laughnowcrylater",
+      "titulo": "Laugh Now Cry Later",
+      "artista": "Drake X Lil Durk",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3366-mxl4vmto19c6b8.webp",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---Laugh-Now-Cry-Later-Official-Music-Video-ft-Lil-Durk-mxl4xaftf29a02.mp3"
+    },
+    {
+      "id": "future-drake-lifeisgood",
+      "titulo": "Life Is Good",
+      "artista": "Future X Drake",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3365-mxl4sg9k9735c5.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Future---Life-Is-Good-Official-Music-Video-ft-Drake-mxl4swhh5abb82.mp3"
+    },
+    {
+      "id": "drake-godsplan",
+      "titulo": "God's Plan",
+      "artista": "Drake",
+      "album": "Scorpion",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3364-mxl4opm4c44f43.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---God-s-Plan-mxl4qiwif84bf2.mp3"
+    },
+    {
+      "id": "drake-hotlinebling",
+      "titulo": "Hotline Bling",
+      "artista": "Drake",
+      "album": "Views",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3362-mxl4mv31661989.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Drake---Hotline-Bling-mxl4ou65333bad.mp3"
+    },
+    {
+      "id": "martingarrix-animals",
+      "titulo": "Animals",
+      "artista": "Martin Garrix",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3361-mxl4iuldd710b1.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Martin-Garrix---Animals-Official-Video-mxl4jvtga20af9.mp3"
+    },
+    {
+      "id": "marshmello-bastille-happier",
+      "titulo": "Happier",
+      "artista": "Marshmello X Bastille",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3360-mxl4gj6tf1e72e.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marshmello-ft-Bastille---Happier-Official-Music-Video-mxl4gmmmc747fe.mp3"
+    },
+    {
+      "id": "skrillex-sirah-bangarang",
+      "titulo": "Bangarang",
+      "artista": "Skrillex X Sirah",
+      "album": "Bangarang",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3359-mxl4a7el4ae5c4.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/SKRILLEX---Bangarang-feat-Sirah-Official-Music-Video-mxl4e863838f53.mp3"
+    },
+    {
+      "id": "marshmello-alone",
+      "titulo": "Alone",
+      "artista": "Marshmello",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3358-mxl45dedc4cce0.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Marshmello---Alone-Official-Music-Video-mxl487esf5fb5e.mp3"
+    },
+    {
+      "id": "katyperry-juicyj-darkhorse",
+      "titulo": "Dark Horse",
+      "artista": "Katy Perry X Juicy J",
+      "album": "PRISM",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3357-mxl425i4f3c596.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Katy-Perry---Dark-Horse-ft-Juicy-J-mxl41nvd46010c.mp3"
+    },
+    {
+      "id": "djsnake-liljon-turndownforwhat",
+      "titulo": "Turn Down for What",
+      "artista": "DJ Snake X Lil Jon",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3356-mxl40qsy118507.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/DJ-Snake-Lil-Jon---Turn-Down-for-What-mxl3zl2cb961e6.mp3"
+    },
+    {
+      "id": "majorlazer-djsnake-mo-leanon",
+      "titulo": "Lean On",
+      "artista": "Major Lazer X DJ Snake X MØ",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3355-mxl3yey13ebdc2.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Major-Lazer-DJ-Snake---Lean-On-feat-M-Official-4K-Music-Vide-mxl3y9cgcdd13c.mp3"
+    },
+    {
+      "id": "deorro-elviscrespo-bailar",
+      "titulo": "Bailar",
+      "artista": "Deorro X Elvis Crespo",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3354-mxl3t2k6684872.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Deorro---Bailar-feat-Elvis-Crespo-Cover-Art-mxl3tqqu517477.mp3"
+    },
+    {
+      "id": "efectosr-miguelcornejo-infiltrados",
+      "titulo": "Infiltrados",
+      "artista": "Efecto SR X Miguel Cornejo",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3353-mxl3m4iw624df8.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Infiltrados-Video-Official---Efecto-SR-Miguel-Cornejo-Victor-mxl3mhuj7b10bb.mp3"
+    },
+    {
+      "id": "janglack-elmusico",
+      "titulo": "El Músico",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3351-mxl3i1vdc48b53.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/El-Musico-mxl3khpd37d672.mp3"
+    },
+    {
+      "id": "janglack-opnuevoleon",
+      "titulo": "OP Nuevo León",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3350-mxl3fc3gd80eae.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Op-Nuevo-Leon-mxl3h4wlb79eb3.mp3"
+    },
+    {
+      "id": "janglack-chiricuazo",
+      "titulo": "Chiricuazo",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3349-mxl36sracaf525.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/CHIRICUAZO-mxl3dh1o1d758f.mp3"
+    },
+    {
+      "id": "janglack-lobos",
+      "titulo": "Lobos",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3349-mxl36sracaf525.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LOBOS-mxl3b0nn355a1b.mp3"
+    },
+    {
+      "id": "janglack-lacachorriza",
+      "titulo": "La Cachorriza",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3349-mxl36sracaf525.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LA-CACHORRIZA-mxl3889j6c4b1f.mp3"
+    },
+    {
+      "id": "janglack-elinfiernov2",
+      "titulo": "El Infierno V2",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3347-mxl340l03633f7.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/EL-INFERNO-V2---OFFICIAL-VIDEO---JAN-GLACK-mxl3506vc261ae.mp3"
+    },
+    {
+      "id": "janglack-elinfiernovuno",
+      "titulo": "El Infierno Vuno",
+      "artista": "Jan Glack",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3346-mxl2x8u783a518.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/JanGlack---El-Infierno-Vuno-Audio-Oficial-mxl2yz3777825f.mp3"
+    },
+    {
       "id": "janglack-enelinfierno",
       "titulo": "En el Infierno",
       "artista": "Jan Glack",
