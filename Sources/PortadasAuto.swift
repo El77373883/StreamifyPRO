@@ -54,8 +54,8 @@ enum PortadasAuto {
                 }
                 if url != nil { encontradas += 1 }
 
-                // Se va mostrando poco a poco
-                if url != nil && encontradas % 10 == 0 {
+                // Se actualiza poco (cada 40) para no trabar la app
+                if url != nil && encontradas % 40 == 0 {
                     await MainActor.run { alActualizar(aplicar(canciones)) }
                 }
                 try? await Task.sleep(nanoseconds: 150_000_000)
@@ -120,6 +120,6 @@ enum PortadasAuto {
             return artistaOk && tituloOk
         }
 
-        return coincide?.album.cover_xl ?? coincide?.album.cover_big
+        return coincide?.album.cover_big ?? coincide?.album.cover_xl
     }
 }
