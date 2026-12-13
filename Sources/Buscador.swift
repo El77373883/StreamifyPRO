@@ -46,6 +46,7 @@ class Buscador: ObservableObject {
         let urlAudio: String
         let urlVideo: String?
         let desfaseLetra: Double?
+        let genero: String?
 
         var cancion: Cancion {
             Cancion(
@@ -56,7 +57,8 @@ class Buscador: ObservableObject {
                 urlPortada: PortadaColor.para(url: urlPortada, titulo: titulo, artista: artista),
                 urlAudio: urlAudio,
                 urlVideo: urlVideo,
-                desfaseLetra: desfaseLetra
+                desfaseLetra: desfaseLetra,
+                genero: genero
             )
         }
     }
@@ -305,6 +307,7 @@ class Buscador: ObservableObject {
         }
 
         cancionesCatalogo = canciones
+        AvisosNuevas.marcarVistas(cancionesOriginales)
         catalogoCargado = true
         cargandoCatalogo = false
 
