@@ -1,6 +1,310 @@
 {
   "canciones": [
     {
+      "id": "floyymenor-gataonly",
+      "titulo": "Gata Only",
+      "artista": "FloyyMenor X Cris MJ",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/FloyyMenor-Cris-MJ---Gata-Only-mxl7pyxfb0f66c.mp3"
+    },
+    {
+      "id": "postmalone-congratulations",
+      "titulo": "Congratulations",
+      "artista": "Post Malone X Quavo",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Post-Malone---Congratulations-Official-Music-Video-ft-Quavo-mxl7pvg1b1f0c6.mp3"
+    },
+    {
+      "id": "suburban-cradles",
+      "titulo": "Cradles",
+      "artista": "Sub Urban",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Sub-Urban---Cradles-Official-Music-Video-mxl7put2f6fbee.mp3"
+    },
+    {
+      "id": "carteldesanta-shortyparty",
+      "titulo": "Shorty Party",
+      "artista": "Cartel de Santa X La Kelly",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cartel-de-Santa-La-Kelly---Shorty-Party-Video-Oficial-mxl7prkx5eb63b.mp3"
+    },
+    {
+      "id": "lilnas-oldtownroad",
+      "titulo": "Old Town Road",
+      "artista": "Lil Nas X X Billy Ray Cyrus",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Nas-X---Old-Town-Road-Official-Movie-ft-Billy-Ray-Cyrus-mxl7po7696032f.mp3"
+    },
+    {
+      "id": "raesremmurd-blackbeatles",
+      "titulo": "Black Beatles",
+      "artista": "Rae Sremmurd X Gucci Mane",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Black-Beatles-mxl7pptm65eed8.mp3"
+    },
+    {
+      "id": "luisrconriquez-sintantoroyo",
+      "titulo": "Sin Tanto Royo",
+      "artista": "Luis R Conriquez X Tito Double P",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Luis-R-Conriquez-x-Tito-Double-P---Sin-Tanto-Royo-Video-Ofic-mxl7pq99ef5d58.mp3"
+    },
+    {
+      "id": "desiigner-panda",
+      "titulo": "Panda",
+      "artista": "Desiigner",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Desiigner---Panda-mxl7pszaee989e.mp3"
+    },
+    {
+      "id": "21savage-bankaccount",
+      "titulo": "Bank Account",
+      "artista": "21 Savage",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/21-Savage---Bank-Account-Official-Audio-mxl7pluac78988.mp3"
+    },
+    {
+      "id": "eladiocarrion-hablaclaro",
+      "titulo": "Habla Claro",
+      "artista": "Eladio Carrión X Morad",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Eladio-Carrion-Morad---Habla-Claro-Video-Oficial-mxl7pp5hc9ef30.mp3"
+    },
+    {
+      "id": "playboicarti-magnolia",
+      "titulo": "Magnolia",
+      "artista": "Playboi Carti",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Playboi-Carti---Magnolia-Official-Video-mxl7pjjsb56a3d.mp3"
+    },
+    {
+      "id": "davidguetta-bad",
+      "titulo": "Bad",
+      "artista": "David Guetta X Showtek X Vassy",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/David-Guetta-Showtek---Bad-ft-Vassy-Lyrics-Video-mxl7pkvz4ab554.mp3"
+    },
+    {
+      "id": "ovi-diadepago",
+      "titulo": "Día De Pago",
+      "artista": "Ovi X Duki",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Ovi---Dia-De-Pago-ft-Duki-Official-Video-mxl7pmqvb56772.mp3"
+    },
+    {
+      "id": "uicideboy-paris",
+      "titulo": "PARIS",
+      "artista": "$uicideboy$",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/UICIDEBOY---PARIS-mxl7pl7p01206a.mp3"
+    },
+    {
+      "id": "pouya-1000rounds",
+      "titulo": "1000 Rounds",
+      "artista": "Pouya X Ghostemane",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Pouya-x-Ghostemane---1000-Rounds-Music-Video-mxl7pjuec52cff.mp3"
+    },
+    {
+      "id": "kevvo-105fremix",
+      "titulo": "105 F (Remix)",
+      "artista": "Kevvo X Chencho Corleone X Farruko X Myke Towers X Arcángel",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/105F-RMX---Kevvo-FT-Chencho-Corleone-Farruko-Myke-Towers-Arc-mxl7p78k70089d.mp3"
+    },
+    {
+      "id": "bigxthaplug-texas",
+      "titulo": "Texas",
+      "artista": "BigXthaPlug",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/BigXthaPlug---Texas-Official-Music-Video-mxl7pinf0966ad.mp3"
+    },
+    {
+      "id": "litkillah-flexin",
+      "titulo": "Flexin'",
+      "artista": "LIT killah X Bizarrap",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/LIT-killah-x-Bizarrap---Flexin-Official-Video-mxl7ped598d44f.mp3"
+    },
+    {
+      "id": "future-maskoff",
+      "titulo": "Mask Off",
+      "artista": "Future",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Future---Mask-Off-Official-Music-Video-mxl7pcgx570b54.mp3"
+    },
+    {
+      "id": "otgenasis-coco",
+      "titulo": "CoCo",
+      "artista": "O.T. Genasis",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/O-T-Genasis---CoCo-Official-Music-Video-mxl7pef0a0c7d4.mp3"
+    },
+    {
+      "id": "bobbyshmurda-hotngga",
+      "titulo": "Hot N*gga",
+      "artista": "Bobby Shmurda",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Bobby-Shmurda---Hot-N-gga-Official-Music-Video-mxl7pdvx481375.mp3"
+    },
+    {
+      "id": "6ix9ine-yaya",
+      "titulo": "YAYA",
+      "artista": "6ix9ine",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/6IX9INE--YAYA-Official-Music-Video-mxl7pdv8d91a7d.mp3"
+    },
+    {
+      "id": "dimitrivegaslikemike-tremor",
+      "titulo": "Tremor",
+      "artista": "Dimitri Vegas & Like Mike X Martin Garrix",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Dimitri-Vegas-Martin-Garrix-Like-Mike---Tremor-Official-Musi-mxl7pbam39ab7d.mp3"
+    },
+    {
+      "id": "jasonderulo-wiggle",
+      "titulo": "Wiggle",
+      "artista": "Jason Derulo X Snoop Dogg",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Jason-Derulo---Wiggle-feat-Snoop-Dogg-Official-Music-Video-mxl7ozlz033fef.mp3"
+    },
+    {
+      "id": "kendricklamar-humble",
+      "titulo": "HUMBLE.",
+      "artista": "Kendrick Lamar",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Kendrick-Lamar---HUMBLE-mxl7pb22b88241.mp3"
+    },
+    {
+      "id": "migos-stirfry",
+      "titulo": "Stir Fry",
+      "artista": "Migos",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Migos---Stir-Fry-Official-Video-mxl7oz3hffe29d.mp3"
+    },
+    {
+      "id": "3ballmty-intentalo",
+      "titulo": "Inténtalo",
+      "artista": "3BallMTY X El Bebeto X América Sierra",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/3BallMTY---Intentalo-ft-El-Bebeto-America-Sierra-mxl7p6mgeb61fc.mp3"
+    },
+    {
+      "id": "tyga-taste",
+      "titulo": "Taste",
+      "artista": "Tyga X Offset",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Tyga---Taste-Official-Video-ft-Offset-mxl7p78lc24ec6.mp3"
+    },
+    {
+      "id": "richvagos-cypher",
+      "titulo": "Cypher",
+      "artista": "Rich Vagos X Alzada",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Cypher---Rich-Vagos-x-ALZADA-mxl7p31ubea234.mp3"
+    },
+    {
+      "id": "postmalone-sunflower",
+      "titulo": "Sunflower",
+      "artista": "Post Malone X Swae Lee",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Post-Malone-Swae-Lee---Sunflower-Spider-Man-Into-the-Spider--mxl7p4g4ec4553.mp3"
+    },
+    {
+      "id": "blackeyedpeas-ritmobadboysforlife",
+      "titulo": "RITMO (Bad Boys For Life)",
+      "artista": "Black Eyed Peas X J Balvin",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Black-Eyed-Peas-J-Balvin---RITMO-Bad-Boys-For-Life-Official--mxl7p0rua10b0b.mp3"
+    },
+    {
+      "id": "paulolondra-plana",
+      "titulo": "Plan A",
+      "artista": "Paulo Londra",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Paulo-Londra---Plan-A-Official-Video-mxl7oz8q07e228.mp3"
+    },
+    {
+      "id": "natanaelcano-amortumbado",
+      "titulo": "Amor Tumbado",
+      "artista": "Natanael Cano",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Amor-Tumbado-mxl7oz3fd1a3cd.mp3"
+    },
+    {
+      "id": "lilwayne-suckerforpain",
+      "titulo": "Sucker for Pain",
+      "artista": "Lil Wayne X Wiz Khalifa X Imagine Dragons X Logic X Ty Dolla $ign X X Ambassadors",
+      "album": "Sencillo",
+      "urlPortada": "https://archive.org/download/img-2782_202612/IMG_2782.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Lil-Wayne-Wiz-Khalifa-Imagine-Dragons-w-Logic-Ty-Dolla-ign-f-mxl7oyu14e97f8.mp3"
+    },
+    {
+      "id": "21savage-redrum",
+      "titulo": "redrum",
+      "artista": "21 Savage",
+      "album": "american dream",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3374-mxl68a7b7553c8.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/21-Savage---redrum-Official-Audio-mxl6bl52ca09e4.mp3"
+    },
+    {
+      "id": "childishgambino-thisisamerica",
+      "titulo": "This Is America",
+      "artista": "Childish Gambino",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3373-mxl65bi3188548.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Childish-Gambino---This-Is-America-Official-Video-mxl65h8sac66a3.mp3"
+    },
+    {
+      "id": "farruko-pepas",
+      "titulo": "Pepas",
+      "artista": "Farruko",
+      "album": "La 167",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3372-mxl5y8so516ee7.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/Farruko---Pepas-Official-Video-mxl61fv3500850.mp3"
+    },
+    {
+      "id": "nlechoppa-shottaflow",
+      "titulo": "Shotta Flow",
+      "artista": "NLE Choppa",
+      "album": "Sencillo",
+      "urlPortada": "https://hypenmedia.duckdns.org/f/fotos/IMG_3370-mxl5vl28cbd941.jpeg",
+      "urlAudio": "https://hypenmedia.duckdns.org/f/musica/NLE-Choppa---Shotta-Flow-Official-Music-Video-mxl5z2g3b554f3.mp3"
+    },
+    {
       "id": "dababy-bop",
       "titulo": "BOP",
       "artista": "DaBaby",
