@@ -17,12 +17,16 @@ targets:
       properties:
         UIBackgroundModes:
           - audio
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.streamify.revisar-nuevas
         NSPhotoLibraryAddUsageDescription: "Streamify guarda en tus fotos los videos e imágenes de canciones que compartes."
 
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.streamify.app
         GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Streamify"
         INFOPLIST_KEY_UIFileSharingEnabled: YES
