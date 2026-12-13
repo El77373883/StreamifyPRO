@@ -370,52 +370,44 @@ class Buscador: ObservableObject {
         _ canciones: [Cancion]
     ) -> [Artista] {
 
-        var vistos = Set<String>()
-        var lista: [Artista] = []
+        // Una sola pasada por todas las canciones (rápido aunque haya miles)
+        var orden: [String] = []
+        var nombreBonito: [String: String] = [:]
+        var albumes: [String: Set<String>] = [:]
+        var fotoCancion: [String: String] = [:]
 
         for cancion in canciones {
-
-            let nombres = nombresArtistas(cancion.artista)
-
-            for nombre in nombres {
-
+            for nombre in nombresArtistas(cancion.artista) {
                 let clave = nombre.lowercased()
-
-                guard vistos.insert(clave).inserted else {
-                    continue
+                if nombreBonito[clave] == nil {
+                    nombreBonito[clave] = nombre
+                    orden.append(clave)
                 }
-
-                let deEste = canciones.filter {
-                    participa($0, artista: nombre)
+                albumes[clave, default: []].insert(cancion.album)
+                if fotoCancion[clave] == nil,
+                   !cancion.urlPortada.hasPrefix(PortadaColor.prefijo) {
+                    fotoCancion[clave] = cancion.urlPortada
                 }
-
-                let albumes = Set(
-                    deEste.map { $0.album }
-                ).count
-
-                let imagen = imagenDelArtista(
-                    nombre,
-                    imagenPredeterminada: deEste.first(where: {
-                        !$0.urlPortada.hasPrefix(PortadaColor.prefijo)
-                    })?.urlPortada ?? "https://archive.org/download/img-2782_202612/IMG_2782.jpeg"
-                )
-
-                lista.append(
-                    Artista(
-                        id: idEstable(nombre),
-                        name: nombre,
-                        picture_medium: imagen,
-                        picture_big: imagen,
-                        nb_fan: nil,
-                        nb_album: albumes
-                    )
-                )
             }
         }
 
-        return lista
+        return orden.compactMap { clave in
+            guard let nombre = nombreBonito[clave] else { return nil }
+            let imagen = imagenDelArtista(
+                nombre,
+                imagenPredeterminada: fotoCancion[clave]
+                    ?? "https://archive.org/download/img-2782_202612/IMG_2782.jpeg"
+            )
+            return Artista(
+                id: idEstable(nombre),
+                name: nombre,
+                picture_medium: imagen,
+                picture_big: imagen,
+                nb_fan: nil,
+                nb_album: albumes[clave]?.count ?? 0
+            )
+        }
     }
-
     // MARK: - BÚSQUEDA
 
     func buscar(_ termino: String) {
