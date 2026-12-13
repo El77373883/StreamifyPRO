@@ -794,8 +794,8 @@ struct BuscarView: View {
                                 .padding(.horizontal)
 
                             ScrollView(.horizontal, showsIndicators: false) {
-                                HStack(spacing: 18) {
-                                    ForEach(buscador.artistas) { artista in
+                                LazyHStack(spacing: 18) {
+                                    ForEach(artistasMostrar) { artista in
                                         Button {
                                             buscador.abrirArtista(artista)
                                             mostrarArtista = artista
@@ -840,7 +840,7 @@ struct BuscarView: View {
                     // CANCIONES
 
                     if !cancionesMostrar.isEmpty {
-                        VStack(alignment: .leading, spacing: 15) {
+                        LazyVStack(alignment: .leading, spacing: 15) {
                             Text(
                                 termino.isEmpty
                                 ? "Canciones recomendadas"
@@ -972,10 +972,15 @@ struct BuscarView: View {
         .preferredColorScheme(.dark)
     }
 
+    // Sin escribir nada: solo algunas recomendaciones (no todo el catálogo)
     private var cancionesMostrar: [Cancion] {
         termino.isEmpty
-        ? buscador.recomendaciones
-        : buscador.resultados
+        ? Array(buscador.recomendaciones.prefix(40))
+        : Array(buscador.resultados.prefix(150))
+    }
+
+    private var artistasMostrar: [Artista] {
+        Array(buscador.artistas.prefix(termino.isEmpty ? 30 : 60))
     }
 }
 
