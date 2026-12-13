@@ -1,4 +1,5 @@
 
+
 import Foundation
 import SwiftUI
 
@@ -296,8 +297,13 @@ class Buscador: ObservableObject {
     }
 
     private func finalizarCargaCatalogo(
-        _ canciones: [Cancion]
+        _ cancionesOriginales: [Cancion]
     ) {
+        // Portadas automáticas para las canciones sin foto
+        let canciones = PortadasAuto.aplicar(cancionesOriginales)
+        PortadasAuto.buscarFaltantes(canciones) { [weak self] conPortadas in
+            self?.finalizarCargaCatalogo(conPortadas)
+        }
 
         cancionesCatalogo = canciones
         catalogoCargado = true
