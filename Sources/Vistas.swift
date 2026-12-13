@@ -304,6 +304,7 @@ struct MainView: View {
         .onAppear {
             let r = reproductor
             r.precargarDescargas()
+            AvisosNuevas.pedirPermiso()
             buscador.alCargarCatalogo = { [weak r] catalogo in
                 r?.actualizarMetadatos(con: catalogo)
             }
@@ -467,6 +468,9 @@ struct InicioView: View {
                         }
                     }
                     .padding(.horizontal)
+
+                    // GÉNEROS
+                    GenerosInicioView(reproductor: reproductor, buscador: buscador)
 
                     // SUGERENCIAS PARA TI
 
@@ -2303,7 +2307,13 @@ struct ConfiguracionStreamify: View {
 
             Section("Reproducción y opciones") {
                 Toggle("Reproducción automática", isOn: $reproduccion)
-                Toggle("Notificaciones", isOn: $notificaciones)
+                Toggle("Avisarme de canciones nuevas", isOn: $notificaciones)
+                    .onChange(of: notificaciones) { activo in
+                        if activo {
+                            AvisosNuevas.pedirPermiso()
+                            AvisosNuevas.programar()
+                        }
+                    }
             }
 
             Section {
