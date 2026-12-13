@@ -66,10 +66,47 @@ enum AvisosNuevas {
         set { UserDefaults.standard.set(Array(newValue), forKey: claveVistas) }
     }
 
-    /// Cuando abres la app, las canciones que ya ves no se avisan después
-    static func marcarVistas(_ canciones: [Cancion]) {
-        guard !canciones.isEmpty else { return }
-        vistas = vistas.union(canciones.map { llave($0.titulo, $0.artista) })
+    /// Cuando abres la app: guarda las que ya viste y regresa las nuevas
+    /// (las que se agregaron desde la última vez que abriste la app)
+    @discardableResult
+    static func marcarVistas(_ canciones: [Cancion]) -> [Cancion] {
+        guard !canciones.isEmpty else { return [] }
+        let anteriores = vistas
+        vistas = anteriores.union(canciones.map { llave($0.titulo, $0.artista) })
+        guard !anteriores.isEmpty else { return [] } // primera vez: nada es "nuevo"
+        let nuevas = canciones.filter { !anteriores.contains(llave($0.titulo, $0.artista)) }
+        if !nuevas.isEmpty { avisar(nuevas.map { ($0.titulo, $0.artista) }) }
+        return nuevas
+    }
+
+    /// Notificación de prueba (Configuración)
+    static func probar() {
+        pedirPermiso()
+        let c = UNMutableNotificationContent()
+        c.title = "🔥 Streamify"
+        c.body = "¡Así te llegarán los avisos de canciones nuevas!"
+        c.sound = .default
+        let disparo = UNTimeIntervalNotificationTrigger(timeInterval: 3, repeats: false)
+        UNUserNotificationCenter.current().add(
+            UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: disparo)
+        )
+    }
+
+    private static func avisar(_ nuevas: [(titulo: String, artista: String)]) {
+        guard activadas, !nuevas.isEmpty else { return }
+        let contenido = UNMutableNotificationContent()
+        if nuevas.count == 1, let c = nuevas.first {
+            contenido.title = "🔥 Nueva canción en Streamify"
+            contenido.body = c.artista.isEmpty ? "\(c.titulo). ¡Escúchala ya!" : "\(c.titulo) — \(c.artista). ¡Escúchala ya!"
+        } else {
+            contenido.title = "🔥 \(nuevas.count) canciones nuevas en Streamify"
+            let lista = nuevas.prefix(3).map { $0.titulo }.joined(separator: ", ")
+            contenido.body = nuevas.count > 3 ? "\(lista) y más. ¡Escúchalas ya!" : "\(lista). ¡Escúchalas ya!"
+        }
+        contenido.sound = .default
+        UNUserNotificationCenter.current().add(
+            UNNotificationRequest(identifier: UUID().uuidString, content: contenido, trigger: nil)
+        )
     }
 
     static func revisar() async {
@@ -91,20 +128,20 @@ enum AvisosNuevas {
 
         let nuevas = todas.filter { !anteriores.contains($0.1) }.map { $0.0 }
         vistas = anteriores.union(todas.map { $0.1 })
-        guard !nuevas.isEmpty else { return }
+        avisar(nuevas.map { ($0.titulo, $0.artista) })
+    }
+}
 
-        let contenido = UNMutableNotificationContent()
-        if nuevas.count == 1, let c = nuevas.first {
-            contenido.title = "🔥 Nueva canción en Streamify"
-            contenido.body = c.artista.isEmpty ? c.titulo : "\(c.titulo) — \(c.artista)"
-        } else {
-            contenido.title = "🔥 \(nuevas.count) canciones nuevas en Streamify"
-            let lista = nuevas.prefix(3).map { $0.titulo }.joined(separator: ", ")
-            contenido.body = nuevas.count > 3 ? "\(lista) y más. ¡Escúchalas ya!" : "\(lista). ¡Escúchalas ya!"
-        }
-        contenido.sound = .default
+// MARK: - Mostrar los avisos aunque la app esté abierta
 
-        let aviso = UNNotificationRequest(identifier: UUID().uuidString, content: contenido, trigger: nil)
-        try? await UNUserNotificationCenter.current().add(aviso)
+final class DelegadoAvisos: NSObject, UNUserNotificationCenterDelegate {
+    static let compartido = DelegadoAvisos()
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .sound, .list])
     }
 }
