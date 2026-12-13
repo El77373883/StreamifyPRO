@@ -5,6 +5,11 @@ import UIKit
 struct StreamifyApp: App {
     @State private var mostrarIntro = true
 
+    init() {
+        // Revisa en segundo plano si hay canciones nuevas
+        AvisosNuevas.registrar()
+    }
+
     var body: some Scene {
         WindowGroup {
             ZStack {
@@ -30,6 +35,11 @@ struct StreamifyApp: App {
             ) { _ in
                 SuscripcionRegalo.revisarVencimiento()
                 CuentaStreamify.sincronizar()
+            }
+            .onReceive(
+                NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)
+            ) { _ in
+                AvisosNuevas.programar()
             }
         }
     }
