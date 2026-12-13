@@ -12,6 +12,9 @@ class Buscador: ObservableObject {
     @Published var nuevas: [Cancion] = []
     @Published var relacionadas: [Cancion] = []
 
+    /// Top Streamify: lo más escuchado por todos (últimos 7 días)
+    @Published var top: [(cancion: Cancion, veces: Int)] = []
+
     @Published var cancionesArtista: [Cancion] = []
     @Published var albumesArtista: [AlbumArtista] = []
 
@@ -300,6 +303,36 @@ class Buscador: ObservableObject {
         }.resume()
     }
 
+    // MARK: - TOP STREAMIFY
+
+    private var ultimoTop = Date.distantPast
+
+    func cargarTop() {
+        guard Date().timeIntervalSince(ultimoTop) > 120,
+              let url = URL(string: "https://hypenmedia.duckdns.org/api/top?dias=7") else { return }
+        ultimoTop = Date()
+
+        struct Fila: Decodable { let titulo: String; let artista: String; let veces: Int }
+        struct Respuesta: Decodable { let top: [Fila] }
+
+        URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
+            guard let data = data, let r = try? JSONDecoder().decode(Respuesta.self, from: data) else { return }
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                var porClave: [String: Cancion] = [:]
+                for c in self.cancionesCatalogo { porClave[c.clave] = c }
+                var lista: [(cancion: Cancion, veces: Int)] = []
+                for f in r.top {
+                    let k = "\(f.titulo.lowercased())|\(f.artista.lowercased())"
+                    if let c = porClave[k], lista.count < 30 {
+                        lista.append((cancion: c, veces: f.veces))
+                    }
+                }
+                self.top = lista
+            }
+        }.resume()
+    }
+
     private func finalizarCargaCatalogo(
         _ cancionesOriginales: [Cancion]
     ) {
@@ -328,6 +361,7 @@ class Buscador: ObservableObject {
 
         callbacks.forEach { $0(canciones) }
         alCargarCatalogo?(canciones)
+        cargarTop()
     }
 
     // MARK: - ACTUALIZAR CATÁLOGO
