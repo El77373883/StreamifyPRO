@@ -504,6 +504,11 @@ class Reproductor: ObservableObject {
                     var local = cancion
                     local.urlAudio = archivo.lastPathComponent
 
+                    // Guarda también la portada y la letra para escucharla sin internet
+                    let urlPortada = cancion.urlPortada
+                    Task { _ = await ImagenesCache.compartido.imagen(urlPortada) }
+                    self.precargarLetra(cancion)
+
                     self.descargas.removeAll { $0.clave == clave }
                     self.descargas.append(local)
                     self.guardarDescargas()
@@ -839,7 +844,48 @@ class Reproductor: ObservableObject {
 
     // MARK: - LETRAS AUTOMÁTICAS
 
+    /// Para las canciones que ya estaban descargadas: guarda su portada y letra
+    func precargarDescargas() {
+        for c in descargas {
+            let urlPortada = c.urlPortada
+            Task.detached(priority: .background) {
+                _ = await ImagenesCache.compartido.imagen(urlPortada)
+            }
+            precargarLetra(c)
+        }
+    }
+
+    /// Descarga la letra en segundo plano y la guarda (para usarla sin internet)
+    func precargarLetra(_ cancion: Cancion) {
+        guard LetrasCache.leer(cancion.clave) == nil else { return }
+        let titulo = cancion.titulo
+            .replacingOccurrences(of: #"[\(\[].*?[\)\]]"#, with: "", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let artista = cancion.artista.components(separatedBy: " X ").first ?? cancion.artista
+        var comp = URLComponents(string: "https://lrclib.net/api/search")
+        comp?.queryItems = [URLQueryItem(name: "q", value: "\(titulo.isEmpty ? cancion.titulo : titulo) \(artista)")]
+        guard let url = comp?.url else { return }
+        var req = URLRequest(url: url)
+        req.setValue("StreamifyPRO", forHTTPHeaderField: "User-Agent")
+        URLSession.shared.dataTask(with: req) { data, _, _ in
+            guard let data,
+                  let lista = try? JSONDecoder().decode([RespuestaLetra].self, from: data),
+                  let txt = lista.compactMap({ $0.syncedLyrics ?? $0.plainLyrics })
+                    .first(where: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+            else { return }
+            LetrasCache.guardar(txt, clave: cancion.clave)
+        }.resume()
+    }
+
     func cargarLetra(_ cancion: Cancion) {
+        // Si ya se guardó antes, sale al instante (también sin internet)
+        if let guardada = LetrasCache.leer(cancion.clave) {
+            letra = guardada
+            cargandoLetra = false
+            letraNoEncontrada = false
+            return
+        }
+
         letra = ""
         cargandoLetra = true
         letraNoEncontrada = false
@@ -883,6 +929,7 @@ class Reproductor: ObservableObject {
                let res = try? JSONDecoder().decode(RespuestaLetra.self, from: data),
                let txt = (res.syncedLyrics ?? res.plainLyrics),
                !txt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                LetrasCache.guardar(txt, clave: cancion.clave)
                 DispatchQueue.main.async {
                     guard self.cancionActual?.clave == cancion.clave else { return }
                     self.letra = txt
@@ -923,6 +970,7 @@ class Reproductor: ObservableObject {
                         .first { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } ?? ""
                 }()
 
+                LetrasCache.guardar(encontrada, clave: cancion.clave)
                 DispatchQueue.main.async {
                     guard self.cancionActual?.clave == cancion.clave else { return }
                     self.letra = encontrada
@@ -1095,21 +1143,15 @@ class Reproductor: ObservableObject {
             return
         }
 
-        guard let url = URL(string: cancion.urlPortada) else { return }
-
-        URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
-            guard let data,
-                  let imagen = UIImage(data: data) else { return }
-
-            let portada = MPMediaItemArtwork(boundsSize: imagen.size) { _ in imagen }
-
-            DispatchQueue.main.async {
-                guard let self,
-                      self.cancionActual?.clave == cancion.clave else { return }
-                self.portadaBloqueo = portada
-                self.refrescarInfoBloqueo()
-            }
-        }.resume()
+        let urlPortada = cancion.urlPortada
+        Task { @MainActor [weak self] in
+            // Usa la portada guardada (funciona sin internet)
+            guard let imagen = await ImagenesCache.compartido.imagen(urlPortada),
+                  let self,
+                  self.cancionActual?.clave == cancion.clave else { return }
+            self.portadaBloqueo = MPMediaItemArtwork(boundsSize: imagen.size) { _ in imagen }
+            self.refrescarInfoBloqueo()
+        }
     }
 
     /// Manda a iOS (pantalla de bloqueo, Isla Dinámica, Control Center, CarPlay)
