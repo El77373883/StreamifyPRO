@@ -7,12 +7,24 @@ import UIKit
 
 // MARK: - DESCARGADOR
 
+/// Descarga la canción en varias partes a la vez (misma calidad, más rápido).
+/// Si el servidor no deja partir el archivo, la baja normal de una sola vez.
 private final class DescargaAudio: NSObject, URLSessionDownloadDelegate {
 
     private let url: URL
     private let progresoHandler: (Double) -> Void
     private let completion: (Result<URL, Error>) -> Void
     private var session: URLSession?
+
+    /// Cuántas partes se bajan al mismo tiempo
+    private let partes = 4
+
+    private var total: Int64 = 0
+    private var escritoPorTarea: [Int: Int64] = [:]
+    private var parteDeTarea: [Int: Int] = [:]
+    private var archivosParte: [Int: URL] = [:]
+    private var extensionArchivo = "mp3"
+    private var terminado = false
 
     init(
         url: URL,
@@ -23,21 +35,66 @@ private final class DescargaAudio: NSObject, URLSessionDownloadDelegate {
         self.progresoHandler = progreso
         self.completion = completion
         super.init()
+        let ext = url.pathExtension.lowercased()
+        if !ext.isEmpty { extensionArchivo = ext }
     }
 
     func iniciar() {
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 30
-        config.timeoutIntervalForResource = 180
+        config.timeoutIntervalForResource = 900
+        config.httpMaximumConnectionsPerHost = partes
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
 
-        let nuevaSesion = URLSession(
-            configuration: config,
-            delegate: self,
-            delegateQueue: OperationQueue.main
-        )
-
+        let nuevaSesion = URLSession(configuration: config, delegate: self, delegateQueue: OperationQueue.main)
         session = nuevaSesion
-        nuevaSesion.downloadTask(with: url).resume()
+
+        // Pregunta el tamaño sin bajar nada (HEAD)
+        var prueba = URLRequest(url: url)
+        prueba.httpMethod = "HEAD"
+        prueba.timeoutInterval = 15
+
+        nuevaSesion.dataTask(with: prueba) { [weak self] _, respuesta, _ in
+            DispatchQueue.main.async {
+                guard let self, !self.terminado else { return }
+                if let http = respuesta as? HTTPURLResponse,
+                   http.statusCode == 200,
+                   (http.value(forHTTPHeaderField: "Accept-Ranges") ?? "").lowercased().contains("bytes"),
+                   http.expectedContentLength > 1_500_000 {
+                    let tamano = http.expectedContentLength
+                    self.total = tamano
+                    self.bajarEnPartes()
+                } else {
+                    self.bajarNormal()
+                }
+            }
+        }.resume()
+    }
+
+    private func bajarNormal() {
+        guard let session else { return }
+        let tarea = session.downloadTask(with: url)
+        parteDeTarea[tarea.taskIdentifier] = 0
+        tarea.resume()
+    }
+
+    private func bajarEnPartes() {
+        guard let session else { return }
+        let tamanoParte = (total + Int64(partes) - 1) / Int64(partes)
+        for i in 0..<partes {
+            let desde = Int64(i) * tamanoParte
+            let hasta = min(desde + tamanoParte - 1, total - 1)
+            guard desde <= hasta else { continue }
+            var req = URLRequest(url: url)
+            req.setValue("bytes=\(desde)-\(hasta)", forHTTPHeaderField: "Range")
+            let tarea = session.downloadTask(with: req)
+            parteDeTarea[tarea.taskIdentifier] = i
+            tarea.resume()
+        }
+    }
+
+    private var partesEsperadas: Int {
+        total > 0 ? Set(parteDeTarea.values).count : 1
     }
 
     func urlSession(
@@ -47,12 +104,11 @@ private final class DescargaAudio: NSObject, URLSessionDownloadDelegate {
         totalBytesWritten: Int64,
         totalBytesExpectedToWrite: Int64
     ) {
-        guard totalBytesExpectedToWrite > 0 else { return }
-
-        let porcentaje = Double(totalBytesWritten) /
-            Double(totalBytesExpectedToWrite)
-
-        progresoHandler(min(max(porcentaje, 0), 1))
+        escritoPorTarea[downloadTask.taskIdentifier] = totalBytesWritten
+        let escrito = escritoPorTarea.values.reduce(0, +)
+        let esperado = total > 0 ? total : totalBytesExpectedToWrite
+        guard esperado > 0 else { return }
+        progresoHandler(min(max(Double(escrito) / Double(esperado), 0), 0.99))
     }
 
     func urlSession(
@@ -60,52 +116,83 @@ private final class DescargaAudio: NSObject, URLSessionDownloadDelegate {
         downloadTask: URLSessionDownloadTask,
         didFinishDownloadingTo location: URL
     ) {
+        guard !terminado else { return }
         do {
             if let respuesta = downloadTask.response as? HTTPURLResponse,
                !(200...299).contains(respuesta.statusCode) {
                 throw URLError(.badServerResponse)
             }
-
-            let documentos = FileManager.default.urls(
-                for: .documentDirectory,
-                in: .userDomainMask
-            )[0]
-
-            let carpeta = documentos.appendingPathComponent(
-                "StreamifyMusic",
-                isDirectory: true
-            )
-
-            try FileManager.default.createDirectory(
-                at: carpeta,
-                withIntermediateDirectories: true
-            )
-
-            let ext = downloadTask.response?.suggestedFilename?
-                .split(separator: ".").last
-                .map { $0.lowercased() } ?? "mp3"
-
-            let nombreArchivo = UUID().uuidString + "." + ext
-            let destino = carpeta.appendingPathComponent(nombreArchivo)
-
-            if FileManager.default.fileExists(atPath: destino.path) {
-                try FileManager.default.removeItem(at: destino)
+            // En partes, el servidor tiene que mandar solo el pedazo (206)
+            if total > 0, (downloadTask.response as? HTTPURLResponse)?.statusCode != 206 {
+                throw URLError(.badServerResponse)
+            }
+            if total == 0, let ext = downloadTask.response?.suggestedFilename?
+                .split(separator: ".").last.map({ $0.lowercased() }) {
+                extensionArchivo = ext
             }
 
-            try FileManager.default.moveItem(
-                at: location,
-                to: destino
-            )
+            // Hay que mover el archivo aquí mismo, iOS lo borra al salir
+            let parte = parteDeTarea[downloadTask.taskIdentifier] ?? 0
+            let temporal = FileManager.default.temporaryDirectory
+                .appendingPathComponent("streamify-parte-\(UUID().uuidString)")
+            try FileManager.default.moveItem(at: location, to: temporal)
+            archivosParte[parte] = temporal
 
-            progresoHandler(1)
-            completion(.success(destino))
-
+            if archivosParte.count == partesEsperadas {
+                let destino = try unirPartes()
+                terminar(.success(destino))
+            }
         } catch {
-            completion(.failure(error))
+            terminar(.failure(error))
+        }
+    }
+
+    /// Junta las partes en orden en un solo archivo dentro de StreamifyMusic
+    private func unirPartes() throws -> URL {
+        let documentos = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let carpeta = documentos.appendingPathComponent("StreamifyMusic", isDirectory: true)
+        try FileManager.default.createDirectory(at: carpeta, withIntermediateDirectories: true)
+        let destino = carpeta.appendingPathComponent(UUID().uuidString + "." + extensionArchivo)
+
+        let orden = archivosParte.keys.sorted()
+        if orden.count == 1, let unico = archivosParte[orden[0]] {
+            try FileManager.default.moveItem(at: unico, to: destino)
+            return destino
         }
 
-        session.finishTasksAndInvalidate()
-        self.session = nil
+        FileManager.default.createFile(atPath: destino.path, contents: nil)
+        let salida = try FileHandle(forWritingTo: destino)
+        defer { try? salida.close() }
+        for i in orden {
+            guard let parte = archivosParte[i] else { continue }
+            let entrada = try FileHandle(forReadingFrom: parte)
+            while true {
+                let bloque = entrada.readData(ofLength: 1_048_576)
+                if bloque.isEmpty { break }
+                salida.write(bloque)
+            }
+            try? entrada.close()
+            try? FileManager.default.removeItem(at: parte)
+        }
+
+        // Revisa que quedó completo
+        let tamano = (try? FileManager.default.attributesOfItem(atPath: destino.path)[.size] as? Int64) ?? 0
+        if total > 0 && tamano != total {
+            try? FileManager.default.removeItem(at: destino)
+            throw URLError(.cannotDecodeContentData)
+        }
+        return destino
+    }
+
+    private func terminar(_ resultado: Result<URL, Error>) {
+        guard !terminado else { return }
+        terminado = true
+        if case .success = resultado { progresoHandler(1) }
+        for parte in archivosParte.values { try? FileManager.default.removeItem(at: parte) }
+        if case .success = resultado { archivosParte.removeAll() }
+        completion(resultado)
+        session?.invalidateAndCancel()
+        session = nil
     }
 
     func urlSession(
@@ -113,11 +200,10 @@ private final class DescargaAudio: NSObject, URLSessionDownloadDelegate {
         task: URLSessionTask,
         didCompleteWithError error: Error?
     ) {
-        if let error = error {
-            completion(.failure(error))
-            session.invalidateAndCancel()
-            self.session = nil
-        }
+        // Solo cuentan los errores de las descargas (no la prueba de tamaño)
+        guard let error, task is URLSessionDownloadTask else { return }
+        if (error as? URLError)?.code == .cancelled && terminado { return }
+        terminar(.failure(error))
     }
 }
 
