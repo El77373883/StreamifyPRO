@@ -30,35 +30,75 @@ enum PortadasAuto {
         }
     }
 
-    /// Busca en internet las que faltan. Llama `alActualizar` cada vez que encuentra varias.
+    /// Lista de portadas que ya buscó el servidor (una sola descarga, muy rápida)
+    private static let urlServidor = "https://hypenmedia.duckdns.org/f/fotos/portadas-auto.json"
+
+    private static func descargarDelServidor() async -> Int {
+        guard let url = URL(string: "\(urlServidor)?t=\(Int(Date().timeIntervalSince1970 / 600))"),
+              let respuesta = try? await URLSession.shared.data(from: url),
+              let lista = try? JSONDecoder().decode([String: String].self, from: respuesta.0) else { return 0 }
+        return await MainActor.run {
+            var nuevo = cache
+            var agregadas = 0
+            for (k, v) in lista where nuevo[k] != v {
+                nuevo[k] = v
+                agregadas += 1
+            }
+            if agregadas > 0 { cache = nuevo }
+            return agregadas
+        }
+    }
+
+    /// Busca las que faltan: primero en el servidor, luego en Deezer (4 a la vez).
     static func buscarFaltantes(
         _ canciones: [Cancion],
         alActualizar: @escaping ([Cancion]) -> Void
     ) {
         guard !buscando else { return }
-        let guardadas = cache
-        let faltan = canciones.filter {
-            $0.urlPortada.hasPrefix(PortadaColor.prefijo) && guardadas[llave($0)] == nil
-        }
-        guard !faltan.isEmpty else { return }
         buscando = true
 
         Task.detached(priority: .utility) {
+            // 1) Todas las del servidor de un jalón
+            if await descargarDelServidor() > 0 {
+                await MainActor.run { alActualizar(aplicar(canciones)) }
+            }
+
+            // 2) Las que todavía faltan, directo en Deezer
+            let guardadas = await MainActor.run { cache }
+            let faltan = canciones.filter {
+                $0.urlPortada.hasPrefix(PortadaColor.prefijo)
+                    && guardadas[llave($0)] == nil
+                    && !$0.artista.trimmingCharacters(in: .whitespaces).isEmpty
+            }
+
             var encontradas = 0
-            for c in faltan {
-                let url = await buscarPortada(titulo: c.titulo, artista: c.artista)
+            var inicio = 0
+            while inicio < faltan.count {
+                let grupo = Array(faltan[inicio..<min(inicio + 4, faltan.count)])
+                inicio += grupo.count
+
+                let resultados = await withTaskGroup(of: (String, String?).self) { g in
+                    for c in grupo {
+                        g.addTask { (llave(c), await buscarPortada(titulo: c.titulo, artista: c.artista)) }
+                    }
+                    var r: [(String, String?)] = []
+                    for await x in g { r.append(x) }
+                    return r
+                }
+
                 await MainActor.run {
                     var nuevo = cache
-                    nuevo[llave(c)] = url ?? sinResultado
+                    for (k, url) in resultados { nuevo[k] = url ?? sinResultado }
                     cache = nuevo
                 }
-                if url != nil { encontradas += 1 }
+                let antes = encontradas
+                encontradas += resultados.filter { $0.1 != nil }.count
 
-                // Se actualiza poco (cada 40) para no trabar la app
-                if url != nil && encontradas % 40 == 0 {
+                // Se van mostrando cada 12 encontradas
+                if encontradas / 12 > antes / 12 {
                     await MainActor.run { alActualizar(aplicar(canciones)) }
                 }
-                try? await Task.sleep(nanoseconds: 150_000_000)
+                try? await Task.sleep(nanoseconds: 200_000_000)
             }
             await MainActor.run {
                 buscando = false
