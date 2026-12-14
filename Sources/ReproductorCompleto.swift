@@ -309,6 +309,12 @@ struct ReproductorCompleto: View {
         return reproductor.descargandoKeys.contains(cancion.clave)
     }
 
+    /// Ya terminó pero la barra se queda 2 segundos para celebrar
+    private var descargaRecienTerminada: Bool {
+        guard let cancion else { return false }
+        return !descargando && (reproductor.progresoDescarga[cancion.clave] ?? 0) >= 1
+    }
+
     private var avanceDescarga: Double {
         guard let cancion else { return 0 }
         return reproductor.progresoDescarga[cancion.clave] ?? 0
@@ -790,7 +796,7 @@ struct ReproductorCompleto: View {
 
             // MENSAJE DE DESCARGA
 
-            if !reproductor.mensajeDescarga.isEmpty {
+            if !reproductor.mensajeDescarga.isEmpty && !descargando && !descargaRecienTerminada {
                 Text(reproductor.mensajeDescarga)
                     .font(.caption)
                     .foregroundColor(.green)
@@ -799,34 +805,16 @@ struct ReproductorCompleto: View {
                     .padding(.top, 8)
             }
 
-            // PROGRESO DE DESCARGA
+            // PROGRESO DE DESCARGA (barra épica)
 
-            if descargando {
-                VStack(spacing: 9) {
-                    HStack {
-                        ProgressView()
-                            .tint(.green)
-
-                        Text("Descargando música...")
-                            .font(.caption)
-                            .foregroundColor(.white.opacity(0.85))
-
-                        Spacer()
-
-                        Text(
-                            avanceDescarga > 0
-                                ? "\(Int(avanceDescarga * 100))%"
-                                : "Preparando"
-                        )
-                        .font(.caption.bold().monospacedDigit())
-                        .foregroundColor(.green)
-                    }
-
-                    ProgressView(value: avanceDescarga)
-                        .tint(.green)
-                }
-                .padding(.horizontal, 24)
+            if descargando || descargaRecienTerminada {
+                BarraDescargaEpica(
+                    progreso: avanceDescarga,
+                    terminado: descargaRecienTerminada
+                )
+                .padding(.horizontal, 20)
                 .padding(.top, 12)
+                .transition(.scale(scale: 0.9).combined(with: .opacity))
             }
 
             // BARRA DE PROGRESO
