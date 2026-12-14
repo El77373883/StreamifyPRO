@@ -22,7 +22,11 @@ struct GeneroMusical: Identifiable, Hashable {
         GeneroMusical(nombre: "Electrónica", icono: "waveform",
                       colores: [Color(red: 0.05, green: 0.80, blue: 0.85), Color(red: 0.30, green: 0.20, blue: 0.90)]),
         GeneroMusical(nombre: "Pop", icono: "star.fill",
-                      colores: [Color(red: 1.00, green: 0.40, blue: 0.70), Color(red: 0.60, green: 0.40, blue: 1.00)])
+                      colores: [Color(red: 1.00, green: 0.40, blue: 0.70), Color(red: 0.60, green: 0.40, blue: 1.00)]),
+        GeneroMusical(nombre: "Cumbia", icono: "figure.dance",
+                      colores: [Color(red: 1.00, green: 0.55, blue: 0.10), Color(red: 0.10, green: 0.55, blue: 0.75)]),
+        GeneroMusical(nombre: "Rock", icono: "bolt.fill",
+                      colores: [Color(red: 0.75, green: 0.05, blue: 0.10), Color(red: 0.08, green: 0.08, blue: 0.08)])
     ]
 }
 
