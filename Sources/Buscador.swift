@@ -220,9 +220,10 @@ class Buscador: ObservableObject {
             guard let self = self else { return }
 
             self.cargarImagenesArtistas {
-
-                self.recomendaciones = canciones
-                self.artistas = self.artistasDesde(canciones)
+                // Usa el catálogo más nuevo (con las portadas que ya llegaron)
+                let actuales = self.cancionesCatalogo.isEmpty ? canciones : self.cancionesCatalogo
+                self.recomendaciones = actuales
+                self.artistas = self.artistasDesde(actuales)
             }
         }
     }
@@ -347,6 +348,22 @@ class Buscador: ObservableObject {
         if !recienAgregadas.isEmpty {
             let claves = Set(recienAgregadas.map { $0.clave })
             nuevas = canciones.filter { claves.contains($0.clave) }
+        }
+
+        // Cuando llegan portadas nuevas, refresca las listas que ya se estaban mostrando
+        var porClave: [String: Cancion] = [:]
+        for c in canciones { porClave[c.clave] = c }
+        if !nuevas.isEmpty {
+            nuevas = nuevas.map { porClave[$0.clave] ?? $0 }
+        }
+        if !top.isEmpty {
+            top = top.map { (cancion: porClave[$0.cancion.clave] ?? $0.cancion, veces: $0.veces) }
+        }
+        if !relacionadas.isEmpty {
+            relacionadas = relacionadas.map { porClave[$0.clave] ?? $0 }
+        }
+        if !resultados.isEmpty {
+            resultados = resultados.map { porClave[$0.clave] ?? $0 }
         }
         catalogoCargado = true
         cargandoCatalogo = false
